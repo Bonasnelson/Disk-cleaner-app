@@ -3,8 +3,8 @@ import { basename, isAbsolute, join, resolve } from 'path'
 import type { GuidedCategory, GuidedItem } from '../../../shared/guided-types'
 import { findSteamLibraries, readSteamGameName } from '../../services/steam-shader-cache'
 import { mentions, type Reference } from '../checks'
-import { inspectTree } from '../inspect-tree'
 import { LOCATIONS, type Location } from './locations'
+import { measureItem, onDrive } from './measure'
 
 export interface ScanOptions {
   env: NodeJS.ProcessEnv
@@ -25,7 +25,24 @@ interface Candidate {
   >
 }
 
-const ORDER: GuidedCategory[] = ['updates', 'developer', 'caches', 'installers', 'recycle-bin']
+const ORDER: GuidedCategory[] = [
+  'updates',
+  'developer',
+  'caches',
+  'installers',
+  'leftovers',
+  'ai-sessions',
+  'recycle-bin',
+  'programs',
+  'runtimes'
+]
+
+/** The order rows are reviewed in: by kind of thing, largest first. */
+export function inReviewOrder(items: GuidedItem[]): GuidedItem[] {
+  return items.sort(
+    (a, b) => ORDER.indexOf(a.category) - ORDER.indexOf(b.category) || b.size - a.size
+  )
+}
 
 export async function scanLocations(options: ScanOptions): Promise<GuidedItem[]> {
   const drive = options.drive.charAt(0).toUpperCase()
@@ -33,32 +50,27 @@ export async function scanLocations(options: ScanOptions): Promise<GuidedItem[]>
   const candidates = [...(await fromTable(options)), ...(await steamShaderCaches(options.env))]
   for (const { path, location } of candidates) {
     options.signal?.throwIfAborted()
-    const id = path.toLowerCase()
-    if (path.charAt(0).toUpperCase() !== drive || found.has(id)) continue
+    if (!onDrive(path, drive) || found.has(path.toLowerCase())) continue
     options.onProgress?.(path)
-    const tree = await inspectTree(path, { signal: options.signal })
-    if (tree.size === 0 && !tree.unreadable) continue
-    found.set(id, {
-      id,
-      path,
-      name: location.name ?? basename(path),
-      category: location.category,
-      kind: location.kind,
-      risk: location.risk,
-      size: tree.size,
-      lastChanged: tree.lastChanged,
-      needsAdmin: !!location.needsAdmin,
-      rebuildableCache: !!location.rebuildableCache,
-      complete: !tree.unreadable
-    })
+    const item = await measureItem(
+      [path],
+      {
+        name: location.name ?? basename(path),
+        category: location.category,
+        kind: location.kind,
+        risk: location.risk,
+        needsAdmin: !!location.needsAdmin,
+        rebuildableCache: !!location.rebuildableCache
+      },
+      options.signal
+    )
+    if (item) found.set(item.id, item)
   }
 
   const items = [...found.values()]
   const bin = await options.recycleBin(drive)
   if (bin.count > 0) items.push(recycleBinItem(drive, bin.size))
-  return items.sort(
-    (a, b) => ORDER.indexOf(a.category) - ORDER.indexOf(b.category) || b.size - a.size
-  )
+  return inReviewOrder(items)
 }
 
 function recycleBinItem(drive: string, size: number): GuidedItem {

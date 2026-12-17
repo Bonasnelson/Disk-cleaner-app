@@ -50,11 +50,12 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
   - Test: fixture tree gives the right items, sizes and risk; absent categories give nothing.
   - Verify: `npx vitest run src/main/guided`.
   - Done: `guided/providers/` (`locations.ts`, `scan.ts`), `shared/guided-types.ts`, sources in `docs/guided-locations.md` (several folders have no official source). Task 7 must not use `finalizeRecycleBinShell`, which still empties every drive. A read-only scan of this PC took 0.6 s and counted the Recycle Bin per drive correctly. `npm run check`: exit 0, 234 files, 4045 passed, 3 skipped, 0 lint errors.
-- [ ] 6. Scan: removed programs, AI sessions, runtimes, unused programs, warnings
+- [x] 6. Scan: removed programs, AI sessions, runtimes, unused programs, warnings
   - Reuse `getInstalledProgramsFull`, `matchesInstalledProgram`, `collectAntivirusStatus`; add Store apps.
   - Name-only matches are "check first". Runtimes are not selectable. Programs only link to Windows uninstall. Warnings for licence-bypass tools and two antivirus products.
   - Test: synthetic program lists and session files.
   - Verify: `npx vitest run src/main/guided`.
+  - Done: `scanDrive` in `guided/providers/drive-scan.ts`. Removed programs use the strict list `readInstalledPrograms`, so a partial inventory hides them. My thresholds: leftovers untouched 30 days; large programs 1 GiB and 180 days; a session changed in the last hour is "keep". Task 7 must check and delete each path in `also` too. Gemini and Cursor sessions are not covered. A read-only scan of this PC (C: 9 s, D: 4 s) led to two fixes: repeated antivirus names, and Windows and licensing folders listed as leftovers. `npm run check`: exit 0, 241 files, 4080 passed, 3 skipped, 0 lint errors.
 - [ ] 7. Delete, elevated step, dry run and report
   - Delete only reviewed IDs; re-run all checks immediately before; never follow links; never secure-overwrite (so not `safeDelete` as is). Record with cleanup receipts.
   - Elevated step: the app's own executable run once as administrator. It accepts only paths inside known admin locations and re-checks each one.

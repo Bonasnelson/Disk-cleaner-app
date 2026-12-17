@@ -32,7 +32,8 @@ function parsePrograms(value: unknown): InstalledProgram[] {
   })
 }
 
-async function getInstalledPrograms(): Promise<InstalledProgram[]> {
+/** Every uninstall key, or an error: a partial list would make programs look removed. */
+export async function readInstalledPrograms(): Promise<InstalledProgram[]> {
   // Test-Path distinguishes an absent optional hive from a failed query. Any
   // access/PowerShell/JSON failure aborts the scan, never an empty inventory.
   const script = `
@@ -208,7 +209,7 @@ export async function scanForLeftovers(getWindow: WindowGetter): Promise<ScanRes
       })
   }
   send(5, 'Checking installed programs and running processes...')
-  const programs = await getInstalledPrograms()
+  const programs = await readInstalledPrograms()
   const { stdout } = await execTracked(
     'powershell',
     [

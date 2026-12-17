@@ -1,4 +1,13 @@
-export type GuidedCategory = 'updates' | 'developer' | 'caches' | 'installers' | 'recycle-bin'
+export type GuidedCategory =
+  | 'updates'
+  | 'developer'
+  | 'caches'
+  | 'installers'
+  | 'leftovers'
+  | 'ai-sessions'
+  | 'recycle-bin'
+  | 'programs'
+  | 'runtimes'
 
 /** 'keep' is shown for information and cannot be picked. */
 export type GuidedRisk = 'safe' | 'check' | 'keep'
@@ -20,4 +29,23 @@ export interface GuidedItem {
   rebuildableCache: boolean
   /** False when part could not be read, so the size is a minimum. */
   complete: boolean
+  /** Other files and folders that belong to this row and go with it. */
+  also?: string[]
+  /** Project folders that name this runtime. */
+  usedBy?: string[]
+  /** When this runtime was installed. */
+  installed?: number
+}
+
+export interface GuidedWarning {
+  kind: 'licence-bypass' | 'two-antivirus'
+  /** The folders, programs or products concerned. */
+  names: string[]
+}
+
+export interface GuidedScan {
+  items: GuidedItem[]
+  warnings: GuidedWarning[]
+  /** Parts that could not be worked out, so nothing from them is listed. */
+  unavailable: Array<GuidedCategory | 'antivirus'>
 }
