@@ -1,6 +1,7 @@
 import { readdir, rm } from 'fs/promises'
 import { join } from 'path'
 import { execTracked, psUtf8 } from './exec-utf8'
+import { driveLetter } from './recycle-bin-stats'
 
 const MAX_PARALLEL_DELETES = 8
 
@@ -153,15 +154,21 @@ export async function emptyRecycleBinDirectory(
   return result
 }
 
-/** Delete the current user's bin payloads directly instead of shell-walking them serially. */
-export async function emptyRecycleBinFast(): Promise<FastRecycleBinCleanResult> {
+/**
+ * Delete the current user's bin payloads directly instead of shell-walking them
+ * serially. With a drive letter, only that drive's bin is emptied.
+ */
+export async function emptyRecycleBinFast(drive?: string): Promise<FastRecycleBinCleanResult> {
+  const only = driveLetter(drive)
   const { stdout } = await execTracked(
     'powershell.exe',
     ['-NoProfile', '-NonInteractive', '-Command', psUtf8(QUERY_RECYCLE_BIN_DIRECTORIES_SCRIPT)],
     { windowsHide: true, timeout: 15_000 }
   )
 
-  const directories = parseRecycleBinDirectories(stdout)
+  const directories = parseRecycleBinDirectories(stdout).filter(
+    (directory) => !only || directory.charAt(0).toUpperCase() === only
+  )
   const results = await Promise.all(
     directories.map(async (directory) => {
       try {

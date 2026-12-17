@@ -12,7 +12,7 @@ using System.Collections.Generic;
 using System.Security.Principal;
 
 public static class KuduRecycleBinMetadata {
-  public static string Query() {
+  public static string Query(string only) {
     long count = 0;
     long totalSize = 0;
     string sid = WindowsIdentity.GetCurrent().User.Value;
@@ -20,6 +20,7 @@ public static class KuduRecycleBinMetadata {
     foreach (DriveInfo drive in DriveInfo.GetDrives()) {
       try {
         if (!drive.IsReady) continue;
+        if (only.Length > 0 && !drive.Name.StartsWith(only, StringComparison.OrdinalIgnoreCase)) continue;
         string directory = Path.Combine(drive.RootDirectory.FullName, "$Recycle.Bin", sid);
         if (!Directory.Exists(directory)) continue;
 
@@ -68,7 +69,14 @@ public static class KuduRecycleBinMetadata {
     return count.ToString(CultureInfo.InvariantCulture) + "|" +
       totalSize.ToString(CultureInfo.InvariantCulture);
   }
-}'; Write-Output ([KuduRecycleBinMetadata]::Query())`
+}'; Write-Output ([KuduRecycleBinMetadata]::Query('__DRIVE__'))`
+
+/** A drive letter, or nothing for every drive. Anything else must not widen to all drives. */
+export function driveLetter(drive: string | undefined): string {
+  if (drive === undefined) return ''
+  if (!/^[a-z]$/i.test(drive)) throw new Error(`Not a drive letter: ${JSON.stringify(drive)}`)
+  return drive.toUpperCase()
+}
 
 export function parseRecycleBinStats(stdout: string): RecycleBinStats {
   const [countText, sizeText] = stdout.trim().split('|')
@@ -87,10 +95,11 @@ export function parseRecycleBinStats(stdout: string): RecycleBinStats {
  * turn a large-bin scan into hours. Metadata without a payload is ignored;
  * payloads without metadata remain visible with their non-recursive size.
  */
-export async function queryRecycleBinStats(): Promise<RecycleBinStats> {
+export async function queryRecycleBinStats(drive?: string): Promise<RecycleBinStats> {
+  const script = QUERY_RECYCLE_BIN_SCRIPT.replace('__DRIVE__', driveLetter(drive))
   const { stdout } = await execTracked(
     'powershell.exe',
-    ['-NoProfile', '-NonInteractive', '-Command', psUtf8(QUERY_RECYCLE_BIN_SCRIPT)],
+    ['-NoProfile', '-NonInteractive', '-Command', psUtf8(script)],
     { windowsHide: true, timeout: 15_000 }
   )
   return parseRecycleBinStats(stdout)

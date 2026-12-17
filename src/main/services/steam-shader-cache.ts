@@ -19,8 +19,7 @@ async function readSteamMetadata(path: string, exclusions: string[]): Promise<st
 
 /** Resolve aliases of the library root, but never follow links inside steamapps. */
 async function addLibrary(root: string, exclusions: string[], libraries: Map<string, string>) {
-  if (!isAbsolute(root) || (process.platform === 'win32' && !/^[a-z]:[\\/]/i.test(root)))
-    return
+  if (!isAbsolute(root) || (process.platform === 'win32' && !/^[a-z]:[\\/]/i.test(root))) return
   const real = await resolveScanRoot(root, exclusions)
   if (!real) return
   const apps = join(real, 'steamapps')
@@ -36,8 +35,8 @@ async function addLibrary(root: string, exclusions: string[], libraries: Map<str
   }
 }
 
-export async function scanSteamShaderCaches(roots: string[]): Promise<ScanResult[]> {
-  const exclusions = await expandExclusions(getSettings().exclusions)
+/** The `steamapps` folders of every configured installation and its other libraries. */
+export async function findSteamLibraries(roots: string[], exclusions: string[]): Promise<string[]> {
   const libraries = new Map<string, string>()
   for (const root of roots) await addLibrary(root, exclusions, libraries)
   // Only configured installations supply library manifests. Secondary libraries
@@ -48,9 +47,22 @@ export async function scanSteamShaderCaches(roots: string[]): Promise<ScanResult
     for (const match of manifest.matchAll(/"(?:path|\d+)"\s+"([^"\r\n]+)"/g))
       await addLibrary(match[1].replace(/\\\\/g, '\\'), exclusions, libraries)
   }
+  return [...libraries.values()]
+}
 
+export async function readSteamGameName(
+  apps: string,
+  id: string,
+  exclusions: string[]
+): Promise<string | undefined> {
+  const metadata = await readSteamMetadata(join(apps, `appmanifest_${id}.acf`), exclusions)
+  return metadata.match(/"name"\s+"([^"\r\n]+)"/)?.[1]
+}
+
+export async function scanSteamShaderCaches(roots: string[]): Promise<ScanResult[]> {
+  const exclusions = await expandExclusions(getSettings().exclusions)
   const games = new Map<string, { name?: string; directories: string[] }>()
-  for (const apps of libraries.values()) {
+  for (const apps of await findSteamLibraries(roots, exclusions)) {
     const shaders = join(apps, 'shadercache')
     if (isExcluded(shaders, exclusions)) continue
     try {
@@ -60,13 +72,7 @@ export async function scanSteamShaderCaches(roots: string[]): Promise<ScanResult
         const directory = join(shaders, entry.name)
         if (isExcluded(directory, exclusions)) continue
         const game = games.get(entry.name) ?? { directories: [] }
-        if (!game.name) {
-          const metadata = await readSteamMetadata(
-            join(apps, `appmanifest_${entry.name}.acf`),
-            exclusions
-          )
-          game.name = metadata.match(/"name"\s+"([^"\r\n]+)"/)?.[1]
-        }
+        game.name ||= await readSteamGameName(apps, entry.name, exclusions)
         game.directories.push(directory)
         games.set(entry.name, game)
       }

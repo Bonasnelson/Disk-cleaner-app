@@ -93,3 +93,27 @@ describe('recycle-bin-cleaner', () => {
     expect(execTracked.mock.calls[0][2]).toMatchObject({ timeout: 10_000 })
   })
 })
+
+describe('emptying one drive only', () => {
+  // The made-up user ID means no real bin can match, whatever drives exist.
+  const bins = ['Y', 'Z']
+    .map((drive) => Buffer.from(`${drive}:\\$Recycle.Bin\\S-1-5-21-1-1-1-1`).toString('base64'))
+    .join('\n')
+
+  beforeEach(() => {
+    execTracked.mockReset()
+    execTracked.mockResolvedValue({ stdout: bins })
+  })
+
+  it('tries only the bin of the chosen drive', async () => {
+    await expect(emptyRecycleBinFast('y')).resolves.toMatchObject({ payloadsFailed: 1 })
+    await expect(emptyRecycleBinFast()).resolves.toMatchObject({ payloadsFailed: 2 })
+  })
+
+  it.each(['', 'YZ', 'Y:\\', '1'])(
+    'refuses "%s" rather than emptying every drive',
+    async (drive) => {
+      await expect(emptyRecycleBinFast(drive)).rejects.toThrow('drive letter')
+    }
+  )
+})

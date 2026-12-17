@@ -45,10 +45,11 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
   - Test: one failing case per check, including a junction, a held file and a fake password file.
   - Verify: `npx vitest run src/main/guided` passes.
   - Done: `src/main/guided/` (`checks.ts`, `protected-paths.ts`, `inspect-tree.ts`, `system-facts.ts`); `queryFileBlockers` reports a failed lock lookup. Shortcuts are read in the same PowerShell pass, so `shortcut-target.ts` is not used. To keep the "never delete documents and photos" rule, a folder holding Office documents or camera photos is also refused. Without administrator rights the paths of elevated programs are not visible. `npm run check`: 4027 passed, 3 skipped, 0 lint errors.
-- [ ] 5. Scan: updates, developer downloads, caches, installer leftovers, Recycle Bin
+- [x] 5. Scan: updates, developer downloads, caches, installer leftovers, Recycle Bin
   - `guided/providers/`; per-drive Recycle Bin added to `recycle-bin-cleaner.ts`. Reuse existing paths from `rules/win32/`.
   - Test: fixture tree gives the right items, sizes and risk; absent categories give nothing.
   - Verify: `npx vitest run src/main/guided`.
+  - Done: `guided/providers/` (`locations.ts`, `scan.ts`), `shared/guided-types.ts`, sources in `docs/guided-locations.md` (several folders have no official source). Task 7 must not use `finalizeRecycleBinShell`, which still empties every drive. A read-only scan of this PC took 0.6 s and counted the Recycle Bin per drive correctly. `npm run check`: exit 0, 234 files, 4045 passed, 3 skipped, 0 lint errors.
 - [ ] 6. Scan: removed programs, AI sessions, runtimes, unused programs, warnings
   - Reuse `getInstalledProgramsFull`, `matchesInstalledProgram`, `collectAntivirusStatus`; add Store apps.
   - Name-only matches are "check first". Runtimes are not selectable. Programs only link to Windows uninstall. Warnings for licence-bypass tools and two antivirus products.

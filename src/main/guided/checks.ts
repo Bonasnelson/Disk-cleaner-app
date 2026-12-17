@@ -119,7 +119,7 @@ function contentFailures(
 }
 
 /** Is the folder path written in this text, on its own or with something below it? */
-function mentions(text: string, folder: string): boolean {
+export function mentions(text: string, folder: string): boolean {
   const haystack = text.toLowerCase().replace(/\//g, '\\').replace(/\\\\/g, '\\')
   const needle = win32.normalize(folder).toLowerCase().replace(/\\+$/, '')
   for (let at = haystack.indexOf(needle); at >= 0; at = haystack.indexOf(needle, at + 1)) {

@@ -44,3 +44,10 @@ describe('queryRecycleBinStats', () => {
     expect(options).toMatchObject({ windowsHide: true, timeout: 15_000 })
   })
 })
+
+describe('queryRecycleBinStats for one drive', () => {
+  it.each(['', 'CD', "C')", '1'])('refuses "%s" as a drive letter', async (drive) => {
+    execTracked.mockReset()
+    await expect(queryRecycleBinStats(drive)).rejects.toThrow('drive letter')
+  })
+})
