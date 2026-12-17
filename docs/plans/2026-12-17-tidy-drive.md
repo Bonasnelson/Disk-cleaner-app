@@ -38,12 +38,13 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
 
 ## Phase 2: Guided Cleanup (new code in `src/main/guided/`)
 
-- [ ] 4. Safety checks (before anything can delete)
+- [x] 4. Safety checks (before anything can delete)
   - Protected locations, links, in use (process, service, driver, locked file), referenced (environment variables, shortcuts), unsaved work or database, passwords/bookmarks/keys.
   - Reuse `isDeletionRoot`, `findWindowsFileBlockers` (`cleaner-blockers.ts`), `shortcut-target.ts`, the user's exclusions.
   - A check that errors or times out fails. Database files are allowed only in locations defined as rebuildable caches (Continue index, Service Worker).
   - Test: one failing case per check, including a junction, a held file and a fake password file.
   - Verify: `npx vitest run src/main/guided` passes.
+  - Done: `src/main/guided/` (`checks.ts`, `protected-paths.ts`, `inspect-tree.ts`, `system-facts.ts`); `queryFileBlockers` reports a failed lock lookup. Shortcuts are read in the same PowerShell pass, so `shortcut-target.ts` is not used. To keep the "never delete documents and photos" rule, a folder holding Office documents or camera photos is also refused. Without administrator rights the paths of elevated programs are not visible. `npm run check`: 4027 passed, 3 skipped, 0 lint errors.
 - [ ] 5. Scan: updates, developer downloads, caches, installer leftovers, Recycle Bin
   - `guided/providers/`; per-drive Recycle Bin added to `recycle-bin-cleaner.ts`. Reuse existing paths from `rules/win32/`.
   - Test: fixture tree gives the right items, sizes and risk; absent categories give nothing.

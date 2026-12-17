@@ -41,7 +41,8 @@ interface RestartManagerProcess {
   executablePath?: unknown
 }
 
-const RESTART_MANAGER_SCRIPT = `Add-Type -TypeDefinition @'
+const RESTART_MANAGER_SCRIPT = `$ErrorActionPreference = 'Stop'
+Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -93,23 +94,23 @@ public static class KuduRestartManager {
     uint handle;
     var key = new StringBuilder(CCH_RM_SESSION_KEY + 1);
     int result = RmStartSession(out handle, 0, key);
-    if (result != ERROR_SUCCESS) return new RM_PROCESS_INFO[0];
+    if (result != ERROR_SUCCESS) throw new Exception("RmStartSession " + result);
 
     try {
       result = RmRegisterResources(handle, (uint)paths.Length, paths, 0, null, 0, null);
-      if (result != ERROR_SUCCESS) return new RM_PROCESS_INFO[0];
+      if (result != ERROR_SUCCESS) throw new Exception("RmRegisterResources " + result);
 
       uint needed = 0;
       uint count = 0;
       uint reasons = 0;
       result = RmGetList(handle, out needed, ref count, null, ref reasons);
-      if (result == ERROR_SUCCESS || needed == 0) return new RM_PROCESS_INFO[0];
-      if (result != ERROR_MORE_DATA) return new RM_PROCESS_INFO[0];
+      if (result == ERROR_SUCCESS) return new RM_PROCESS_INFO[0];
+      if (result != ERROR_MORE_DATA) throw new Exception("RmGetList " + result);
 
       var processes = new RM_PROCESS_INFO[needed];
       count = needed;
       result = RmGetList(handle, out needed, ref count, processes, ref reasons);
-      if (result != ERROR_SUCCESS) return new RM_PROCESS_INFO[0];
+      if (result != ERROR_SUCCESS) throw new Exception("RmGetList " + result);
       if (count == processes.Length) return processes;
 
       var trimmed = new RM_PROCESS_INFO[count];
@@ -288,7 +289,18 @@ export async function collectBlockerCandidateFiles(
   return [...candidates]
 }
 
+/** The lock list for a warning: a lookup that fails just means no warning. */
 export async function findWindowsFileBlockers(paths: string[]): Promise<CleanerBlocker[]> {
+  try {
+    return await queryFileBlockers(paths)
+  } catch {
+    // This is advisory. A failed preflight must never prevent cleaning.
+    return []
+  }
+}
+
+/** The same lookup, rejecting when it cannot find out. */
+export async function queryFileBlockers(paths: string[]): Promise<CleanerBlocker[]> {
   if (paths.length === 0) return []
 
   const tempDir = await mkdtemp(join(tmpdir(), 'kudu-blockers-'))
@@ -323,9 +335,6 @@ export async function findWindowsFileBlockers(paths: string[]): Promise<CleanerB
       if (Date.now() - identity.observed > 300_000) closeCandidates.delete(pid)
     }
     return blockers
-  } catch {
-    // This is advisory. A failed preflight must never prevent cleaning.
-    return []
   } finally {
     await rm(tempDir, { recursive: true, force: true }).catch(() => {})
   }

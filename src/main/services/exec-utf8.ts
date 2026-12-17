@@ -131,7 +131,7 @@ export function killAllChildren(): void {
 export async function execTracked(
   file: string,
   args: string[],
-  opts?: Pick<ExecFileOptions, 'windowsHide' | 'cwd' | 'env'> & {
+  opts?: Pick<ExecFileOptions, 'windowsHide' | 'cwd' | 'env' | 'maxBuffer'> & {
     timeout?: number
     signal?: AbortSignal
   }
@@ -142,6 +142,7 @@ export async function execTracked(
     encoding: 'utf-8' as const,
     windowsHide: opts?.windowsHide ?? true,
     cwd: opts?.cwd,
+    ...(opts?.maxBuffer != null && { maxBuffer: opts.maxBuffer }),
     env: opts?.env
   }) as Promise<{ stdout: string; stderr: string }> & { child?: ChildProcess }
   let killed = false
