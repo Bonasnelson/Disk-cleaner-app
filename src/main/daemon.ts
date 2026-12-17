@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { FEATURES } from '../shared/features'
 import { cloudAgent } from './services/cloud-agent'
 import { getSettings, setSettings, flushSettings } from './services/settings-store'
 import { setDaemonMode } from './services/logger'
@@ -18,6 +19,13 @@ function log(msg: string): void {
  */
 export async function runDaemon(): Promise<void> {
   const args = process.argv
+
+  // The daemon only serves the cloud agent, so there is nothing to run without it.
+  if (!FEATURES.cloud) {
+    log('Error: Cloud management is turned off in this build.')
+    app.exit(1)
+    return
+  }
 
   // Enable stdout mirroring for all cloud agent logs
   setDaemonMode(true)

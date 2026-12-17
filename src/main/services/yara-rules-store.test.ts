@@ -11,6 +11,8 @@ import { mkdtempSync, readFileSync, rmSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
+// Vendor services are off in this build; switch them on to test their behaviour.
+vi.mock('../../shared/features', () => ({ FEATURES: { cloud: true, updates: true } }))
 const paths = vi.hoisted(() => ({ userData: '' }))
 vi.mock('electron', () => ({ app: { isPackaged: true, getPath: () => paths.userData } }))
 

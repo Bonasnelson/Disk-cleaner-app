@@ -1,6 +1,7 @@
 import { app, BrowserWindow } from 'electron'
 import { autoUpdater } from 'electron-updater'
 import { IPC } from '../../shared/channels'
+import { FEATURES } from '../../shared/features'
 import { getSettings } from './settings-store'
 import { retargetAppImageLaunchers } from './appimage-launchers'
 import { isPortable } from './portable'
@@ -41,12 +42,14 @@ interface InitOptions {
 
 /** electron-updater only supports AppImage on Linux and NSIS on Windows. */
 function shouldSkipUpdater(): boolean {
+  if (!FEATURES.updates) return true
   if (process.platform === 'linux' && !process.env.APPIMAGE) return true
   if (isPortable()) return true
   return false
 }
 
 function skipReason(): string {
+  if (!FEATURES.updates) return 'Updates are turned off in this build'
   if (!app.isPackaged) return 'Updates are unavailable in development builds'
   if (process.platform === 'linux' && !process.env.APPIMAGE) {
     return 'In-app updates require the AppImage build (deb/package installs use your package manager)'

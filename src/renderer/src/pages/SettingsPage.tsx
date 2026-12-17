@@ -1,3 +1,4 @@
+import { FEATURES } from '@shared/features'
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -99,18 +100,20 @@ export function SettingsPage() {
           'sectionCleaningPreferences',
           'sectionCustomFolders',
           'sectionExclusions'
-        ].map((key) => (
-          <button
-            key={key}
-            onClick={() => {
-              const section = document.getElementById(key)
-              section?.scrollIntoView({ block: 'start' })
-              section?.focus({ preventScroll: true })
-            }}
-          >
-            {t(key)}
-          </button>
-        ))}
+        ]
+          .filter((key) => FEATURES.cloud || key !== 'sectionCloudDashboard')
+          .map((key) => (
+            <button
+              key={key}
+              onClick={() => {
+                const section = document.getElementById(key)
+                section?.scrollIntoView({ block: 'start' })
+                section?.focus({ preventScroll: true })
+              }}
+            >
+              {t(key)}
+            </button>
+          ))}
       </nav>
       <div className="settings-grid">
         <Section id="sectionGeneral" title={t('sectionGeneral')}>
@@ -162,13 +165,15 @@ export function SettingsPage() {
               onChange={(v) => save({ showNotificationOnComplete: v })}
             />
           </Row>
-          <Row label={t('threatDetectionAlertsLabel')} desc={t('threatDetectionAlertsDesc')}>
-            <Toggle
-              checked={settings.showThreatNotifications}
-              onChange={(v) => save({ showThreatNotifications: v })}
-            />
-          </Row>
-          {!isPortable && (
+          {FEATURES.cloud && (
+            <Row label={t('threatDetectionAlertsLabel')} desc={t('threatDetectionAlertsDesc')}>
+              <Toggle
+                checked={settings.showThreatNotifications}
+                onChange={(v) => save({ showThreatNotifications: v })}
+              />
+            </Row>
+          )}
+          {FEATURES.updates && !isPortable && (
             <>
               <Row label={t('autoUpdateLabel')} desc={t('autoUpdateDesc')}>
                 <Toggle checked={settings.autoUpdate} onChange={(v) => save({ autoUpdate: v })} />
@@ -211,42 +216,44 @@ export function SettingsPage() {
           )}
         </Section>
 
-        <Section id="sectionCloudDashboard" title={t('sectionCloudDashboard')}>
-          <button
-            onClick={() => navigate('/cloud')}
-            className="flex w-full items-center gap-4 rounded-xl p-4 text-left transition-all"
-            style={{
-              background: 'var(--accent-muted-bg)',
-              border: '1px solid var(--accent-muted-border)'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(245,158,11,0.3)'
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = 'var(--accent-muted-border)'
-            }}
-          >
-            <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-              style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}
+        {FEATURES.cloud && (
+          <Section id="sectionCloudDashboard" title={t('sectionCloudDashboard')}>
+            <button
+              onClick={() => navigate('/cloud')}
+              className="flex w-full items-center gap-4 rounded-xl p-4 text-left transition-all"
+              style={{
+                background: 'var(--accent-muted-bg)',
+                border: '1px solid var(--accent-muted-border)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'rgba(245,158,11,0.3)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'var(--accent-muted-border)'
+              }}
             >
-              <Cloud className="h-5 w-5 text-black" strokeWidth={2} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-medium text-zinc-200">
-                {isLinked ? t('cloudLinkedCardTitle') : t('cloudUnlinkedCardTitle')}
-              </p>
-              <p className="mt-0.5 text-[12px]" style={{ color: 'var(--text-muted)' }}>
-                {isLinked ? t('cloudLinkedCardDesc') : t('cloudUnlinkedCardDesc')}
-              </p>
-            </div>
-            <ChevronRight
-              className="h-4 w-4 shrink-0"
-              style={{ color: 'var(--text-muted)' }}
-              strokeWidth={1.8}
-            />
-          </button>
-        </Section>
+              <div
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}
+              >
+                <Cloud className="h-5 w-5 text-black" strokeWidth={2} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[13px] font-medium text-zinc-200">
+                  {isLinked ? t('cloudLinkedCardTitle') : t('cloudUnlinkedCardTitle')}
+                </p>
+                <p className="mt-0.5 text-[12px]" style={{ color: 'var(--text-muted)' }}>
+                  {isLinked ? t('cloudLinkedCardDesc') : t('cloudUnlinkedCardDesc')}
+                </p>
+              </div>
+              <ChevronRight
+                className="h-4 w-4 shrink-0"
+                style={{ color: 'var(--text-muted)' }}
+                strokeWidth={1.8}
+              />
+            </button>
+          </Section>
+        )}
 
         <Section id="sectionBackups" title={t('sectionBackups', 'Backups')}>
           <BackupFolderRow

@@ -1,3 +1,4 @@
+import { isHiddenScreen } from '@/lib/hidden-screens'
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -392,7 +393,7 @@ export function Sidebar() {
       .filter((item) => {
         if (item.path === '/registry' && !features.registry) return false
         if (item.path === '/game-mode' && !features.gameMode) return false
-        return true
+        return !isHiddenScreen(item.path)
       })
       .map((item) => {
         if (!item.children) return item
@@ -403,7 +404,7 @@ export function Sidebar() {
           if (child.path === '/drivers' && !features.drivers) return false
           if (child.path === '/context-menu' && !features.contextMenu) return false
           if (child.path === '/firewall' && !features.firewallAudit) return false
-          return true
+          return !isHiddenScreen(child.path)
         })
         return { ...item, children: filtered }
       })
@@ -551,7 +552,10 @@ function BottomNav({
   isPathActive: (item: NavItemDef) => boolean
   badgeCounts: Record<string, number>
 }) {
-  const bottomNavItems = useBottomNavItems()
+  const bottomNavItems = useBottomNavItems().map((item) => ({
+    ...item,
+    children: item.children?.filter((child) => !isHiddenScreen(child.path))
+  }))
 
   return (
     <div className="px-3 pb-3 pt-2" style={{ borderTop: '1px solid var(--border-subtle)' }}>

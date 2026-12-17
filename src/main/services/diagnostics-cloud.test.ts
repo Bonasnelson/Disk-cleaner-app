@@ -4,6 +4,8 @@ import {
   diagnosticCloudResult,
   diagnosticCapabilities
 } from './diagnostics-cloud'
+// Vendor services are off in this build; switch them on to test their behaviour.
+vi.mock('../../shared/features', () => ({ FEATURES: { cloud: true, updates: true } }))
 const settings = vi.hoisted(() => ({ cloud: { apiKey: 'test-key' } }))
 vi.mock('./settings-store', () => ({
   getMachineId: () => 'device-id',

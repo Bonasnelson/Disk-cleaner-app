@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+// Vendor services are off in this build; switch them on to test their behaviour.
+vi.mock('../../shared/features', () => ({ FEATURES: { cloud: true, updates: true } }))
 const send = vi.fn()
 const isDestroyed = vi.fn(() => false)
 const isCrashed = vi.fn(() => false)

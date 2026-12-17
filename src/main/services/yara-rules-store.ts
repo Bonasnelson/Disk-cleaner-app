@@ -11,6 +11,7 @@ import {
 import { join } from 'path'
 import { createHash } from 'crypto'
 import { app } from 'electron'
+import { FEATURES } from '../../shared/features'
 
 // ─── Constants ───────────────────────────────────────────────
 
@@ -186,6 +187,9 @@ export async function fetchAndCacheRules(url: string): Promise<{
   error?: string
   stats?: { rulesCount: number; version: string }
 }> {
+  if (!FEATURES.cloud) {
+    return { success: false, error: 'Malware rule downloads are turned off in this build' }
+  }
   try {
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS)
@@ -317,6 +321,7 @@ export function startPeriodicRuleChecks(
   intervalMs: number = DEFAULT_CHECK_INTERVAL_MS
 ): void {
   stopPeriodicRuleChecks()
+  if (!FEATURES.cloud) return
   _onRulesUpdated = onUpdated
 
   const check = async () => {

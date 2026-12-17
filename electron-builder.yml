@@ -104,6 +104,5 @@ deb:
     - libfuse2 | libfuse2t64
   afterInstall: scripts/deb-postinstall.sh
 
-publish:
-  provider: github
-  releaseType: release
+# No update feed until this fork has its own.
+publish: null

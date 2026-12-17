@@ -58,6 +58,7 @@ import type {
 import type { ScanResult, CloudActionEntry, StartupSafetyResult } from '../../shared/types'
 import { addCloudHistoryEntry } from './cloud-history-store'
 import { downloadAndUpdateBlacklist, loadBlacklist } from './threat-blacklist-store'
+import { FEATURES } from '../../shared/features'
 import { fetchAndCacheRules } from './yara-rules-store'
 import { resetYaraEngine } from '../ipc/malware-scanner.ipc'
 import { threatMonitor } from './threat-monitor'
@@ -436,6 +437,7 @@ class CloudAgentService {
   }
 
   async link(apiKey: string): Promise<{ success: boolean; error?: string }> {
+    if (!FEATURES.cloud) return { success: false, error: 'Cloud is turned off in this build' }
     try {
       // Stop any existing connection before re-linking
       this.stop()
@@ -524,6 +526,10 @@ class CloudAgentService {
   }
 
   async start(): Promise<void> {
+    if (!FEATURES.cloud) {
+      this.status = 'dormant'
+      return
+    }
     const settings = getSettings()
     this.apiKey = settings.cloud.apiKey
     this.deviceId = getMachineId()

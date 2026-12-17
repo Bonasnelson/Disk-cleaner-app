@@ -1,5 +1,6 @@
 import { scrypt } from 'crypto'
 import { getMachineId, getSettings } from './settings-store'
+import { FEATURES } from '../../shared/features'
 import { diagnosticId, validDiagnosticReport } from '../../shared/performance-diagnostics'
 import type {
   DiagnosticCapabilities,
@@ -37,6 +38,7 @@ export async function diagnosticsRequest(
   body?: string,
   expectedAccount?: string
 ): Promise<unknown> {
+  if (!FEATURES.cloud) throw new Error('Cloud is turned off in this build.')
   if (!(diagnosticId(id) || (id === 'capabilities' && method === 'GET')))
     throw new Error('Invalid diagnostic request')
   const key = getSettings().cloud.apiKey

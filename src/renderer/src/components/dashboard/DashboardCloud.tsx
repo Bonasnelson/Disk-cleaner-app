@@ -1,3 +1,4 @@
+import { FEATURES } from '@shared/features'
 import { ArrowRight, Cloud } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -21,7 +22,7 @@ export function DashboardCloud({
 
   // Linking already verifies a subscription. Do not nag customers during a
   // reconnect or temporary outage, but restore the offer for expired plans.
-  if (linked && connection !== 'subscription-required') return children
+  if (!FEATURES.cloud || (linked && connection !== 'subscription-required')) return children
 
   return (
     <section

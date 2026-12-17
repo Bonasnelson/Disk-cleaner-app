@@ -1,3 +1,4 @@
+import { FEATURES } from '@shared/features'
 import { useTranslation } from 'react-i18next'
 import {
   CodeXml,
@@ -39,7 +40,7 @@ export function AboutPage() {
           </div>
         </div>
 
-        {isPortable ? (
+        {!FEATURES.updates ? null : isPortable ? (
           <div className="mt-5 space-y-3">
             <p className="text-[12px] text-zinc-400">
               {t('portableUpdatesDesc', {

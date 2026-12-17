@@ -1,3 +1,4 @@
+import { FEATURES } from '@shared/features'
 import { DownloadsReviewPage } from './pages/DownloadsReviewPage'
 import { AppSpacePage } from './pages/AppSpacePage'
 import { StorageHistoryPage } from './pages/StorageHistoryPage'
@@ -179,18 +180,20 @@ export function App() {
             <Route path="/disk-maintenance" element={<DiskMaintenancePage />} />
             <Route path="/network" element={<NetworkCleanupPage />} />
             <Route path="/malware" element={<MalwareScannerPage />} />
-            <Route path="/threat-monitor" element={<ThreatMonitorPage />} />
-            <Route path="/cve" element={<CveScannerPage />} />
+            {FEATURES.cloud && <Route path="/threat-monitor" element={<ThreatMonitorPage />} />}
+            {FEATURES.cloud && <Route path="/cve" element={<CveScannerPage />} />}
             <Route path="/game-mode" element={<GameModePage />} />
-            <Route path="/performance-diagnostics" element={<PerformanceDiagnosticsPage />} />
+            {FEATURES.cloud && (
+              <Route path="/performance-diagnostics" element={<PerformanceDiagnosticsPage />} />
+            )}
             <Route path="/performance" element={<PerformanceMonitorPage />} />
             <Route path="/uninstaller" element={<UninstallerPage />} />
             <Route path="/history" element={<HistoryPage />} />
             <Route path="/recovery" element={<RecoveryPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/cloud" element={<CloudPage />} />
-            <Route path="/breach-monitor" element={<BreachMonitorPage />} />
+            {FEATURES.cloud && <Route path="/cloud" element={<CloudPage />} />}
+            {FEATURES.cloud && <Route path="/breach-monitor" element={<BreachMonitorPage />} />}
             {/* Standalone pages */}
             <Route path="/privacy" element={<PrivacyShieldPage />} />
             <Route path="/services" element={<ServiceManagerPage />} />

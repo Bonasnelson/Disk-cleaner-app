@@ -1,3 +1,4 @@
+import { isHiddenScreen } from '@/lib/hidden-screens'
 import type { PlatformInfo } from '@shared/types'
 
 export type DashboardGoal = 'space' | 'speed' | 'protection'
@@ -45,6 +46,7 @@ export function getGoalTools(goal: DashboardGoal, info: PlatformInfo): GoalTool[
   return tools[goal].filter(
     (tool) =>
       (!tool.feature || info.features[tool.feature]) &&
-      (!tool.windowsOnly || info.platform === 'win32')
+      (!tool.windowsOnly || info.platform === 'win32') &&
+      !isHiddenScreen(tool.path)
   )
 }

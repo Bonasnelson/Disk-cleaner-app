@@ -21,14 +21,16 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
   - Run `npm ci`, `npm run check`, and build the unchanged fork with `npm run package:win -- --publish never`.
   - Test: none (import). Verify: check result and built files recorded; any failure that already exists is listed.
   - Done: `npm run check` -> 228 files, 3980 passed, 3 skipped, 0 lint errors (153 warnings); `npm run package:win -- --publish never` -> installer, portable exe and portable zip in `dist/`. Install needs npm 11 (`npx npm@11 ci`). Publish and deploy workflows kept but their automatic triggers removed, because tests read them.
-- [ ] 2. Turn off cloud, updates and telemetry
+- [x] 2. Turn off cloud, updates and telemetry
   - `src/shared/features.ts` (new flags), `src/main/index.ts` (`initAutoUpdater`, `cloudAgent.start`), `daemon.ts`, `ipc/malware-scanner.ipc.ts` (rule download), `electron-builder.yml` (`publish`), `Sidebar.tsx` and `App.tsx` (hide Threat Monitor, Vulnerability Scanner, Breach Monitor, Diagnostics, Cloud).
   - Test: agent, updater and rule download make no request when off.
   - Verify: `npm run check`; run the app and confirm its processes open no connection to Kudu or update hosts.
+  - Done: `npm run check` -> exit 0, 230 files, 3986 passed, 3 skipped, 0 lint errors. Built app on a fresh profile, watched 75 s (4 processes): no outside connections, no vendor names in the DNS cache. Hidden screens checked in the running app. The packaged build's update check is covered by a test only.
 - [ ] 3. Rebrand and drop always-administrator
   - `src/shared/brand.ts` (name in one place), `scripts/rebrand.mjs` (re-runnable replacement in locale text), new app ID, data folder, startup task name and placeholder icon. Internal names (`window.kudu`) stay, so later Kudu updates still merge.
   - `electron-builder.yml`: `asInvoker`, installer stays per-machine. Startup task no longer elevated. Admin tools use the existing `AdminBanner` / `relaunchWindowsAsAdmin`.
   - Update `build-config.test.ts`, which requires administrator today (the requirement changed).
+  - Also: vendor links opened on click (help pages, releases, issues, sponsors, share links, systemd `Documentation=`), and the About text that offers update checks.
   - Test: no "Kudu" in user-visible text or build settings; licence and copyright kept.
   - Verify: `npm run check`; installer and portable build; every Part 2 screen opens in dark and light.
 
