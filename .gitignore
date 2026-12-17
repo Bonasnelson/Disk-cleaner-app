@@ -1,0 +1,25 @@
+node_modules/
+out/
+dist/
+test-results/
+*.log
+.DS_Store
+Thumbs.db
+cloud/
+CLOUD-COMMANDS.md
+manifests/
+resources/yara-rules/
+
+# Secrets and private data
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Editor, coverage and temporary files
+.vscode/
+.idea/
+coverage/
+.tmp/
