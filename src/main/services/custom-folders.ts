@@ -8,6 +8,7 @@ import type {
   CustomFolderScan,
   CustomFolderTrashResult
 } from '../../shared/custom-folders'
+import { APP_NAME, UPSTREAM_NAME } from '../../shared/brand'
 import { DownloadsClaimBatch, sameDownloadIdentity } from './downloads-claim'
 import type { DownloadIdentity } from './downloads-claim'
 import { isExcludedResolved } from './file-utils'
@@ -21,6 +22,12 @@ const within = (path: string, root: string): boolean =>
   key(path) === key(root) || key(path).startsWith(key(root) + sep)
 const sameDirectory = (a: BigIntStats, b: BigIntStats): boolean =>
   a.dev === b.dev && a.ino === b.ino && a.birthtimeNs === b.birthtimeNs
+
+// Recovery folders hold the user's own files, including those the original app left.
+const RECOVERY_FOLDER = new RegExp(
+  `^(?:${APP_NAME}|${UPSTREAM_NAME}) (?:Downloads|Custom Folder) Recovery-`,
+  'i'
+)
 
 const BROAD_UNIX_ROOTS = new Set([
   '/home',
@@ -101,9 +108,12 @@ export function assertCustomFolderPath(path: string, home = homedir()): void {
         : ['/usr', '/bin', '/sbin', '/etc', '/boot', '/dev', '/proc', '/sys', '/root']
   if (
     protectedRoots.some((root) => within(resolved, root) || within(root, resolved)) ||
-    /(^|[\\/])(\$recycle\.bin|system volume information|Kudu (Downloads|Custom Folder) Recovery-[^\\/]*)($|[\\/])/i.test(
-      resolved
-    )
+    resolved
+      .split(/[\\/]/)
+      .some(
+        (part) =>
+          /^(\$recycle\.bin|system volume information)$/i.test(part) || RECOVERY_FOLDER.test(part)
+      )
   )
     throw new Error('System and recovery folders cannot be custom cleanup targets.')
 }
@@ -263,10 +273,7 @@ export class CustomFolders {
             }
             const path = join(directory.path, entry.name)
             try {
-              if (
-                entry.name.startsWith('Kudu Downloads Recovery-') ||
-                entry.name.startsWith('Kudu Custom Folder Recovery-')
-              ) {
+              if (RECOVERY_FOLDER.test(entry.name)) {
                 result.skipped++
                 continue
               }
@@ -370,7 +377,7 @@ export class CustomFolders {
                   )
                 },
                 undefined,
-                'Kudu Custom Folder Recovery-'
+                `${APP_NAME} Custom Folder Recovery-`
               )
               claims.set(parent, claim)
             }

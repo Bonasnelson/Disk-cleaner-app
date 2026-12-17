@@ -1,11 +1,11 @@
 {
   "pageTitle": "Monitor minacce",
   "pageDescription": "Monitoraggio in tempo reale delle connessioni di rete rispetto a elenchi di minacce noti.",
-  "checkingConnection": "Verifica della connessione a Kudu Cloud…",
+  "checkingConnection": "Verifica della connessione a Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro richiesto",
-    "description": "Collega questo dispositivo a Kudu Cloud Pro per ricevere l'attuale blacklist delle minacce e monitorare l'attività di rete sospetta.",
-    "action": "Visualizza Kudu Cloud"
+    "title": "Tidy Drive Cloud Pro richiesto",
+    "description": "Collega questo dispositivo a Tidy Drive Cloud Pro per ricevere l'attuale blacklist delle minacce e monitorare l'attività di rete sospetta.",
+    "action": "Visualizza Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "La connessione Cloud richiede attenzione",
@@ -13,7 +13,7 @@
     "action": "Controlla la connessione Cloud"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro richiesto",
+    "title": "Tidy Drive Cloud Pro richiesto",
     "description": "Il monitoraggio delle minacce è una funzionalità Pro. Aggiorna il tuo piano Cloud per ricevere la blacklist delle minacce in tempo reale su questo dispositivo.",
     "action": "Visualizza i piani Cloud"
   },

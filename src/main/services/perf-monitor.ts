@@ -198,7 +198,7 @@ export class PerfMonitorService {
         return {
           success: false,
           error: requiresAdmin
-            ? 'Access denied. Run Kudu as Administrator to end this process.'
+            ? 'Access denied. Run Tidy Drive as Administrator to end this process.'
             : `Failed to end process: ${message}`,
           requiresAdmin
         }

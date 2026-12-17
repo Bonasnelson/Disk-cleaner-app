@@ -593,11 +593,11 @@ async function cleanDatabasesCli(itemIds: string[]): Promise<CleanResult> {
 function printHelp(): void {
   log(
     `
-Kudu CLI — Full-featured command line interface
+Tidy Drive CLI — Full-featured command line interface
 
 Usage:
-  kudu --cli <command> [subcommand] [options]
-  kudu --daemon [--api-key <key>]
+  tidy-drive --cli <command> [subcommand] [options]
+  tidy-drive --daemon [--api-key <key>]
 
 Daemon Mode (headless cloud agent):
   --daemon                     Start as headless cloud agent daemon
@@ -726,17 +726,17 @@ Optional native cleanup:
                          with --clean; savings are not estimated.
 
 Examples:
-  kudu --cli scan --all --clean        Scan & clean all file categories
-  kudu --cli registry scan --json      Scan registry, JSON output
-  kudu --cli debloat scan              List removable bloatware
-  kudu --cli startup list              Show startup items
-  kudu --cli malware scan              Run malware scan
-  kudu --cli perf info                 Show system specs
-  kudu --cli config set cloud.apiKey my-key   Set cloud API key
-  kudu --cli metrics                   Print Prometheus metrics
-  kudu --cli metrics-server --port 9200  Start metrics endpoint
-  kudu --daemon                        Run headless cloud agent
-  sudo kudu --cli service install      Install as Linux service
+  tidy-drive --cli scan --all --clean        Scan & clean all file categories
+  tidy-drive --cli registry scan --json      Scan registry, JSON output
+  tidy-drive --cli debloat scan              List removable bloatware
+  tidy-drive --cli startup list              Show startup items
+  tidy-drive --cli malware scan              Run malware scan
+  tidy-drive --cli perf info                 Show system specs
+  tidy-drive --cli config set cloud.apiKey my-key   Set cloud API key
+  tidy-drive --cli metrics                   Print Prometheus metrics
+  tidy-drive --cli metrics-server --port 9200  Start metrics endpoint
+  tidy-drive --daemon                        Run headless cloud agent
+  sudo tidy-drive --cli service install      Install as Linux service
 `.trim()
   )
 }
@@ -774,7 +774,7 @@ async function handleRegistry(args: string[], ctx: CliContext): Promise<number |
     cliOut(ctx, result)
     return exitCodeForRegistryFix(result)
   } else {
-    cliUsage(ctx, 'kudu --cli registry <scan|fix> [--all] [--json]')
+    cliUsage(ctx, 'tidy-drive --cli registry <scan|fix> [--all] [--json]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -804,7 +804,7 @@ async function handleStartup(args: string[], ctx: CliContext): Promise<number | 
   } else if (sub === 'disable' || sub === 'enable') {
     const name = args.slice(1).join(' ')
     if (!name) {
-      cliUsage(ctx, `kudu --cli startup ${sub} <name>`)
+      cliUsage(ctx, `tidy-drive --cli startup ${sub} <name>`)
       return ExitCode.INVALID_ARGS
     }
     const items = await listStartupItems()
@@ -825,7 +825,7 @@ async function handleStartup(args: string[], ctx: CliContext): Promise<number | 
   } else if (sub === 'delete') {
     const name = args.slice(1).join(' ')
     if (!name) {
-      cliUsage(ctx, 'kudu --cli startup delete <name>')
+      cliUsage(ctx, 'tidy-drive --cli startup delete <name>')
       return ExitCode.INVALID_ARGS
     }
     const items = await listStartupItems()
@@ -837,7 +837,7 @@ async function handleStartup(args: string[], ctx: CliContext): Promise<number | 
     const result = await deleteStartupItem(item.name, item.location, item.source)
     cliOut(ctx, result)
   } else {
-    cliUsage(ctx, 'kudu --cli startup <list|boot-trace|disable|enable|delete> [name]')
+    cliUsage(ctx, 'tidy-drive --cli startup <list|boot-trace|disable|enable|delete> [name]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -874,7 +874,7 @@ async function handleDebloat(args: string[], ctx: CliContext): Promise<number | 
     } else {
       const pkgArg = args.find((a) => a !== 'remove' && !a.startsWith('--'))
       if (!pkgArg) {
-        cliUsage(ctx, 'kudu --cli debloat remove <pkg1,pkg2,...> or --all')
+        cliUsage(ctx, 'tidy-drive --cli debloat remove <pkg1,pkg2,...> or --all')
         return ExitCode.INVALID_ARGS
       }
       const packageNames = pkgArg
@@ -888,7 +888,7 @@ async function handleDebloat(args: string[], ctx: CliContext): Promise<number | 
       cliOut(ctx, result)
     }
   } else {
-    cliUsage(ctx, 'kudu --cli debloat <scan|remove> [packages|--all]')
+    cliUsage(ctx, 'tidy-drive --cli debloat <scan|remove> [packages|--all]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -911,7 +911,7 @@ async function handleDisk(args: string[], ctx: CliContext): Promise<number | voi
   } else if (sub === 'analyze') {
     const drive = args[1]?.replace(':', '')
     if (!drive) {
-      cliUsage(ctx, 'kudu --cli disk analyze <drive-letter>')
+      cliUsage(ctx, 'tidy-drive --cli disk analyze <drive-letter>')
       return ExitCode.INVALID_ARGS
     }
     cliLog(ctx, `Analyzing drive ${drive}:...`)
@@ -930,7 +930,7 @@ async function handleDisk(args: string[], ctx: CliContext): Promise<number | voi
   } else if (sub === 'file-types') {
     const drive = args[1]?.replace(':', '')
     if (!drive) {
-      cliUsage(ctx, 'kudu --cli disk file-types <drive-letter>')
+      cliUsage(ctx, 'tidy-drive --cli disk file-types <drive-letter>')
       return ExitCode.INVALID_ARGS
     }
     cliLog(ctx, `Analyzing file types on ${drive}:...`)
@@ -942,7 +942,7 @@ async function handleDisk(args: string[], ctx: CliContext): Promise<number | voi
         cliLog(ctx, `  ${t.extension}: ${t.fileCount} files, ${formatBytes(t.totalSize)}`)
     }
   } else {
-    cliUsage(ctx, 'kudu --cli disk <drives|analyze|file-types> [drive-letter]')
+    cliUsage(ctx, 'tidy-drive --cli disk <drives|analyze|file-types> [drive-letter]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -972,7 +972,7 @@ async function handleNetwork(args: string[], ctx: CliContext): Promise<number | 
     const result = await cleanNetworkItems(toClean)
     cliOut(ctx, result)
   } else {
-    cliUsage(ctx, 'kudu --cli network <scan|clean> [--all]')
+    cliUsage(ctx, 'tidy-drive --cli network <scan|clean> [--all]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1003,7 +1003,7 @@ async function handleMalware(args: string[], ctx: CliContext): Promise<number | 
       .filter((a) => !a.startsWith('--'))
       .join(' ')
     if (!path) {
-      cliUsage(ctx, 'kudu --cli malware quarantine <path>')
+      cliUsage(ctx, 'tidy-drive --cli malware quarantine <path>')
       return ExitCode.INVALID_ARGS
     }
     const result = await quarantineMalware([path])
@@ -1014,13 +1014,13 @@ async function handleMalware(args: string[], ctx: CliContext): Promise<number | 
       .filter((a) => !a.startsWith('--'))
       .join(' ')
     if (!path) {
-      cliUsage(ctx, 'kudu --cli malware delete <path>')
+      cliUsage(ctx, 'tidy-drive --cli malware delete <path>')
       return ExitCode.INVALID_ARGS
     }
     const result = await deleteMalware([path])
     cliOut(ctx, result)
   } else {
-    cliUsage(ctx, 'kudu --cli malware <scan|quarantine|delete> [path]')
+    cliUsage(ctx, 'tidy-drive --cli malware <scan|quarantine|delete> [path]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1058,7 +1058,7 @@ async function handlePrivacy(args: string[], ctx: CliContext): Promise<number | 
     const applyResult = await applyPrivacySettings(toApply)
     cliOut(ctx, applyResult)
   } else {
-    cliUsage(ctx, 'kudu --cli privacy <scan|apply> [--all]')
+    cliUsage(ctx, 'tidy-drive --cli privacy <scan|apply> [--all]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1089,7 +1089,7 @@ export async function handleDrivers(args: string[], ctx: CliContext): Promise<nu
   } else if (sub === 'clean') {
     const nameArg = args.find((a) => a !== 'clean' && !a.startsWith('--'))
     if (!nameArg) {
-      cliUsage(ctx, 'kudu --cli drivers clean <name1,name2,...>')
+      cliUsage(ctx, 'tidy-drive --cli drivers clean <name1,name2,...>')
       return ExitCode.INVALID_ARGS
     }
     const names = nameArg
@@ -1145,7 +1145,7 @@ export async function handleDrivers(args: string[], ctx: CliContext): Promise<nu
             : []
         })()
     if (toInstall.length === 0) {
-      cliUsage(ctx, 'kudu --cli drivers update <id,...> or --all')
+      cliUsage(ctx, 'tidy-drive --cli drivers update <id,...> or --all')
       return ExitCode.INVALID_ARGS
     }
     // Only install updates that are actually offered. Ignored IDs are refused
@@ -1177,7 +1177,7 @@ export async function handleDrivers(args: string[], ctx: CliContext): Promise<nu
   } else if (sub === 'ignore' || sub === 'unignore') {
     const idArg = args.find((a) => a !== sub && !a.startsWith('--'))
     if (!idArg) {
-      cliUsage(ctx, `kudu --cli drivers ${sub} <update-id,...>`)
+      cliUsage(ctx, `tidy-drive --cli drivers ${sub} <update-id,...>`)
       return ExitCode.INVALID_ARGS
     }
     const ids = idArg
@@ -1200,7 +1200,7 @@ export async function handleDrivers(args: string[], ctx: CliContext): Promise<nu
   } else {
     cliUsage(
       ctx,
-      'kudu --cli drivers <scan|clean|check-updates|update|ignore|unignore> [names|ids|--all]'
+      'tidy-drive --cli drivers <scan|clean|check-updates|update|ignore|unignore> [names|ids|--all]'
     )
     return ExitCode.INVALID_ARGS
   }
@@ -1226,7 +1226,7 @@ async function handleServices(args: string[], ctx: CliContext): Promise<number |
       .filter((a) => !a.startsWith('--'))
       .join(' ')
     if (!name) {
-      cliUsage(ctx, `kudu --cli services ${sub} <service-name>`)
+      cliUsage(ctx, `tidy-drive --cli services ${sub} <service-name>`)
       return ExitCode.INVALID_ARGS
     }
     const targetType = sub === 'disable' ? 'Disabled' : sub === 'auto' ? 'Automatic' : 'Manual'
@@ -1234,7 +1234,7 @@ async function handleServices(args: string[], ctx: CliContext): Promise<number |
     const result = await applyServiceChanges([{ name, targetStartType: targetType }])
     cliOut(ctx, result)
   } else {
-    cliUsage(ctx, 'kudu --cli services <scan|disable|enable|manual|auto> [service-name]')
+    cliUsage(ctx, 'tidy-drive --cli services <scan|disable|enable|manual|auto> [service-name]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1257,7 +1257,7 @@ async function handlePrograms(args: string[], ctx: CliContext): Promise<number |
         )
     }
   } else {
-    cliUsage(ctx, 'kudu --cli programs list')
+    cliUsage(ctx, 'tidy-drive --cli programs list')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1317,7 +1317,7 @@ async function handleUpdates(args: string[], ctx: CliContext): Promise<number | 
       }))
     }
     if (items.length === 0) {
-      cliUsage(ctx, 'kudu --cli updates run <id,...> or --all')
+      cliUsage(ctx, 'tidy-drive --cli updates run <id,...> or --all')
       return ExitCode.INVALID_ARGS
     }
     cliLog(ctx, `Updating ${items.length} apps...`)
@@ -1329,7 +1329,7 @@ async function handleUpdates(args: string[], ctx: CliContext): Promise<number | 
     })
     cliOut(ctx, result)
   } else {
-    cliUsage(ctx, 'kudu --cli updates <check|run> [ids|--all]')
+    cliUsage(ctx, 'tidy-drive --cli updates <check|run> [ids|--all]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1365,13 +1365,13 @@ async function handlePerf(args: string[], ctx: CliContext): Promise<number | voi
   } else if (sub === 'kill') {
     const pid = parseInt(args[1])
     if (isNaN(pid)) {
-      cliUsage(ctx, 'kudu --cli perf kill <pid>')
+      cliUsage(ctx, 'tidy-drive --cli perf kill <pid>')
       return ExitCode.INVALID_ARGS
     }
     const result = await perf.killProcess(pid)
     cliOut(ctx, result)
   } else {
-    cliUsage(ctx, 'kudu --cli perf <info|disk-health|kill> [pid]')
+    cliUsage(ctx, 'tidy-drive --cli perf <info|disk-health|kill> [pid]')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1379,7 +1379,7 @@ async function handlePerf(args: string[], ctx: CliContext): Promise<number | voi
 export async function handleLeftovers(args: string[], ctx: CliContext): Promise<number | void> {
   const sub = args[0]
   const selectedPaths = new Set<string>()
-  const usage = 'kudu --cli leftovers scan | leftovers clean --path <path> [--path <path> ...]'
+  const usage = 'tidy-drive --cli leftovers scan | leftovers clean --path <path> [--path <path> ...]'
   if (sub === 'clean') {
     for (let i = 1; i < args.length; i += 2) {
       if (args[i] !== '--path' || !args[i + 1] || !win32.isAbsolute(args[i + 1])) {
@@ -1443,7 +1443,7 @@ export async function handleLeftovers(args: string[], ctx: CliContext): Promise<
       return exitCodeForCleanResult(cleanResult)
     }
   } else {
-    cliUsage(ctx, 'kudu --cli leftovers <scan|clean>')
+    cliUsage(ctx, 'tidy-drive --cli leftovers <scan|clean>')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1541,7 +1541,7 @@ async function handleCve(args: string[], ctx: CliContext): Promise<number | void
       return ExitCode.GENERAL_ERROR
     }
   } else {
-    cliUsage(ctx, 'kudu --cli cve <list>')
+    cliUsage(ctx, 'tidy-drive --cli cve <list>')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1570,7 +1570,7 @@ async function handleHistory(args: string[], ctx: CliContext): Promise<number | 
     clearHistory()
     cliOut(ctx, ctx.json ? { message: 'History cleared' } : 'Scan history cleared.')
   } else {
-    cliUsage(ctx, 'kudu --cli history <list|clear>')
+    cliUsage(ctx, 'tidy-drive --cli history <list|clear>')
     return ExitCode.INVALID_ARGS
   }
 }
@@ -1581,7 +1581,7 @@ async function handleRestorePoint(args: string[], ctx: CliContext): Promise<numb
     args
       .slice(1)
       .filter((a) => !a.startsWith('--'))
-      .join(' ') || 'Kudu CLI restore point'
+      .join(' ') || 'Tidy Drive CLI restore point'
 
   if (args[0] === 'create') {
     cliLog(ctx, `Creating restore point: ${description}...`)
@@ -1589,12 +1589,12 @@ async function handleRestorePoint(args: string[], ctx: CliContext): Promise<numb
     cliOut(ctx, result)
     return exitCodeForRestorePoint(result)
   } else {
-    cliUsage(ctx, 'kudu --cli restore-point create [description]')
+    cliUsage(ctx, 'tidy-drive --cli restore-point create [description]')
     return ExitCode.INVALID_ARGS
   }
 }
 
-const REPAIR_USAGE = 'kudu --cli repair <gpu-restart|winre-status> [--verbose]'
+const REPAIR_USAGE = 'tidy-drive --cli repair <gpu-restart|winre-status> [--verbose]'
 
 async function handleRepair(args: string[], ctx: CliContext): Promise<number | void> {
   const sub = args[0]
@@ -1734,8 +1734,8 @@ async function handleConfig(args: string[], ctx: CliContext): Promise<number | v
       if (ctx.json) {
         cliOut(ctx, { error: 'invalid_usage', usage: 'config set <key> <value>' })
       } else {
-        cliLog(ctx, 'Usage: kudu --cli config set <key> <value>')
-        cliLog(ctx, 'Example: kudu --cli config set cloud.apiKey your-key-here')
+        cliLog(ctx, 'Usage: tidy-drive --cli config set <key> <value>')
+        cliLog(ctx, 'Example: tidy-drive --cli config set cloud.apiKey your-key-here')
       }
       return ExitCode.INVALID_ARGS
     }
@@ -1770,12 +1770,12 @@ async function handleConfig(args: string[], ctx: CliContext): Promise<number | v
     if (ctx.json) {
       cliOut(ctx, { error: 'invalid_usage', usage: 'config <get|set> [key] [value]' })
     } else {
-      cliLog(ctx, 'Usage: kudu --cli config <get|set> [key] [value]')
+      cliLog(ctx, 'Usage: tidy-drive --cli config <get|set> [key] [value]')
       cliLog(ctx, '')
       cliLog(ctx, 'Examples:')
-      cliLog(ctx, '  kudu --cli config get                        Show all settings')
-      cliLog(ctx, '  kudu --cli config get cloud.apiKey            Show API key (masked)')
-      cliLog(ctx, '  kudu --cli config set cloud.apiKey my-key     Set API key')
+      cliLog(ctx, '  tidy-drive --cli config get                        Show all settings')
+      cliLog(ctx, '  tidy-drive --cli config get cloud.apiKey            Show API key (masked)')
+      cliLog(ctx, '  tidy-drive --cli config set cloud.apiKey my-key     Set API key')
     }
     return ExitCode.INVALID_ARGS
   }
@@ -1807,7 +1807,7 @@ async function handleService(args: string[], ctx: CliContext): Promise<number | 
   const { writeFileSync, existsSync: fsExistsSync, unlinkSync } = await import('fs')
   const { execFileSync } = await import('child_process')
 
-  const serviceName = 'kudu'
+  const serviceName = 'tidy-drive'
   const servicePath = `/etc/systemd/system/${serviceName}.service`
   const exePath = app.getPath('exe')
 
@@ -1815,8 +1815,7 @@ async function handleService(args: string[], ctx: CliContext): Promise<number | 
   const runUser = process.env['SUDO_USER'] || process.env['USER'] || 'root'
 
   const unitContent = `[Unit]
-Description=Kudu System Cleaner Daemon
-Documentation=https://usekudu.com
+Description=Tidy Drive System Cleaner Daemon
 After=network-online.target
 Wants=network-online.target
 
@@ -1828,7 +1827,7 @@ Restart=on-failure
 RestartSec=10
 StandardOutput=journal
 StandardError=journal
-SyslogIdentifier=kudu
+SyslogIdentifier=tidy-drive
 Environment=ELECTRON_NO_ATTACH_CONSOLE=1
 Environment=DISPLAY=
 
@@ -1845,17 +1844,17 @@ WantedBy=multi-user.target
       } else {
         cliLog(ctx, `Service installed: ${servicePath}`)
         cliLog(ctx, '')
-        cliLog(ctx, 'To start now:          sudo systemctl start kudu')
-        cliLog(ctx, 'To enable on boot:     sudo systemctl enable kudu')
-        cliLog(ctx, 'To do both:            sudo systemctl enable --now kudu')
-        cliLog(ctx, 'To view logs:          journalctl -u kudu -f')
+        cliLog(ctx, 'To start now:          sudo systemctl start tidy-drive')
+        cliLog(ctx, 'To enable on boot:     sudo systemctl enable tidy-drive')
+        cliLog(ctx, 'To do both:            sudo systemctl enable --now tidy-drive')
+        cliLog(ctx, 'To view logs:          journalctl -u tidy-drive -f')
       }
     } catch (err: any) {
       if (err.message?.includes('EACCES') || err.message?.includes('Permission denied')) {
         if (ctx.json) cliOut(ctx, { error: 'permission_denied', message: 'Run with sudo' })
         else {
           log('Error: Permission denied. Run with sudo:')
-          log('  sudo kudu --cli service install')
+          log('  sudo tidy-drive --cli service install')
         }
         return ExitCode.PERMISSION_DENIED
       } else {
@@ -1888,7 +1887,7 @@ WantedBy=multi-user.target
         if (ctx.json) cliOut(ctx, { error: 'permission_denied', message: 'Run with sudo' })
         else {
           log('Error: Permission denied. Run with sudo:')
-          log('  sudo kudu --cli service uninstall')
+          log('  sudo tidy-drive --cli service uninstall')
         }
         return ExitCode.PERMISSION_DENIED
       } else {
@@ -1948,9 +1947,9 @@ WantedBy=multi-user.target
     if (ctx.json) {
       cliOut(ctx, { error: 'invalid_usage', usage: 'service <install|uninstall|status>' })
     } else {
-      cliLog(ctx, 'Usage: kudu --cli service <install|uninstall|status>')
+      cliLog(ctx, 'Usage: tidy-drive --cli service <install|uninstall|status>')
       cliLog(ctx, '')
-      cliLog(ctx, '  install     Install Kudu as a systemd service')
+      cliLog(ctx, '  install     Install Tidy Drive as a systemd service')
       cliLog(ctx, '  uninstall   Stop, disable, and remove the systemd service')
       cliLog(ctx, '  status      Show current service status')
     }
@@ -2046,7 +2045,7 @@ async function runLegacyScanClean(
   const allResults: ScanResult[] = []
   const scanErrors: Array<{ category: string; error: string }> = []
 
-  cliLog(ctx, `Kudu CLI v${app.getVersion()}`)
+  cliLog(ctx, `Tidy Drive CLI v${app.getVersion()}`)
   cliLog(ctx, `Scanning: ${categories.join(', ')}`)
   cliLog(ctx, '')
 
@@ -2223,7 +2222,7 @@ export async function runCli(): Promise<void> {
     return
   }
   if (parsed.version) {
-    log(`Kudu v${app.getVersion()}`)
+    log(`Tidy Drive v${app.getVersion()}`)
     await exitCli(ExitCode.SUCCESS)
     return
   }
@@ -2332,7 +2331,7 @@ export async function runCli(): Promise<void> {
         if (ctx.json) log(JSON.stringify({ error: 'unknown_command', command: parsed.command }))
         else {
           log(`Unknown command: ${parsed.command}`)
-          log('Run kudu --cli --help for usage information.')
+          log('Run tidy-drive --cli --help for usage information.')
         }
         await exitCli(ExitCode.UNKNOWN_COMMAND)
         return

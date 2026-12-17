@@ -5,8 +5,8 @@
   "refetchButton": "Aktualisieren",
   "cloudNotConfigured": {
     "title": "Cloud Agent erforderlich",
-    "description": "Das Scannen auf CVEs erfordert Kudu Cloud Pro. Verbinden Sie dieses Gerät, um installierte Software mit aktuellen Sicherheitshinweisen abzugleichen.",
-    "action": "Kudu Cloud anzeigen"
+    "description": "Das Scannen auf CVEs erfordert Tidy Drive Cloud Pro. Verbinden Sie dieses Gerät, um installierte Software mit aktuellen Sicherheitshinweisen abzugleichen.",
+    "action": "Tidy Drive Cloud anzeigen"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent nicht verbunden",
@@ -18,7 +18,7 @@
     "action": "Cloud-Verbindung überprüfen"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro erforderlich",
+    "title": "Tidy Drive Cloud Pro erforderlich",
     "description": "Die Überwachung von Sicherheitslücken ist eine Pro-Funktion. Aktualisieren Sie Ihren Cloud-Tarif, um installierte Software mit der aktuellen CVE-Datenbank zu scannen.",
     "action": "Cloud-Tarife anzeigen"
   },

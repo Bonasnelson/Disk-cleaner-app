@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Centru de recuperare",
-    "description": "Revizuiți și restaurați modificările acceptate efectuate de Kudu",
+    "description": "Revizuiți și restaurați modificările acceptate efectuate de Tidy Drive",
     "limits": "Recuperarea acoperă valorile DWORD de confidențialitate/registry din Windows înregistrate, activitățile programate și configurația serviciilor. Ștergerea permanentă a fișierelor nu poate fi anulată. Modificările mai vechi sau neacceptate pot avea doar o copie de rezervă manuală. Unele setări restaurate necesită o repornire.",
     "refresh": "Reîmprospătare",
     "export": "Exportă istoricul de recuperare",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Game Mode are un instantaneu de recuperare activ sau în așteptare.",
     "openGameMode": "Deschide recuperarea Game Mode",
     "before": "Starea inițială",
-    "after": "Starea după Kudu",
+    "after": "Starea după Tidy Drive",
     "absent": "Valoarea nu exista",
     "restore": "Restaurează starea inițială",
     "previous": "Anterior",
@@ -21,7 +21,7 @@
     "backupDescription": "Aceste fișiere de rezervă nu conțin informații verificate despre starea ulterioară. Verificați-le în folderul de backup înainte de restaurarea manuală; importarea lor poate suprascrie setări mai noi. Un fișier de rezervă nu este un punct de restaurare al sistemului de operare.",
     "openBackups": "Deschide folderul de backup",
     "confirmTitle": "Restaurați această modificare?",
-    "confirmDescription": "Kudu va verifica starea curentă înainte de a restaura valoarea inițială înregistrată. Modificările conflictuale mai noi vor fi păstrate. Pot fi necesare privilegii de administrator.",
+    "confirmDescription": "Tidy Drive va verifica starea curentă înainte de a restaura valoarea inițială înregistrată. Modificările conflictuale mai noi vor fi păstrate. Pot fi necesare privilegii de administrator.",
     "status": {
       "pending": "Întrerupt / în așteptare",
       "ready": "Disponibil",
@@ -30,7 +30,7 @@
       "conflict": "A fost detectată o modificare mai nouă"
     },
     "remove": "Elimină înregistrarea",
-    "removeDescription": "Eliminați această înregistrare de recuperare din istoricul local? Aceasta nu vă modifică setările și nu șterge copiile de rezervă din registry. Kudu nu va mai putea restaura această modificare pentru dvs.",
+    "removeDescription": "Eliminați această înregistrare de recuperare din istoricul local? Aceasta nu vă modifică setările și nu șterge copiile de rezervă din registry. Tidy Drive nu va mai putea restaura această modificare pentru dvs.",
     "unreadable": "Această înregistrare de recuperare nu a putut fi citită. Este posibil să fi fost scrisă de un alt cont de utilizator sau să fie deteriorată pe disc.",
     "loading": "Se încarcă istoricul de recuperare…",
     "emptyTitle": "Istoricul dvs. de recuperare începe aici",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Copii de siguranță ale registry",
-      "description": "Kudu salvează cheile de registry pe care urmează să le modifice. Copiile de siguranță țintite pot fi restaurate aici. Exporturile complete ale ramurilor pot fi doar inspectate în folderul de backup, deoarece importarea lor ar anula modificări fără legătură efectuate între timp.",
+      "description": "Tidy Drive salvează cheile de registry pe care urmează să le modifice. Copiile de siguranță țintite pot fi restaurate aici. Exporturile complete ale ramurilor pot fi doar inspectate în folderul de backup, deoarece importarea lor ar anula modificări fără legătură efectuate între timp.",
       "empty": "Nu există încă copii de siguranță ale registry.",
       "restore": "Restaurare",
       "showInFolder": "Afișează în folder",
       "moreKeys": "+încă {{count}}",
       "requiresAdmin": "Necesită administrator",
       "confirmTitle": "Restaurați această copie de siguranță a registry?",
-      "confirmDescription": "Kudu va importa cheile de mai jos. Valorile din copia de rezervă le înlocuiesc pe cele curente, iar cheile și valorile lipsă sunt adăugate înapoi. Nimic altceva nu este șters, cu excepția faptului că restaurarea unei copii de rezervă de dinaintea restaurării elimină și cheile și valorile pe care le-a adăugat restaurarea pe care o anulează. Înainte de import, Kudu salvează starea curentă a acestor chei ca o copie de rezervă de dinaintea restaurării. Unele modificări intră în vigoare numai după deconectare sau repornire.",
+      "confirmDescription": "Tidy Drive va importa cheile de mai jos. Valorile din copia de rezervă le înlocuiesc pe cele curente, iar cheile și valorile lipsă sunt adăugate înapoi. Nimic altceva nu este șters, cu excepția faptului că restaurarea unei copii de rezervă de dinaintea restaurării elimină și cheile și valorile pe care le-a adăugat restaurarea pe care o anulează. Înainte de import, Tidy Drive salvează starea curentă a acestor chei ca o copie de rezervă de dinaintea restaurării. Unele modificări intră în vigoare numai după deconectare sau repornire.",
       "restored": "Restaurat. Starea anterioară a fost salvată în {{file}}.",
       "restoredNoBackup": "Restaurat. Niciuna dintre aceste chei nu exista înainte, deci nu a existat nimic de salvat mai întâi.",
       "failed": "Restaurarea a eșuat: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Export complet al ramurii. Restaurarea lui ar anula modificări fără legătură, deci poate fi doar inspectat.",
         "too-large": "Prea mare pentru a fi o copie de siguranță țintită.",
-        "format": "Nu este în formatul de export registry scris de Kudu.",
-        "deletion": "Conține intrări de ștergere, pe care copiile de siguranță Kudu nu le includ niciodată.",
-        "forbidden-key": "Conține chei din afara zonelor pe care Kudu le modifică.",
+        "format": "Nu este în formatul de export registry scris de Tidy Drive.",
+        "deletion": "Conține intrări de ștergere, pe care copiile de siguranță Tidy Drive nu le includ niciodată.",
+        "forbidden-key": "Conține chei din afara zonelor pe care Tidy Drive le modifică.",
         "empty": "Nu conține chei de registry.",
         "unreadable": "Nu a putut fi citit.",
-        "classes-root": "Conține chei HKEY_CLASSES_ROOT, care îmbină clasele de la nivelul sistemului și cele per utilizator, astfel încât Kudu nu poate determina unde să le restaureze. Acestea pot fi doar inspectate.",
-        "unverified": "Această copie de rezervă nu poate fi verificată — este posibil să fi fost modificată de când Kudu a creat-o, astfel încât poate fi doar inspectată."
+        "classes-root": "Conține chei HKEY_CLASSES_ROOT, care îmbină clasele de la nivelul sistemului și cele per utilizator, astfel încât Tidy Drive nu poate determina unde să le restaureze. Acestea pot fi doar inspectate.",
+        "unverified": "Această copie de rezervă nu poate fi verificată — este posibil să fi fost modificată de când Tidy Drive a creat-o, astfel încât poate fi doar inspectată."
       }
     }
   },

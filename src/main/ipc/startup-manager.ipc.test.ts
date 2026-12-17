@@ -1851,3 +1851,23 @@ describe('getBootTrace source attribution', () => {
     expect(trace.entries[0].source).toBeNull()
   })
 })
+
+describe('the app’s own startup entry', () => {
+  it('is left out of the list, so it is only controlled from Settings', async () => {
+    setupExecFileHandler((_cmd, args) => {
+      if (args[0] === 'query' && args[1] === HKCU_RUN) {
+        return {
+          stdout: regOutput([
+            { name: 'Tidy Drive', command: '"C:\\Program Files\\Tidy Drive\\Tidy Drive.exe"' },
+            { name: 'Spotify', command: 'C:\\Apps\\Spotify.exe' }
+          ])
+        }
+      }
+      throw new Error('not found')
+    })
+
+    const items = await listStartupItems()
+
+    expect(items.map((item) => item.name)).toEqual(['Spotify'])
+  })
+})

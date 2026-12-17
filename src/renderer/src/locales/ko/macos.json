@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "오류 세부 정보를 확인하고 요청이 있으면 macOS 암호 프롬프트를 승인하세요.",
-      "ipcCallFailed": "Kudu에서 개인 정보 보호 설정을 적용할 수 없습니다."
+      "ipcCallFailed": "Tidy Drive에서 개인 정보 보호 설정을 적용할 수 없습니다."
     },
     "serviceManager": {
       "pageDescription": "Mac의 백그라운드 서비스를 검토하고 관리합니다",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Mac에 로그인할 때 Kudu를 엽니다",
+    "runAtStartupDesc": "Mac에 로그인할 때 Tidy Drive를 엽니다",
     "backupFolderDesc": "복구 센터는 백업 파일을 검토할 때 이 폴더를 엽니다. 다른 폴더를 선택해도 기존 파일은 현재 위치에 그대로 유지됩니다.",
     "protectRecycleBinLabel": "휴지통 보호",
     "protectRecycleBinDesc": "정리 중에는 휴지통을 건너뛰어 삭제된 파일을 계속 복구할 수 있도록 합니다"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu는 30분마다 Mac의 방화벽, 디스크 암호화, 소프트웨어 업데이트 및 기타 보안 설정을 보고합니다."
+    "featureHealthReportsDesc": "Tidy Drive는 30분마다 Mac의 방화벽, 디스크 암호화, 소프트웨어 업데이트 및 기타 보안 설정을 보고합니다."
   },
   "updates": {
     "pageDescription": "Mac의 소프트웨어를 최신 상태로 유지합니다"

@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Pusat Pemulihan",
-    "description": "Semak dan pulihkan perubahan yang disokong yang dibuat oleh Kudu",
+    "description": "Semak dan pulihkan perubahan yang disokong yang dibuat oleh Tidy Drive",
     "limits": "Pemulihan meliputi nilai privasi/registry Windows DWORD yang direkodkan, tugas berjadual dan konfigurasi perkhidmatan. Pemadaman fail kekal tidak boleh dibuat asal. Perubahan yang lebih lama atau tidak disokong mungkin hanya mempunyai sandaran manual. Sesetengah tetapan yang dipulihkan memerlukan mula semula.",
     "refresh": "Segar semula",
     "export": "Eksport sejarah pemulihan",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Mod Permainan mempunyai petikan pemulihan yang aktif atau belum selesai.",
     "openGameMode": "Buka pemulihan Mod Permainan",
     "before": "Keadaan asal",
-    "after": "Keadaan selepas Kudu",
+    "after": "Keadaan selepas Tidy Drive",
     "absent": "Nilai tidak wujud",
     "restore": "Pulihkan keadaan asal",
     "previous": "Sebelumnya",
@@ -21,7 +21,7 @@
     "backupDescription": "Fail sandaran ini tidak mengandungi maklumat keadaan selepas yang disahkan. Periksanya dalam folder sandaran sebelum memulihkan secara manual; mengimportnya boleh menulis ganti tetapan yang lebih baharu. Fail sandaran bukan titik pemulihan OS.",
     "openBackups": "Buka folder sandaran",
     "confirmTitle": "Pulihkan perubahan ini?",
-    "confirmDescription": "Kudu akan menyemak keadaan semasa sebelum memulihkan nilai asal yang direkodkan. Perubahan bercanggah yang lebih baharu akan dikekalkan. Keistimewaan pentadbir mungkin diperlukan.",
+    "confirmDescription": "Tidy Drive akan menyemak keadaan semasa sebelum memulihkan nilai asal yang direkodkan. Perubahan bercanggah yang lebih baharu akan dikekalkan. Keistimewaan pentadbir mungkin diperlukan.",
     "status": {
       "pending": "Terganggu / belum selesai",
       "ready": "Tersedia",
@@ -30,7 +30,7 @@
       "conflict": "Perubahan lebih baharu dikesan"
     },
     "remove": "Alih keluar entri",
-    "removeDescription": "Alih keluar rekod pemulihan ini daripada sejarah setempat? Ini tidak mengubah tetapan anda atau memadam sandaran registry. Kudu tidak lagi dapat memulihkan perubahan ini untuk anda.",
+    "removeDescription": "Alih keluar rekod pemulihan ini daripada sejarah setempat? Ini tidak mengubah tetapan anda atau memadam sandaran registry. Tidy Drive tidak lagi dapat memulihkan perubahan ini untuk anda.",
     "unreadable": "Rekod pemulihan ini tidak dapat dibaca. Ia mungkin ditulis oleh akaun pengguna lain atau rosak pada cakera.",
     "loading": "Memuatkan sejarah pemulihan…",
     "emptyTitle": "Sejarah pemulihan anda bermula di sini",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Sandaran registry",
-      "description": "Kudu menyimpan kunci registry yang akan diubah. Sandaran yang disasarkan boleh dipulihkan di sini. Eksport cawangan penuh hanya boleh diperiksa dalam folder sandaran, kerana mengimportnya akan mengembalikan perubahan tidak berkaitan yang telah dibuat sejak itu.",
+      "description": "Tidy Drive menyimpan kunci registry yang akan diubah. Sandaran yang disasarkan boleh dipulihkan di sini. Eksport cawangan penuh hanya boleh diperiksa dalam folder sandaran, kerana mengimportnya akan mengembalikan perubahan tidak berkaitan yang telah dibuat sejak itu.",
       "empty": "Belum ada sandaran registry.",
       "restore": "Pulihkan",
       "showInFolder": "Tunjukkan dalam folder",
       "moreKeys": "+{{count}} lagi",
       "requiresAdmin": "Memerlukan pentadbir",
       "confirmTitle": "Pulihkan sandaran registry ini?",
-      "confirmDescription": "Kudu akan mengimport kunci di bawah. Nilai daripada sandaran akan menggantikan nilai semasa dan kunci serta nilai yang tiada akan ditambah semula. Tiada perkara lain akan dipadamkan, kecuali pemulihan sandaran pra-pemulihan juga akan membuang kunci dan nilai yang telah ditambah oleh pemulihan yang dibatalkannya. Sebelum mengimport, Kudu menyimpan keadaan semasa kunci ini sebagai sandaran pra-pemulihan. Sesetengah perubahan hanya berkuat kuasa selepas anda mendaftar keluar atau memulakan semula.",
+      "confirmDescription": "Tidy Drive akan mengimport kunci di bawah. Nilai daripada sandaran akan menggantikan nilai semasa dan kunci serta nilai yang tiada akan ditambah semula. Tiada perkara lain akan dipadamkan, kecuali pemulihan sandaran pra-pemulihan juga akan membuang kunci dan nilai yang telah ditambah oleh pemulihan yang dibatalkannya. Sebelum mengimport, Tidy Drive menyimpan keadaan semasa kunci ini sebagai sandaran pra-pemulihan. Sesetengah perubahan hanya berkuat kuasa selepas anda mendaftar keluar atau memulakan semula.",
       "restored": "Dipulihkan. Keadaan sebelumnya telah disimpan ke {{file}}.",
       "restoredNoBackup": "Dipulihkan. Tiada satu pun daripada kunci ini wujud sebelum ini, jadi tiada apa-apa untuk disandarkan terlebih dahulu.",
       "failed": "Pemulihan gagal: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Eksport cawangan penuh. Memulihkannya akan mengembalikan perubahan tidak berkaitan, jadi ia hanya boleh diperiksa.",
         "too-large": "Terlalu besar untuk menjadi sandaran yang disasarkan.",
-        "format": "Bukan dalam format eksport registry yang ditulis oleh Kudu.",
-        "deletion": "Mengandungi entri pemadaman, yang tidak pernah ada dalam sandaran Kudu.",
-        "forbidden-key": "Mengandungi kunci di luar kawasan yang diubah oleh Kudu.",
+        "format": "Bukan dalam format eksport registry yang ditulis oleh Tidy Drive.",
+        "deletion": "Mengandungi entri pemadaman, yang tidak pernah ada dalam sandaran Tidy Drive.",
+        "forbidden-key": "Mengandungi kunci di luar kawasan yang diubah oleh Tidy Drive.",
         "empty": "Tidak mengandungi sebarang kunci registry.",
         "unreadable": "Tidak dapat dibaca.",
-        "classes-root": "Mengandungi kunci HKEY_CLASSES_ROOT, yang menggabungkan kelas peranti dan kelas setiap pengguna, jadi Kudu tidak dapat menentukan yang mana satu untuk dipulihkan. Ia hanya boleh diperiksa.",
-        "unverified": "Sandaran ini tidak dapat disahkan — ia mungkin telah diubah sejak Kudu menulisnya, jadi ia hanya boleh diperiksa."
+        "classes-root": "Mengandungi kunci HKEY_CLASSES_ROOT, yang menggabungkan kelas peranti dan kelas setiap pengguna, jadi Tidy Drive tidak dapat menentukan yang mana satu untuk dipulihkan. Ia hanya boleh diperiksa.",
+        "unverified": "Sandaran ini tidak dapat disahkan — ia mungkin telah diubah sejak Tidy Drive menulisnya, jadi ia hanya boleh diperiksa."
       }
     }
   },

@@ -1,11 +1,11 @@
 {
   "pageTitle": "위협 모니터",
   "pageDescription": "알려진 위협 목록을 기준으로 네트워크 연결을 실시간으로 모니터링합니다.",
-  "checkingConnection": "Kudu Cloud 연결 확인 중…",
+  "checkingConnection": "Tidy Drive Cloud 연결 확인 중…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro 필요",
-    "description": "현재 위협 블랙리스트를 수신하고 의심스러운 네트워크 활동을 모니터링하려면 이 장치를 Kudu Cloud Pro에 연결하세요.",
-    "action": "Kudu Cloud 보기"
+    "title": "Tidy Drive Cloud Pro 필요",
+    "description": "현재 위협 블랙리스트를 수신하고 의심스러운 네트워크 활동을 모니터링하려면 이 장치를 Tidy Drive Cloud Pro에 연결하세요.",
+    "action": "Tidy Drive Cloud 보기"
   },
   "connectionError": {
     "title": "Cloud 연결에 확인이 필요합니다",
@@ -13,7 +13,7 @@
     "action": "Cloud 연결 검토"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro 필요",
+    "title": "Tidy Drive Cloud Pro 필요",
     "description": "위협 모니터링은 Pro 기능입니다. 이 장치에서 실시간 위협 블랙리스트를 받으려면 Cloud 요금제를 업그레이드하세요.",
     "action": "Cloud 요금제 보기"
   },

@@ -3,9 +3,9 @@
   "pageDescription": "E-posta adreslerinizin bilinen veri ihlallerinde açığa çıkıp çıkmadığını kontrol edin",
   "loading": "İhlal verileri yükleniyor...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud gerekli",
+    "title": "Tidy Drive Cloud gerekli",
     "description": "E-posta adreslerini bilinen ihlal istihbaratına karşı kontrol etmek ve yeni bildirilen ifşaları izlemek için bu cihazı bağlayın.",
-    "action": "Kudu Cloud'u görüntüle"
+    "action": "Tidy Drive Cloud'u görüntüle"
   },
   "connectionError": {
     "title": "Cloud bağlantısı dikkat gerektiriyor",

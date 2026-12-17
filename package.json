@@ -1,7 +1,8 @@
 {
-  "name": "kudu",
+  "name": "tidy-drive",
+  "productName": "Tidy Drive",
   "version": "3.16.0",
-  "description": "A modern, open-source system cleaner for Windows, macOS, and Linux",
+  "description": "Guided disk cleanup for Windows, with macOS and Linux support",
   "main": "./out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -42,21 +43,14 @@
     "optimization"
   ],
   "author": {
-    "name": "Kudu Contributors",
-    "email": "kudu@users.noreply.github.com"
+    "name": "Tidy Drive contributors",
+    "email": "noreply@tidydrive.invalid"
   },
   "license": "MIT",
   "engines": {
     "node": ">=22"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/adventdevinc/kudu.git"
-  },
-  "homepage": "https://usekudu.com",
-  "bugs": {
-    "url": "https://github.com/adventdevinc/kudu/issues"
-  },
+  "homepage": "https://tidydrive.invalid",
   "devDependencies": {
     "@axe-core/react": "^4.14.0",
     "@commitlint/cli": "^21.2.4",

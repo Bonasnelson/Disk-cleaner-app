@@ -1,11 +1,11 @@
 {
   "pageTitle": "Monitor hrozeb",
   "pageDescription": "Monitorování síťových připojení v reálném čase podle známých seznamů hrozeb.",
-  "checkingConnection": "Kontroluje se připojení ke Kudu Cloud…",
+  "checkingConnection": "Kontroluje se připojení ke Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "Vyžaduje se Kudu Cloud Pro",
-    "description": "Připojte toto zařízení ke Kudu Cloud Pro, aby mohlo přijímat aktuální blacklist hrozeb a monitorovat podezřelou síťovou aktivitu.",
-    "action": "Zobrazit Kudu Cloud"
+    "title": "Vyžaduje se Tidy Drive Cloud Pro",
+    "description": "Připojte toto zařízení ke Tidy Drive Cloud Pro, aby mohlo přijímat aktuální blacklist hrozeb a monitorovat podezřelou síťovou aktivitu.",
+    "action": "Zobrazit Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Připojení ke Cloud vyžaduje pozornost",
@@ -13,7 +13,7 @@
     "action": "Zkontrolovat připojení ke Cloud"
   },
   "planRequired": {
-    "title": "Vyžaduje se Kudu Cloud Pro",
+    "title": "Vyžaduje se Tidy Drive Cloud Pro",
     "description": "Monitorování hrozeb je funkce Pro. Upgradujte svůj tarif Cloud, aby toto zařízení mohlo přijímat živý blacklist hrozeb.",
     "action": "Zobrazit tarify Cloud"
   },

@@ -1,11 +1,11 @@
 {
   "pageTitle": "Bedrohungsmonitor",
   "pageDescription": "Echtzeitüberwachung von Netzwerkverbindungen anhand bekannter Bedrohungslisten.",
-  "checkingConnection": "Kudu Cloud-Verbindung wird überprüft…",
+  "checkingConnection": "Tidy Drive Cloud-Verbindung wird überprüft…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro erforderlich",
-    "description": "Verbinden Sie dieses Gerät mit Kudu Cloud Pro, um die aktuelle Bedrohungs-Blacklist zu erhalten und verdächtige Netzwerkaktivitäten zu überwachen.",
-    "action": "Kudu Cloud anzeigen"
+    "title": "Tidy Drive Cloud Pro erforderlich",
+    "description": "Verbinden Sie dieses Gerät mit Tidy Drive Cloud Pro, um die aktuelle Bedrohungs-Blacklist zu erhalten und verdächtige Netzwerkaktivitäten zu überwachen.",
+    "action": "Tidy Drive Cloud anzeigen"
   },
   "connectionError": {
     "title": "Cloud-Verbindung erfordert Aufmerksamkeit",
@@ -13,7 +13,7 @@
     "action": "Cloud-Verbindung überprüfen"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro erforderlich",
+    "title": "Tidy Drive Cloud Pro erforderlich",
     "description": "Die Bedrohungsüberwachung ist eine Pro-Funktion. Aktualisieren Sie Ihren Cloud-Tarif, um auf diesem Gerät die Live-Bedrohungs-Blacklist zu erhalten.",
     "action": "Cloud-Tarife anzeigen"
   },

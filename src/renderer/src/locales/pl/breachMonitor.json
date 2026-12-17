@@ -3,9 +3,9 @@
   "pageDescription": "Sprawdź, czy Twoje adresy e-mail zostały ujawnione w znanych wyciekach danych",
   "loading": "Ładowanie danych o wyciekach...",
   "cloudNotConfigured": {
-    "title": "Wymagane Kudu Cloud",
+    "title": "Wymagane Tidy Drive Cloud",
     "description": "Połącz to urządzenie, aby sprawdzać adresy e-mail względem znanych informacji o wyciekach i śledzić nowo zgłoszone ujawnienia.",
-    "action": "Wyświetl Kudu Cloud"
+    "action": "Wyświetl Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Połączenie z Cloud wymaga uwagi",

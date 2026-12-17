@@ -1,11 +1,11 @@
 {
   "pageTitle": "威脅監控",
   "pageDescription": "即時監控網路連線，並與已知威脅清單比對。",
-  "checkingConnection": "正在檢查 Kudu Cloud 連線…",
+  "checkingConnection": "正在檢查 Tidy Drive Cloud 連線…",
   "cloudNotConfigured": {
-    "title": "需要 Kudu Cloud Pro",
-    "description": "將此裝置連線至 Kudu Cloud Pro，以接收最新的威脅黑名單並監控可疑的網路活動。",
-    "action": "檢視 Kudu Cloud"
+    "title": "需要 Tidy Drive Cloud Pro",
+    "description": "將此裝置連線至 Tidy Drive Cloud Pro，以接收最新的威脅黑名單並監控可疑的網路活動。",
+    "action": "檢視 Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud 連線需要注意",
@@ -13,7 +13,7 @@
     "action": "檢查 Cloud 連線"
   },
   "planRequired": {
-    "title": "需要 Kudu Cloud Pro",
+    "title": "需要 Tidy Drive Cloud Pro",
     "description": "威脅監控是 Pro 功能。升級您的 Cloud 方案，以便在此裝置上接收即時威脅黑名單。",
     "action": "檢視 Cloud 方案"
   },

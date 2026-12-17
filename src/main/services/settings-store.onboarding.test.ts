@@ -27,7 +27,7 @@ import {
   getMachineId
 } from './settings-store'
 
-const DATA_DIR = join(TEST_DIR, 'Kudu-Dev')
+const DATA_DIR = join(TEST_DIR, 'TidyDrive-Dev')
 const CONFIG_PATH = join(DATA_DIR, 'config.json')
 const onDisk = (): any => JSON.parse(readFileSync(CONFIG_PATH, 'utf-8'))
 

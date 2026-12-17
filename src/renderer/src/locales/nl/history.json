@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Herstelcentrum",
-    "description": "Controleer en herstel ondersteunde wijzigingen die door Kudu zijn aangebracht",
+    "description": "Controleer en herstel ondersteunde wijzigingen die door Tidy Drive zijn aangebracht",
     "limits": "Herstel omvat vastgelegde Windows DWORD-privacy-/registerwaarden, geplande taken en serviceconfiguratie. Permanente bestandsverwijdering kan niet ongedaan worden gemaakt. Oudere of niet-ondersteunde wijzigingen hebben mogelijk alleen een handmatige back-up. Voor sommige herstelde instellingen is een herstart vereist.",
     "refresh": "Vernieuwen",
     "export": "Herstelgeschiedenis exporteren",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Game Mode heeft een actieve of wachtende herstelsnapshot.",
     "openGameMode": "Game Mode-herstel openen",
     "before": "Oorspronkelijke status",
-    "after": "Status na Kudu",
+    "after": "Status na Tidy Drive",
     "absent": "Waarde bestond niet",
     "restore": "Oorspronkelijke status herstellen",
     "previous": "Vorige",
@@ -21,7 +21,7 @@
     "backupDescription": "Deze back-upbestanden bevatten geen geverifieerde informatie over de status achteraf. Controleer ze in de back-upmap voordat u ze handmatig herstelt; door ze te importeren kunnen nieuwere instellingen worden overschreven. Een back-upbestand is geen herstelpunt van het besturingssysteem.",
     "openBackups": "Back-upmap openen",
     "confirmTitle": "Deze wijziging herstellen?",
-    "confirmDescription": "Kudu controleert de huidige status voordat de vastgelegde oorspronkelijke waarde wordt hersteld. Nieuwere conflicterende wijzigingen blijven behouden. Mogelijk zijn beheerdersrechten vereist.",
+    "confirmDescription": "Tidy Drive controleert de huidige status voordat de vastgelegde oorspronkelijke waarde wordt hersteld. Nieuwere conflicterende wijzigingen blijven behouden. Mogelijk zijn beheerdersrechten vereist.",
     "status": {
       "pending": "Onderbroken / in behandeling",
       "ready": "Beschikbaar",
@@ -30,7 +30,7 @@
       "conflict": "Nieuwere wijziging gedetecteerd"
     },
     "remove": "Vermelding verwijderen",
-    "removeDescription": "Deze herstelvermelding uit de lokale geschiedenis verwijderen? Dit wijzigt uw instellingen niet en verwijdert geen registerback-ups. Kudu kan deze wijziging dan niet langer voor u herstellen.",
+    "removeDescription": "Deze herstelvermelding uit de lokale geschiedenis verwijderen? Dit wijzigt uw instellingen niet en verwijdert geen registerback-ups. Tidy Drive kan deze wijziging dan niet langer voor u herstellen.",
     "unreadable": "Deze herstelvermelding kon niet worden gelezen. Mogelijk is deze geschreven door een andere gebruikersaccount of beschadigd op de schijf.",
     "loading": "Herstelgeschiedenis laden…",
     "emptyTitle": "Uw herstelgeschiedenis begint hier",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Registerback-ups",
-      "description": "Kudu slaat de registersleutels op die het gaat wijzigen. Gerichte back-ups kunnen hier worden hersteld. Exporten van volledige takken kunnen alleen in de back-upmap worden bekeken, omdat het importeren ervan niet-gerelateerde wijzigingen die sindsdien zijn aangebracht, zou terugdraaien.",
+      "description": "Tidy Drive slaat de registersleutels op die het gaat wijzigen. Gerichte back-ups kunnen hier worden hersteld. Exporten van volledige takken kunnen alleen in de back-upmap worden bekeken, omdat het importeren ervan niet-gerelateerde wijzigingen die sindsdien zijn aangebracht, zou terugdraaien.",
       "empty": "Nog geen registerback-ups.",
       "restore": "Herstellen",
       "showInFolder": "Weergeven in map",
       "moreKeys": "+{{count}} meer",
       "requiresAdmin": "Administrator vereist",
       "confirmTitle": "Deze registerback-up herstellen?",
-      "confirmDescription": "Kudu importeert de onderstaande sleutels. Waarden uit de back-up vervangen de huidige en ontbrekende sleutels en waarden worden teruggezet. Verder wordt niets verwijderd, behalve dat het herstellen van een back-up van vóór het herstel ook de sleutels en waarden verwijdert die zijn toegevoegd door het herstel dat daarmee ongedaan wordt gemaakt. Voordat Kudu importeert, slaat het de huidige status van deze sleutels op als een back-up van vóór het herstel. Sommige wijzigingen worden pas van kracht nadat u zich hebt afgemeld of de computer opnieuw hebt opgestart.",
+      "confirmDescription": "Tidy Drive importeert de onderstaande sleutels. Waarden uit de back-up vervangen de huidige en ontbrekende sleutels en waarden worden teruggezet. Verder wordt niets verwijderd, behalve dat het herstellen van een back-up van vóór het herstel ook de sleutels en waarden verwijdert die zijn toegevoegd door het herstel dat daarmee ongedaan wordt gemaakt. Voordat Tidy Drive importeert, slaat het de huidige status van deze sleutels op als een back-up van vóór het herstel. Sommige wijzigingen worden pas van kracht nadat u zich hebt afgemeld of de computer opnieuw hebt opgestart.",
       "restored": "Hersteld. De vorige status is opgeslagen in {{file}}.",
       "restoredNoBackup": "Hersteld. Geen van deze sleutels bestond eerder, dus er was niets om eerst een back-up van te maken.",
       "failed": "Herstellen mislukt: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Export van volledige tak. Herstellen zou niet-gerelateerde wijzigingen terugdraaien, dus deze kan alleen worden bekeken.",
         "too-large": "Te groot om een gerichte back-up te zijn.",
-        "format": "Niet in de indeling voor registerexport die Kudu gebruikt.",
-        "deletion": "Bevat verwijderingsvermeldingen, wat Kudu-back-ups nooit doen.",
-        "forbidden-key": "Bevat sleutels buiten de gebieden die Kudu wijzigt.",
+        "format": "Niet in de indeling voor registerexport die Tidy Drive gebruikt.",
+        "deletion": "Bevat verwijderingsvermeldingen, wat Tidy Drive-back-ups nooit doen.",
+        "forbidden-key": "Bevat sleutels buiten de gebieden die Tidy Drive wijzigt.",
         "empty": "Bevat geen registersleutels.",
         "unreadable": "Kon niet worden gelezen.",
-        "classes-root": "Bevat HKEY_CLASSES_ROOT-sleutels, die de machinebrede en per-gebruikersklassen samenvoegen, waardoor Kudu niet kan bepalen naar welke locatie deze moeten worden hersteld. Ze kunnen alleen worden geïnspecteerd.",
-        "unverified": "Deze back-up kan niet worden geverifieerd — mogelijk is deze gewijzigd nadat Kudu deze heeft geschreven, en kan deze daarom alleen worden bekeken."
+        "classes-root": "Bevat HKEY_CLASSES_ROOT-sleutels, die de machinebrede en per-gebruikersklassen samenvoegen, waardoor Tidy Drive niet kan bepalen naar welke locatie deze moeten worden hersteld. Ze kunnen alleen worden geïnspecteerd.",
+        "unverified": "Deze back-up kan niet worden geverifieerd — mogelijk is deze gewijzigd nadat Tidy Drive deze heeft geschreven, en kan deze daarom alleen worden bekeken."
       }
     }
   },

@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Zkontrolujte podrobnosti chyby a v případě potřeby potvrďte výzvu k zadání hesla v macOS.",
-      "ipcCallFailed": "Kudu nemohl použít nastavení soukromí."
+      "ipcCallFailed": "Tidy Drive nemohl použít nastavení soukromí."
     },
     "serviceManager": {
       "pageDescription": "Zkontrolujte a spravujte služby na pozadí na svém Macu",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Otevřít Kudu při přihlášení k Macu",
+    "runAtStartupDesc": "Otevřít Tidy Drive při přihlášení k Macu",
     "backupFolderDesc": "Centrum obnovení otevře tuto složku při kontrole záložních souborů. Pokud zvolíte jinou složku, stávající soubory zůstanou na svém místě.",
     "protectRecycleBinLabel": "Chránit Koš",
     "protectRecycleBinDesc": "Při čištění přeskočit Koš, abyste mohli stále obnovit odstraněné soubory"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu každých 30 minut hlásí stav firewallu, šifrování disku, aktualizací softwaru a dalších nastavení zabezpečení na vašem Macu."
+    "featureHealthReportsDesc": "Tidy Drive každých 30 minut hlásí stav firewallu, šifrování disku, aktualizací softwaru a dalších nastavení zabezpečení na vašem Macu."
   },
   "updates": {
     "pageDescription": "Udržujte software na svém Macu aktuální"

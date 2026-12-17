@@ -1,11 +1,11 @@
 {
   "pageTitle": "Monitorizare amenințări",
   "pageDescription": "Monitorizare în timp real a conexiunilor de rețea în raport cu listele de amenințări cunoscute.",
-  "checkingConnection": "Se verifică conexiunea la Kudu Cloud…",
+  "checkingConnection": "Se verifică conexiunea la Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "Este necesar Kudu Cloud Pro",
-    "description": "Conectați acest dispozitiv la Kudu Cloud Pro pentru a primi lista neagră actuală de amenințări și pentru a monitoriza activitatea de rețea suspectă.",
-    "action": "Vedeți Kudu Cloud"
+    "title": "Este necesar Tidy Drive Cloud Pro",
+    "description": "Conectați acest dispozitiv la Tidy Drive Cloud Pro pentru a primi lista neagră actuală de amenințări și pentru a monitoriza activitatea de rețea suspectă.",
+    "action": "Vedeți Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Conexiunea Cloud necesită atenție",
@@ -13,7 +13,7 @@
     "action": "Verificați conexiunea Cloud"
   },
   "planRequired": {
-    "title": "Este necesar Kudu Cloud Pro",
+    "title": "Este necesar Tidy Drive Cloud Pro",
     "description": "Monitorizarea amenințărilor este o funcție Pro. Actualizați-vă planul Cloud pentru a primi lista neagră de amenințări în timp real pe acest dispozitiv.",
     "action": "Vedeți planurile Cloud"
   },

@@ -56,14 +56,14 @@ export async function runDaemon(): Promise<void> {
   const settings = getSettings()
   if (!settings.cloud.apiKey) {
     log('Error: No cloud API key configured.')
-    log('Set one with: kudu --daemon --api-key <your-key>')
-    log('Or via:       kudu --cli config set cloud.apiKey <your-key>')
+    log('Set one with: tidy-drive --daemon --api-key <your-key>')
+    log('Or via:       tidy-drive --cli config set cloud.apiKey <your-key>')
     app.exit(1)
     return
   }
 
   // ─── Start ───────────────────────────────────────────────────
-  log(`Kudu daemon v${app.getVersion()} starting`)
+  log(`Tidy Drive daemon v${app.getVersion()} starting`)
   log(`Platform: ${process.platform} (${process.arch})`)
   log(`PID: ${process.pid}`)
   log(`Config: ${app.getPath('userData')}`)

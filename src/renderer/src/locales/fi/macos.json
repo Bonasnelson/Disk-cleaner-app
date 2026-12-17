@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Tarkista virheen tiedot ja hyväksy macOS:n salasanakehote, jos sitä pyydetään.",
-      "ipcCallFailed": "Kudu ei voinut ottaa tietosuoja-asetuksia käyttöön."
+      "ipcCallFailed": "Tidy Drive ei voinut ottaa tietosuoja-asetuksia käyttöön."
     },
     "serviceManager": {
       "pageDescription": "Tarkista ja hallitse Macisi taustapalveluja",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Avaa Kudu, kun kirjaudut Maciisi",
+    "runAtStartupDesc": "Avaa Tidy Drive, kun kirjaudut Maciisi",
     "backupFolderDesc": "Palautuskeskus avaa tämän kansion, kun tarkastelet varmuuskopiotiedostoja. Toisen kansion valitseminen jättää olemassa olevat tiedostot nykyiseen sijaintiinsa.",
     "protectRecycleBinLabel": "Suojaa Roskakori",
     "protectRecycleBinDesc": "Ohita Roskakori puhdistuksen aikana, jotta voit edelleen palauttaa poistettuja tiedostoja"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu raportoi Macisi palomuurista, levyn salauksesta, ohjelmistopäivityksistä ja muista suojausasetuksista 30 minuutin välein."
+    "featureHealthReportsDesc": "Tidy Drive raportoi Macisi palomuurista, levyn salauksesta, ohjelmistopäivityksistä ja muista suojausasetuksista 30 minuutin välein."
   },
   "updates": {
     "pageDescription": "Pidä Macisi ohjelmistot ajan tasalla"

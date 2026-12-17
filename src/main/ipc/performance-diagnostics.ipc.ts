@@ -48,7 +48,7 @@ export function registerPerformanceDiagnosticsIpc(): void {
         const s = await service.get(id)
         const result = await dialog.showSaveDialog({
           title: 'Export diagnostic recording',
-          defaultPath: `kudu-diagnostic-${id}.json`,
+          defaultPath: `tidy-drive-diagnostic-${id}.json`,
           filters: [{ name: 'JSON', extensions: ['json'] }]
         })
         if (result.canceled || !result.filePath) return false

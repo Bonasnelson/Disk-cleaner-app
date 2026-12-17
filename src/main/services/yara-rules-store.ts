@@ -51,7 +51,7 @@ let _dataDir: string | null = null
 
 function getDataDir(): string {
   if (!_dataDir) {
-    _dataDir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'Kudu-Dev')
+    _dataDir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'TidyDrive-Dev')
   }
   return _dataDir
 }
@@ -198,7 +198,7 @@ export async function fetchAndCacheRules(url: string): Promise<{
     try {
       const meta = getRulesMetadata()
       const headers: Record<string, string> = { Accept: 'application/json' }
-      if (meta) headers['X-Kudu-Rules-Version'] = meta.version
+      if (meta) headers['X-TidyDrive-Rules-Version'] = meta.version
 
       // Disable redirects to prevent SSRF bypass (a public URL could 30x to loopback)
       const response = await fetch(url, { signal: controller.signal, headers, redirect: 'error' })

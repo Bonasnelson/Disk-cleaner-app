@@ -1,11 +1,11 @@
 {
   "pageTitle": "Hotövervakning",
   "pageDescription": "Övervakning i realtid av nätverksanslutningar mot kända hotlistor.",
-  "checkingConnection": "Kontrollerar anslutningen till Kudu Cloud…",
+  "checkingConnection": "Kontrollerar anslutningen till Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro krävs",
-    "description": "Anslut den här enheten till Kudu Cloud Pro för att ta emot den aktuella svartlistan över hot och övervaka misstänkt nätverksaktivitet.",
-    "action": "Visa Kudu Cloud"
+    "title": "Tidy Drive Cloud Pro krävs",
+    "description": "Anslut den här enheten till Tidy Drive Cloud Pro för att ta emot den aktuella svartlistan över hot och övervaka misstänkt nätverksaktivitet.",
+    "action": "Visa Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud-anslutningen kräver åtgärd",
@@ -13,7 +13,7 @@
     "action": "Granska Cloud-anslutningen"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro krävs",
+    "title": "Tidy Drive Cloud Pro krävs",
     "description": "Hotövervakning är en Pro-funktion. Uppgradera din Cloud-plan för att ta emot den liveuppdaterade svartlistan över hot på den här enheten.",
     "action": "Visa Cloud-planer"
   },

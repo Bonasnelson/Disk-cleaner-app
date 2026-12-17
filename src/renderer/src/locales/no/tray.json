@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Åpne Kudu",
+  "trayTooltip": "Tidy Drive",
+  "openTidy Drive": "Åpne Tidy Drive",
   "quit": "Avslutt",
-  "scheduledTaskNotificationTitle": "Kudu - Planlagt oppgave",
+  "scheduledTaskNotificationTitle": "Tidy Drive - Planlagt oppgave",
   "scheduledTaskNotificationBody": "Kjører \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu - Skanning fullført",
+  "scanCompleteNotificationTitle": "Tidy Drive - Skanning fullført",
   "scanCompleteNotificationBody": "Fant {{itemCount}} elementer ({{sizeMB}} MB) som kan ryddes.",
   "scheduledScanName": "Planlagt skanning",
-  "rendererStartupFailureTitle": "Kudu kunne ikke starte",
-  "rendererStartupFailureMessage": "Kudu kunne ikke starte grensesnittet og må lukkes. Legg ved loggfilen som vises nedenfor når du rapporterer dette problemet."
+  "rendererStartupFailureTitle": "Tidy Drive kunne ikke starte",
+  "rendererStartupFailureMessage": "Tidy Drive kunne ikke starte grensesnittet og må lukkes. Legg ved loggfilen som vises nedenfor når du rapporterer dette problemet."
 }

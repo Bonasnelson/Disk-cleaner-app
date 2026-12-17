@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Kurtarma Merkezi",
-    "description": "Kudu tarafından yapılan desteklenen değişiklikleri inceleyin ve geri yükleyin",
+    "description": "Tidy Drive tarafından yapılan desteklenen değişiklikleri inceleyin ve geri yükleyin",
     "limits": "Kurtarma; kaydedilmiş Windows DWORD gizlilik/kayıt defteri değerlerini, zamanlanmış görevleri ve hizmet yapılandırmasını kapsar. Kalıcı dosya silme işlemi geri alınamaz. Daha eski veya desteklenmeyen değişiklikler için yalnızca manuel bir yedek bulunabilir. Geri yüklenen bazı ayarlar yeniden başlatma gerektirir.",
     "refresh": "Yenile",
     "export": "Kurtarma geçmişini dışa aktar",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Oyun Modu için etkin veya bekleyen bir kurtarma anlık görüntüsü var.",
     "openGameMode": "Oyun Modu kurtarmasını aç",
     "before": "Özgün durum",
-    "after": "Kudu sonrası durum",
+    "after": "Tidy Drive sonrası durum",
     "absent": "Değer mevcut değildi",
     "restore": "Özgün durumu geri yükle",
     "previous": "Önceki",
@@ -21,7 +21,7 @@
     "backupDescription": "Bu yedek dosyaları doğrulanmış sonraki durum bilgisi içermez. Manuel olarak geri yüklemeden önce bunları yedek klasöründe inceleyin; içe aktarmak daha yeni ayarların üzerine yazabilir. Yedek dosyası, işletim sistemi geri yükleme noktası değildir.",
     "openBackups": "Yedek klasörünü aç",
     "confirmTitle": "Bu değişiklik geri yüklensin mi?",
-    "confirmDescription": "Kudu, kaydedilen özgün değeri geri yüklemeden önce geçerli durumu denetleyecektir. Daha yeni çakışan değişiklikler korunacaktır. Yönetici ayrıcalıkları gerekebilir.",
+    "confirmDescription": "Tidy Drive, kaydedilen özgün değeri geri yüklemeden önce geçerli durumu denetleyecektir. Daha yeni çakışan değişiklikler korunacaktır. Yönetici ayrıcalıkları gerekebilir.",
     "status": {
       "pending": "Kesintiye uğradı / bekliyor",
       "ready": "Kullanılabilir",
@@ -30,7 +30,7 @@
       "conflict": "Daha yeni değişiklik algılandı"
     },
     "remove": "Kaydı kaldır",
-    "removeDescription": "Bu kurtarma kaydı yerel geçmişten kaldırılsın mı? Bu işlem ayarlarınızı değiştirmez veya kayıt defteri yedeklerini silmez. Kudu artık bu değişikliği sizin için geri yükleyemez.",
+    "removeDescription": "Bu kurtarma kaydı yerel geçmişten kaldırılsın mı? Bu işlem ayarlarınızı değiştirmez veya kayıt defteri yedeklerini silmez. Tidy Drive artık bu değişikliği sizin için geri yükleyemez.",
     "unreadable": "Bu kurtarma kaydı okunamadı. Başka bir kullanıcı hesabı tarafından yazılmış veya diskte bozulmuş olabilir.",
     "loading": "Kurtarma geçmişi yükleniyor…",
     "emptyTitle": "Kurtarma geçmişiniz burada başlar",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Kayıt defteri yedekleri",
-      "description": "Kudu, değiştirmek üzere olduğu kayıt defteri anahtarlarını kaydeder. Hedeflenmiş yedekler burada geri yüklenebilir. Tam dal dışa aktarımları yalnızca yedek klasöründe incelenebilir; çünkü içe aktarılmaları, o zamandan beri yapılan ilgisiz değişiklikleri geri alır.",
+      "description": "Tidy Drive, değiştirmek üzere olduğu kayıt defteri anahtarlarını kaydeder. Hedeflenmiş yedekler burada geri yüklenebilir. Tam dal dışa aktarımları yalnızca yedek klasöründe incelenebilir; çünkü içe aktarılmaları, o zamandan beri yapılan ilgisiz değişiklikleri geri alır.",
       "empty": "Henüz kayıt defteri yedeği yok.",
       "restore": "Geri yükle",
       "showInFolder": "Klasörde göster",
       "moreKeys": "+{{count}} daha",
       "requiresAdmin": "Yönetici gerekir",
       "confirmTitle": "Bu kayıt defteri yedeği geri yüklensin mi?",
-      "confirmDescription": "Kudu aşağıdaki anahtarları içe aktaracaktır. Yedekteki değerler mevcut olanların yerini alır ve eksik anahtarlar ile değerler yeniden eklenir. Bunun dışında hiçbir şey silinmez; ancak geri yükleme öncesi bir yedeğin geri yüklenmesi, geri alınan geri yüklemenin eklediği anahtarları ve değerleri de kaldırır. İçe aktarmadan önce Kudu, bu anahtarların mevcut durumunu geri yükleme öncesi yedek olarak kaydeder. Bazı değişiklikler yalnızca oturumu kapattıktan veya yeniden başlattıktan sonra etkili olur.",
+      "confirmDescription": "Tidy Drive aşağıdaki anahtarları içe aktaracaktır. Yedekteki değerler mevcut olanların yerini alır ve eksik anahtarlar ile değerler yeniden eklenir. Bunun dışında hiçbir şey silinmez; ancak geri yükleme öncesi bir yedeğin geri yüklenmesi, geri alınan geri yüklemenin eklediği anahtarları ve değerleri de kaldırır. İçe aktarmadan önce Tidy Drive, bu anahtarların mevcut durumunu geri yükleme öncesi yedek olarak kaydeder. Bazı değişiklikler yalnızca oturumu kapattıktan veya yeniden başlattıktan sonra etkili olur.",
       "restored": "Geri yüklendi. Önceki durum {{file}} dosyasına kaydedildi.",
       "restoredNoBackup": "Geri yüklendi. Bu anahtarların hiçbiri daha önce mevcut değildi, bu nedenle önce yedeklenecek bir şey yoktu.",
       "failed": "Geri yükleme başarısız oldu: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Tam dal dışa aktarımı. Geri yüklenmesi ilgisiz değişiklikleri geri alacağından yalnızca incelenebilir.",
         "too-large": "Hedeflenmiş bir yedek olmak için fazla büyük.",
-        "format": "Kudu'nun yazdığı kayıt defteri dışa aktarma biçiminde değil.",
-        "deletion": "Silme girdileri içeriyor; Kudu yedeklerinde bunlar hiçbir zaman bulunmaz.",
-        "forbidden-key": "Kudu'nun değiştirdiği alanların dışındaki anahtarları içeriyor.",
+        "format": "Tidy Drive'nun yazdığı kayıt defteri dışa aktarma biçiminde değil.",
+        "deletion": "Silme girdileri içeriyor; Tidy Drive yedeklerinde bunlar hiçbir zaman bulunmaz.",
+        "forbidden-key": "Tidy Drive'nun değiştirdiği alanların dışındaki anahtarları içeriyor.",
         "empty": "Hiç kayıt defteri anahtarı içermiyor.",
         "unreadable": "Okunamadı.",
-        "classes-root": "Makine ve kullanıcıya özel sınıfları birleştiren HKEY_CLASSES_ROOT anahtarlarını içerir; bu nedenle Kudu bunların hangisine geri yükleneceğini belirleyemez. Yalnızca incelenebilir.",
-        "unverified": "Bu yedek doğrulanamıyor — Kudu bunu yazdıktan sonra değiştirilmiş olabilir, bu nedenle yalnızca incelenebilir."
+        "classes-root": "Makine ve kullanıcıya özel sınıfları birleştiren HKEY_CLASSES_ROOT anahtarlarını içerir; bu nedenle Tidy Drive bunların hangisine geri yükleneceğini belirleyemez. Yalnızca incelenebilir.",
+        "unverified": "Bu yedek doğrulanamıyor — Tidy Drive bunu yazdıktan sonra değiştirilmiş olabilir, bu nedenle yalnızca incelenebilir."
       }
     }
   },

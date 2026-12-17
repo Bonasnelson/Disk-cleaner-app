@@ -3,9 +3,9 @@
   "pageDescription": "जांचें कि क्या आपके ईमेल पते ज्ञात डेटा उल्लंघनों में उजागर हुए हैं",
   "loading": "उल्लंघन डेटा लोड हो रहा है...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud आवश्यक है",
+    "title": "Tidy Drive Cloud आवश्यक है",
     "description": "ज्ञात उल्लंघन इंटेलिजेंस के विरुद्ध ईमेल पतों की जांच करने और नई रिपोर्ट की गई उजागर जानकारी को ट्रैक करने के लिए इस डिवाइस को कनेक्ट करें।",
-    "action": "Kudu Cloud देखें"
+    "action": "Tidy Drive Cloud देखें"
   },
   "connectionError": {
     "title": "Cloud कनेक्शन पर ध्यान देने की आवश्यकता है",

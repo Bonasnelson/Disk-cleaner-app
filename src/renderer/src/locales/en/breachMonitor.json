@@ -3,9 +3,9 @@
   "pageDescription": "Check if your email addresses have been exposed in known data breaches",
   "loading": "Loading breach data...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud required",
+    "title": "Tidy Drive Cloud required",
     "description": "Connect this device to check email addresses against known breach intelligence and track newly reported exposure.",
-    "action": "View Kudu Cloud"
+    "action": "View Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud connection needs attention",

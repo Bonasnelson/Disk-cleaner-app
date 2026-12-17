@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "请检查错误详情，并在需要时批准 macOS 密码提示。",
-      "ipcCallFailed": "Kudu 无法应用隐私设置。"
+      "ipcCallFailed": "Tidy Drive 无法应用隐私设置。"
     },
     "serviceManager": {
       "pageDescription": "查看并管理 Mac 上的后台服务",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "登录 Mac 时打开 Kudu",
+    "runAtStartupDesc": "登录 Mac 时打开 Tidy Drive",
     "backupFolderDesc": "恢复中心会在您查看备份文件时打开此文件夹。选择其他文件夹不会移动现有文件。",
     "protectRecycleBinLabel": "保护废纸篓",
     "protectRecycleBinDesc": "清理时跳过废纸篓，以便您仍可恢复已删除的文件"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu 每 30 分钟报告一次您的 Mac 的防火墙、磁盘加密、软件更新和其他安全设置。"
+    "featureHealthReportsDesc": "Tidy Drive 每 30 分钟报告一次您的 Mac 的防火墙、磁盘加密、软件更新和其他安全设置。"
   },
   "updates": {
     "pageDescription": "让 Mac 上的软件保持最新"

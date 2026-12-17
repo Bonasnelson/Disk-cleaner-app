@@ -5,8 +5,8 @@
   "refetchButton": "Uppdatera",
   "cloudNotConfigured": {
     "title": "Cloud Agent krävs",
-    "description": "CVE-skanning kräver Kudu Cloud Pro. Anslut den här enheten för att kontrollera installerad programvara mot aktuella säkerhetsmeddelanden.",
-    "action": "Visa Kudu Cloud"
+    "description": "CVE-skanning kräver Tidy Drive Cloud Pro. Anslut den här enheten för att kontrollera installerad programvara mot aktuella säkerhetsmeddelanden.",
+    "action": "Visa Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent är inte ansluten",
@@ -18,7 +18,7 @@
     "action": "Granska Cloud-anslutning"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro krävs",
+    "title": "Tidy Drive Cloud Pro krävs",
     "description": "Sårbarhetsövervakning är en Pro-funktion. Uppgradera din Cloud-plan för att skanna installerad programvara mot den aktuella CVE-databasen.",
     "action": "Visa Cloud-planer"
   },

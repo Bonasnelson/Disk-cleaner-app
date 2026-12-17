@@ -3,9 +3,9 @@
   "pageDescription": "Prüfen Sie, ob Ihre E-Mail-Adressen in bekannten Datenschutzverletzungen offengelegt wurden",
   "loading": "Breach-Daten werden geladen...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud erforderlich",
+    "title": "Tidy Drive Cloud erforderlich",
     "description": "Verbinden Sie dieses Gerät, um E-Mail-Adressen mit bekannten Informationen zu Datenschutzverletzungen abzugleichen und neu gemeldete Offenlegungen zu verfolgen.",
-    "action": "Kudu Cloud anzeigen"
+    "action": "Tidy Drive Cloud anzeigen"
   },
   "connectionError": {
     "title": "Cloud-Verbindung erfordert Aufmerksamkeit",

@@ -5,8 +5,8 @@
   "refetchButton": "Odśwież",
   "cloudNotConfigured": {
     "title": "Wymagany Cloud Agent",
-    "description": "Skanowanie CVE wymaga Kudu Cloud Pro. Połącz to urządzenie, aby sprawdzić zainstalowane oprogramowanie pod kątem aktualnych biuletynów bezpieczeństwa.",
-    "action": "Wyświetl Kudu Cloud"
+    "description": "Skanowanie CVE wymaga Tidy Drive Cloud Pro. Połącz to urządzenie, aby sprawdzić zainstalowane oprogramowanie pod kątem aktualnych biuletynów bezpieczeństwa.",
+    "action": "Wyświetl Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent nie jest połączony",
@@ -18,7 +18,7 @@
     "action": "Sprawdź połączenie z Cloud"
   },
   "planRequired": {
-    "title": "Wymagany Kudu Cloud Pro",
+    "title": "Wymagany Tidy Drive Cloud Pro",
     "description": "Monitorowanie podatności jest funkcją Pro. Uaktualnij swój plan Cloud, aby skanować zainstalowane oprogramowanie względem aktualnej bazy CVE.",
     "action": "Wyświetl plany Cloud"
   },

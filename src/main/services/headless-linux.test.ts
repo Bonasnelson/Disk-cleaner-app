@@ -129,7 +129,7 @@ describe('headless Linux support (#614)', () => {
       Object.defineProperty(process, 'execve', { value: undefined, configurable: true })
       relaunchForHeadlessLinux()
       expect(console.error).toHaveBeenCalledWith(
-        'Failed to relaunch headless Kudu process:',
+        'Failed to relaunch headless Tidy Drive process:',
         expect.any(Error)
       )
       expect(process.exit).toHaveBeenCalledWith(1)
@@ -141,7 +141,7 @@ describe('headless Linux support (#614)', () => {
         throw error
       })
       relaunchForHeadlessLinux()
-      expect(console.error).toHaveBeenCalledWith('Failed to relaunch headless Kudu process:', error)
+      expect(console.error).toHaveBeenCalledWith('Failed to relaunch headless Tidy Drive process:', error)
       expect(process.exit).toHaveBeenCalledWith(1)
     })
   })

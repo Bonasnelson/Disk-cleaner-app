@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Centro di ripristino",
-    "description": "Esamina e ripristina le modifiche supportate apportate da Kudu",
+    "description": "Esamina e ripristina le modifiche supportate apportate da Tidy Drive",
     "limits": "Il ripristino copre i valori DWORD di privacy/registro di sistema di Windows registrati, le attività pianificate e la configurazione dei servizi. L'eliminazione permanente dei file non può essere annullata. Le modifiche meno recenti o non supportate potrebbero avere solo un backup manuale. Alcune impostazioni ripristinate richiedono un riavvio.",
     "refresh": "Aggiorna",
     "export": "Esporta cronologia di ripristino",
@@ -12,7 +12,7 @@
     "gameModeDescription": "La Modalità gioco dispone di un'istantanea di ripristino attiva o in sospeso.",
     "openGameMode": "Apri ripristino Modalità gioco",
     "before": "Stato originale",
-    "after": "Stato dopo Kudu",
+    "after": "Stato dopo Tidy Drive",
     "absent": "Il valore non esisteva",
     "restore": "Ripristina stato originale",
     "previous": "Precedente",
@@ -21,7 +21,7 @@
     "backupDescription": "Questi file di backup non contengono informazioni verificate sullo stato successivo. Esaminali nella cartella di backup prima di ripristinarli manualmente; importarli può sovrascrivere impostazioni più recenti. Un file di backup non è un punto di ripristino del sistema operativo.",
     "openBackups": "Apri cartella di backup",
     "confirmTitle": "Ripristinare questa modifica?",
-    "confirmDescription": "Kudu verificherà lo stato corrente prima di ripristinare il valore originale registrato. Le modifiche in conflitto più recenti verranno mantenute. Potrebbero essere necessari privilegi di amministratore.",
+    "confirmDescription": "Tidy Drive verificherà lo stato corrente prima di ripristinare il valore originale registrato. Le modifiche in conflitto più recenti verranno mantenute. Potrebbero essere necessari privilegi di amministratore.",
     "status": {
       "pending": "Interrotto / in sospeso",
       "ready": "Disponibile",
@@ -30,7 +30,7 @@
       "conflict": "Rilevata una modifica più recente"
     },
     "remove": "Rimuovi voce",
-    "removeDescription": "Rimuovere questo record di ripristino dalla cronologia locale? Questa operazione non modifica le impostazioni né elimina i backup del registro di sistema. Kudu non sarà più in grado di ripristinare questa modifica per te.",
+    "removeDescription": "Rimuovere questo record di ripristino dalla cronologia locale? Questa operazione non modifica le impostazioni né elimina i backup del registro di sistema. Tidy Drive non sarà più in grado di ripristinare questa modifica per te.",
     "unreadable": "Impossibile leggere questo record di ripristino. Potrebbe essere stato scritto da un altro account utente o danneggiato sul disco.",
     "loading": "Caricamento della cronologia di ripristino…",
     "emptyTitle": "La tua cronologia di ripristino inizia qui",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Backup del registro",
-      "description": "Kudu salva le chiavi del registro che sta per modificare. I backup mirati possono essere ripristinati qui. Le esportazioni di rami completi possono essere solo esaminate nella cartella di backup, perché importarle annullerebbe modifiche non correlate effettuate successivamente.",
+      "description": "Tidy Drive salva le chiavi del registro che sta per modificare. I backup mirati possono essere ripristinati qui. Le esportazioni di rami completi possono essere solo esaminate nella cartella di backup, perché importarle annullerebbe modifiche non correlate effettuate successivamente.",
       "empty": "Nessun backup del registro disponibile.",
       "restore": "Ripristina",
       "showInFolder": "Mostra nella cartella",
       "moreKeys": "+{{count}} altri",
       "requiresAdmin": "Richiede privilegi di amministratore",
       "confirmTitle": "Ripristinare questo backup del registro?",
-      "confirmDescription": "Kudu importerà le chiavi riportate di seguito. I valori del backup sostituiscono quelli correnti e le chiavi e i valori mancanti vengono ripristinati. Non viene eliminato nient'altro, salvo che il ripristino di un backup pre-ripristino rimuove anche le chiavi e i valori aggiunti dal ripristino che viene annullato. Prima dell'importazione, Kudu salva lo stato corrente di queste chiavi come backup pre-ripristino. Alcune modifiche avranno effetto solo dopo la disconnessione o il riavvio.",
+      "confirmDescription": "Tidy Drive importerà le chiavi riportate di seguito. I valori del backup sostituiscono quelli correnti e le chiavi e i valori mancanti vengono ripristinati. Non viene eliminato nient'altro, salvo che il ripristino di un backup pre-ripristino rimuove anche le chiavi e i valori aggiunti dal ripristino che viene annullato. Prima dell'importazione, Tidy Drive salva lo stato corrente di queste chiavi come backup pre-ripristino. Alcune modifiche avranno effetto solo dopo la disconnessione o il riavvio.",
       "restored": "Ripristino completato. Lo stato precedente è stato salvato in {{file}}.",
       "restoredNoBackup": "Ripristino completato. Nessuna di queste chiavi esisteva in precedenza, quindi non c'era nulla di cui eseguire prima il backup.",
       "failed": "Ripristino non riuscito: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Esportazione di un ramo completo. Il ripristino annullerebbe modifiche non correlate, quindi può solo essere esaminata.",
         "too-large": "Troppo grande per essere un backup mirato.",
-        "format": "Non è nel formato di esportazione del registro scritto da Kudu.",
-        "deletion": "Contiene voci di eliminazione, che i backup di Kudu non includono mai.",
-        "forbidden-key": "Contiene chiavi al di fuori delle aree modificate da Kudu.",
+        "format": "Non è nel formato di esportazione del registro scritto da Tidy Drive.",
+        "deletion": "Contiene voci di eliminazione, che i backup di Tidy Drive non includono mai.",
+        "forbidden-key": "Contiene chiavi al di fuori delle aree modificate da Tidy Drive.",
         "empty": "Non contiene chiavi del registro.",
         "unreadable": "Impossibile leggerlo.",
-        "classes-root": "Contiene chiavi HKEY_CLASSES_ROOT, che uniscono le classi del computer e quelle per utente, quindi Kudu non può stabilire in quale posizione ripristinarle. Può solo essere ispezionato.",
-        "unverified": "Impossibile verificare questo backup: potrebbe essere stato modificato dopo che Kudu lo ha creato, quindi può solo essere esaminato."
+        "classes-root": "Contiene chiavi HKEY_CLASSES_ROOT, che uniscono le classi del computer e quelle per utente, quindi Tidy Drive non può stabilire in quale posizione ripristinarle. Può solo essere ispezionato.",
+        "unverified": "Impossibile verificare questo backup: potrebbe essere stato modificato dopo che Tidy Drive lo ha creato, quindi può solo essere esaminato."
       }
     }
   },

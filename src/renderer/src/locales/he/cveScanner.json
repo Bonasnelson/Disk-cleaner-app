@@ -5,8 +5,8 @@
   "refetchButton": "רענן",
   "cloudNotConfigured": {
     "title": "נדרש Cloud Agent",
-    "description": "סריקת CVE דורשת Kudu Cloud Pro. חבר מכשיר זה כדי לבדוק את התוכנות המותקנות מול עדכוני האבטחה העדכניים.",
-    "action": "הצג את Kudu Cloud"
+    "description": "סריקת CVE דורשת Tidy Drive Cloud Pro. חבר מכשיר זה כדי לבדוק את התוכנות המותקנות מול עדכוני האבטחה העדכניים.",
+    "action": "הצג את Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent אינו מחובר",
@@ -18,7 +18,7 @@
     "action": "בדוק את חיבור ה-Cloud"
   },
   "planRequired": {
-    "title": "נדרש Kudu Cloud Pro",
+    "title": "נדרש Tidy Drive Cloud Pro",
     "description": "ניטור פגיעויות הוא תכונת Pro. שדרג את תוכנית ה-Cloud שלך כדי לסרוק תוכנות מותקנות מול מסד הנתונים החי של CVE.",
     "action": "הצג תוכניות Cloud"
   },

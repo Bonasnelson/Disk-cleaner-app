@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Kudu öffnen",
+  "trayTooltip": "Tidy Drive",
+  "openTidy Drive": "Tidy Drive öffnen",
   "quit": "Beenden",
-  "scheduledTaskNotificationTitle": "Kudu - Geplante Aufgabe",
+  "scheduledTaskNotificationTitle": "Tidy Drive - Geplante Aufgabe",
   "scheduledTaskNotificationBody": "\"{{name}}\" wird ausgeführt...",
-  "scanCompleteNotificationTitle": "Kudu - Scan abgeschlossen",
+  "scanCompleteNotificationTitle": "Tidy Drive - Scan abgeschlossen",
   "scanCompleteNotificationBody": "{{itemCount}} Elemente ({{sizeMB}} MB) gefunden, die bereinigt werden können.",
   "scheduledScanName": "Geplanter Scan",
-  "rendererStartupFailureTitle": "Kudu konnte nicht gestartet werden",
-  "rendererStartupFailureMessage": "Kudu konnte seine Oberfläche nicht starten und muss geschlossen werden. Bitte fügen Sie die unten angegebene Protokolldatei bei, wenn Sie dieses Problem melden."
+  "rendererStartupFailureTitle": "Tidy Drive konnte nicht gestartet werden",
+  "rendererStartupFailureMessage": "Tidy Drive konnte seine Oberfläche nicht starten und muss geschlossen werden. Bitte fügen Sie die unten angegebene Protokolldatei bei, wenn Sie dieses Problem melden."
 }

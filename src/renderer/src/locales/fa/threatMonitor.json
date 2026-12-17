@@ -1,11 +1,11 @@
 {
   "pageTitle": "پایش تهدیدها",
   "pageDescription": "پایش لحظه‌ای اتصالات شبکه و بررسی آن‌ها در برابر فهرست تهدیدهای شناخته‌شده.",
-  "checkingConnection": "در حال بررسی اتصال به Kudu Cloud…",
+  "checkingConnection": "در حال بررسی اتصال به Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "نیاز به Kudu Cloud Pro",
-    "description": "این دستگاه را به Kudu Cloud Pro متصل کنید تا فهرست به‌روز تهدیدها را دریافت کنید و فعالیت‌های مشکوک شبکه را زیر نظر بگیرید.",
-    "action": "مشاهده Kudu Cloud"
+    "title": "نیاز به Tidy Drive Cloud Pro",
+    "description": "این دستگاه را به Tidy Drive Cloud Pro متصل کنید تا فهرست به‌روز تهدیدها را دریافت کنید و فعالیت‌های مشکوک شبکه را زیر نظر بگیرید.",
+    "action": "مشاهده Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "اتصال ابری نیاز به بررسی دارد",
@@ -13,7 +13,7 @@
     "action": "بررسی اتصال ابری"
   },
   "planRequired": {
-    "title": "نیاز به Kudu Cloud Pro",
+    "title": "نیاز به Tidy Drive Cloud Pro",
     "description": "پایش تهدیدها یکی از قابلیت‌های نسخه Pro است. طرح ابری خود را ارتقا دهید تا فهرست زنده تهدیدها روی این دستگاه در دسترس باشد.",
     "action": "مشاهده طرح‌های ابری"
   },

@@ -5,8 +5,8 @@
   "refetchButton": "Ανανέωση",
   "cloudNotConfigured": {
     "title": "Απαιτείται Cloud Agent",
-    "description": "Η σάρωση CVE απαιτεί το Kudu Cloud Pro. Συνδέστε αυτήν τη συσκευή για να ελέγξετε το εγκατεστημένο λογισμικό σε σχέση με τις τρέχουσες ειδοποιήσεις ασφαλείας.",
-    "action": "Προβολή Kudu Cloud"
+    "description": "Η σάρωση CVE απαιτεί το Tidy Drive Cloud Pro. Συνδέστε αυτήν τη συσκευή για να ελέγξετε το εγκατεστημένο λογισμικό σε σχέση με τις τρέχουσες ειδοποιήσεις ασφαλείας.",
+    "action": "Προβολή Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Ο Cloud Agent δεν είναι συνδεδεμένος",
@@ -18,7 +18,7 @@
     "action": "Έλεγχος σύνδεσης Cloud"
   },
   "planRequired": {
-    "title": "Απαιτείται Kudu Cloud Pro",
+    "title": "Απαιτείται Tidy Drive Cloud Pro",
     "description": "Η παρακολούθηση ευπαθειών είναι δυνατότητα Pro. Αναβαθμίστε το πρόγραμμα Cloud σας για να σαρώσετε το εγκατεστημένο λογισμικό σε σχέση με τη ζωντανή βάση δεδομένων CVE.",
     "action": "Προβολή προγραμμάτων Cloud"
   },

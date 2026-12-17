@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "請檢查錯誤詳細資料，並在系統要求時核准 macOS 密碼提示。",
-      "ipcCallFailed": "Kudu 無法套用隱私設定。"
+      "ipcCallFailed": "Tidy Drive 無法套用隱私設定。"
     },
     "serviceManager": {
       "pageDescription": "檢視並管理 Mac 上的背景服務",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "登入 Mac 時開啟 Kudu",
+    "runAtStartupDesc": "登入 Mac 時開啟 Tidy Drive",
     "backupFolderDesc": "當您檢視備份檔案時，復原中心會開啟此資料夾。選擇其他資料夾不會移動現有檔案。",
     "protectRecycleBinLabel": "保護垃圾桶",
     "protectRecycleBinDesc": "清理時略過垃圾桶，讓您仍可還原已刪除的檔案"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu 每 30 分鐘會回報您 Mac 的防火牆、磁碟加密、軟體更新及其他安全性設定。"
+    "featureHealthReportsDesc": "Tidy Drive 每 30 分鐘會回報您 Mac 的防火牆、磁碟加密、軟體更新及其他安全性設定。"
   },
   "updates": {
     "pageDescription": "讓 Mac 上的軟體保持在最新狀態"

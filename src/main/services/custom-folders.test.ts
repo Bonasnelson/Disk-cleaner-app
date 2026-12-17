@@ -149,6 +149,18 @@ describe('Custom folders', () => {
     expect(trash).not.toHaveBeenCalled()
   })
 
+  it('protects recovery folders made by this app and by the original one', async () => {
+    for (const name of ['Kudu Downloads Recovery-a', 'Tidy Drive Custom Folder Recovery-b']) {
+      expect(() => assertCustomFolderPath(join(root, name))).toThrow('recovery')
+      await mkdir(join(root, name))
+      await writeFile(join(root, name, 'held.log'), 'held')
+    }
+    const [target] = await folders.add('Cache', root)
+    const result = await folders.scan(target.id)
+    expect(result.files).toEqual([])
+    expect(result.skipped).toBe(2)
+  })
+
   it('moves only explicitly selected scan IDs to Trash, once, leaving folders and new files', async () => {
     await mkdir(join(root, 'nested'))
     await writeFile(join(root, 'nested', 'one.log'), 'one')
@@ -165,7 +177,7 @@ describe('Custom folders', () => {
     expect(result.trashedIds).toEqual([selected.id])
     expect(result.skippedIds).toEqual([join(root, 'two.log')])
     expect(trash).toHaveBeenCalledOnce()
-    expect(trash.mock.calls[0][0]).toContain('Kudu Custom Folder Recovery-')
+    expect(trash.mock.calls[0][0]).toContain('Tidy Drive Custom Folder Recovery-')
     expect(await readFile(join(root, 'two.log'), 'utf8')).toBe('two')
     expect(await readFile(join(root, 'nested', 'new.log'), 'utf8')).toBe('new')
     expect((await folders.trashSelected(scan.scanId, [selected.id])).skippedIds).toEqual([

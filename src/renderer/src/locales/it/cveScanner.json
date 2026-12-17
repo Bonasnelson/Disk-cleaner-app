@@ -5,8 +5,8 @@
   "refetchButton": "Aggiorna",
   "cloudNotConfigured": {
     "title": "Cloud Agent richiesto",
-    "description": "La scansione CVE richiede Kudu Cloud Pro. Collega questo dispositivo per verificare il software installato rispetto agli avvisi di sicurezza correnti.",
-    "action": "Visualizza Kudu Cloud"
+    "description": "La scansione CVE richiede Tidy Drive Cloud Pro. Collega questo dispositivo per verificare il software installato rispetto agli avvisi di sicurezza correnti.",
+    "action": "Visualizza Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent non connesso",
@@ -18,7 +18,7 @@
     "action": "Controlla la connessione Cloud"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro richiesto",
+    "title": "Tidy Drive Cloud Pro richiesto",
     "description": "Il monitoraggio delle vulnerabilità è una funzionalità Pro. Aggiorna il tuo piano Cloud per analizzare il software installato rispetto al database CVE in tempo reale.",
     "action": "Visualizza i piani Cloud"
   },

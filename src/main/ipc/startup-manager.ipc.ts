@@ -8,6 +8,7 @@ import { IPC } from '../../shared/channels'
 import type { StartupItem, StartupBootTrace, StartupBootEntry } from '../../shared/types'
 import { getPlatform } from '../platform'
 import { psUtf8, execNativeUtf8 } from '../services/exec-utf8'
+import { APP_NAME } from '../../shared/brand'
 
 const execFileAsync = promisify(execFile)
 
@@ -33,7 +34,7 @@ interface DisabledEntry {
 const MISSING_GRACE_MS = 24 * 60 * 60 * 1000
 
 function getDisabledFilePath(): string {
-  const dir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'Kudu-Dev')
+  const dir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'TidyDrive-Dev')
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
   return join(dir, 'disabled-startups.json')
 }
@@ -356,7 +357,7 @@ async function getScheduledLogonTasks(): Promise<StartupItem[]> {
             $hasLogon = $true; break
           }
         }
-        if ($hasLogon -and $task.TaskName -ne 'KuduStartup' -and $task.TaskPath -notmatch '^\\\\Microsoft\\\\' -and $task.TaskPath -notmatch '^\\\\ASUS\\\\') {
+        if ($hasLogon -and $task.TaskPath -notmatch '^\\\\Microsoft\\\\' -and $task.TaskPath -notmatch '^\\\\ASUS\\\\') {
           $action = ($task.Actions | Where-Object { $_.CimClass.CimClassName -eq 'MSFT_TaskExecAction' } | Select-Object -First 1)
           if ($action) {
             $exe = $action.Execute
@@ -617,7 +618,8 @@ export async function listStartupItems(): Promise<StartupItem[]> {
     }
   }
 
-  return items
+  // The app's own entry is controlled from its Settings page.
+  return items.filter((item) => item.name !== APP_NAME)
 }
 
 export async function toggleStartupItem(

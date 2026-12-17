@@ -21,7 +21,7 @@ import { execNativeUtf8, execTracked, psUtf8 } from './exec-utf8'
  * but cannot be restored from inside Kudu. Nothing here throws into the caller.
  */
 
-const SEAL_ROOT = 'HKLM\\SOFTWARE\\Kudu\\RegistryBackupSeals'
+const SEAL_ROOT = 'HKLM\\SOFTWARE\\Tidy Drive\\RegistryBackupSeals'
 /** File names only: no separators, no `..`, nothing cmd.exe or reg.exe would reinterpret. */
 const SEALABLE_NAME = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,199}\.reg$/
 const SHA256_HEX = /^[0-9a-f]{64}$/

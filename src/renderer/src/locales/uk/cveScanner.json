@@ -5,8 +5,8 @@
   "refetchButton": "Оновити",
   "cloudNotConfigured": {
     "title": "Потрібен Cloud Agent",
-    "description": "Сканування CVE потребує Kudu Cloud Pro. Підключіть цей пристрій, щоб перевірити встановлене програмне забезпечення за поточними рекомендаціями з безпеки.",
-    "action": "Переглянути Kudu Cloud"
+    "description": "Сканування CVE потребує Tidy Drive Cloud Pro. Підключіть цей пристрій, щоб перевірити встановлене програмне забезпечення за поточними рекомендаціями з безпеки.",
+    "action": "Переглянути Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent не підключено",
@@ -18,7 +18,7 @@
     "action": "Перевірити підключення до Cloud"
   },
   "planRequired": {
-    "title": "Потрібен Kudu Cloud Pro",
+    "title": "Потрібен Tidy Drive Cloud Pro",
     "description": "Моніторинг вразливостей є функцією Pro. Оновіть свій тарифний план Cloud, щоб сканувати встановлене програмне забезпечення за актуальною базою CVE.",
     "action": "Переглянути плани Cloud"
   },

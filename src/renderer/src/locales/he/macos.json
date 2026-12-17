@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "בדקו את פרטי השגיאה ואשרו את בקשת הסיסמה של macOS אם תתבקשו.",
-      "ipcCallFailed": "Kudu לא הצליח להחיל את הגדרות הפרטיות."
+      "ipcCallFailed": "Tidy Drive לא הצליח להחיל את הגדרות הפרטיות."
     },
     "serviceManager": {
       "pageDescription": "סקירה וניהול של שירותי רקע ב-Mac שלכם",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "פתיחת Kudu בעת הכניסה ל-Mac שלכם",
+    "runAtStartupDesc": "פתיחת Tidy Drive בעת הכניסה ל-Mac שלכם",
     "backupFolderDesc": "מרכז השחזור פותח תיקייה זו כאשר אתם סוקרים קובצי גיבוי. בחירה בתיקייה אחרת תשאיר את הקבצים הקיימים במיקומם.",
     "protectRecycleBinLabel": "הגנה על האשפה",
     "protectRecycleBinDesc": "דילוג על האשפה במהלך הניקוי כדי שעדיין תוכלו לשחזר קבצים שנמחקו"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu מדווח על חומת האש, הצפנת הדיסק, עדכוני התוכנה והגדרות אבטחה אחרות של ה-Mac שלכם כל 30 דקות."
+    "featureHealthReportsDesc": "Tidy Drive מדווח על חומת האש, הצפנת הדיסק, עדכוני התוכנה והגדרות אבטחה אחרות של ה-Mac שלכם כל 30 דקות."
   },
   "updates": {
     "pageDescription": "שמירה על עדכניות התוכנה ב-Mac שלכם"

@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Sprawdź szczegóły błędu i zatwierdź monit o hasło macOS, jeśli zostanie wyświetlony.",
-      "ipcCallFailed": "Kudu nie mógł zastosować ustawień prywatności."
+      "ipcCallFailed": "Tidy Drive nie mógł zastosować ustawień prywatności."
     },
     "serviceManager": {
       "pageDescription": "Przeglądaj i zarządzaj usługami działającymi w tle na Twoim Mac",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Otwieraj Kudu po zalogowaniu do Twojego Mac",
+    "runAtStartupDesc": "Otwieraj Tidy Drive po zalogowaniu do Twojego Mac",
     "backupFolderDesc": "Centrum odzyskiwania otwiera ten folder podczas przeglądania plików kopii zapasowej. Wybranie innego folderu nie przenosi istniejących plików.",
     "protectRecycleBinLabel": "Chroń Kosz",
     "protectRecycleBinDesc": "Pomijaj Kosz podczas czyszczenia, aby nadal można było odzyskać usunięte pliki"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu raportuje stan zapory, szyfrowania dysku, aktualizacji oprogramowania i innych ustawień zabezpieczeń na Twoim Mac co 30 minut."
+    "featureHealthReportsDesc": "Tidy Drive raportuje stan zapory, szyfrowania dysku, aktualizacji oprogramowania i innych ustawień zabezpieczeń na Twoim Mac co 30 minut."
   },
   "updates": {
     "pageDescription": "Dbaj o aktualność oprogramowania na Twoim Mac"

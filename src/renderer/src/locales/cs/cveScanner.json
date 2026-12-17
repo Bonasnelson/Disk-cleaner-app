@@ -5,8 +5,8 @@
   "refetchButton": "Obnovit",
   "cloudNotConfigured": {
     "title": "Vyžadován Cloud Agent",
-    "description": "Kontrola CVE vyžaduje Kudu Cloud Pro. Připojte toto zařízení a ověřte nainstalovaný software podle aktuálních bezpečnostních upozornění.",
-    "action": "Zobrazit Kudu Cloud"
+    "description": "Kontrola CVE vyžaduje Tidy Drive Cloud Pro. Připojte toto zařízení a ověřte nainstalovaný software podle aktuálních bezpečnostních upozornění.",
+    "action": "Zobrazit Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent není připojen",
@@ -18,7 +18,7 @@
     "action": "Zkontrolovat připojení ke Cloud"
   },
   "planRequired": {
-    "title": "Vyžadován Kudu Cloud Pro",
+    "title": "Vyžadován Tidy Drive Cloud Pro",
     "description": "Monitorování zranitelností je funkce Pro. Upgradujte svůj tarif Cloud, abyste mohli kontrolovat nainstalovaný software podle živé databáze CVE.",
     "action": "Zobrazit tarify Cloud"
   },

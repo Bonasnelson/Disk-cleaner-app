@@ -43,7 +43,7 @@ export async function diagnosticsRequest(
     throw new Error('Invalid diagnostic request')
   const key = getSettings().cloud.apiKey
   const deviceId = getMachineId()
-  if (!key) throw new Error('Link Kudu Cloud in Settings to use diagnostics.')
+  if (!key) throw new Error('Link Tidy Drive Cloud in Settings to use diagnostics.')
   if (expectedAccount && (await accountFingerprint(key, deviceId)) !== expectedAccount)
     throw new Error('Cloud account changed. Review the upload again.')
   if (body && Buffer.byteLength(body) > 1048576)

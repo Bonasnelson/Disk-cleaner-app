@@ -3,9 +3,9 @@
   "pageDescription": "Periksa apakah alamat email Anda telah terekspos dalam kebocoran data yang diketahui",
   "loading": "Memuat data kebocoran...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud diperlukan",
+    "title": "Tidy Drive Cloud diperlukan",
     "description": "Hubungkan perangkat ini untuk memeriksa alamat email terhadap intelijen kebocoran yang diketahui dan melacak paparan yang baru dilaporkan.",
-    "action": "Lihat Kudu Cloud"
+    "action": "Lihat Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Koneksi Cloud memerlukan perhatian",

@@ -3,9 +3,9 @@
   "pageDescription": "Compruebe si sus direcciones de correo electrónico han quedado expuestas en filtraciones de datos conocidas",
   "loading": "Cargando datos de filtraciones...",
   "cloudNotConfigured": {
-    "title": "Se requiere Kudu Cloud",
+    "title": "Se requiere Tidy Drive Cloud",
     "description": "Conecte este dispositivo para comprobar las direcciones de correo electrónico con información conocida sobre filtraciones y realizar un seguimiento de nuevas exposiciones notificadas.",
-    "action": "Ver Kudu Cloud"
+    "action": "Ver Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "La conexión con Cloud requiere atención",

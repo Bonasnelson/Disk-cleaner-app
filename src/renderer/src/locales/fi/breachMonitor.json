@@ -3,9 +3,9 @@
   "pageDescription": "Tarkista, ovatko sähköpostiosoitteesi paljastuneet tunnetuissa tietomurroissa",
   "loading": "Ladataan tietomurtotietoja...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud vaaditaan",
+    "title": "Tidy Drive Cloud vaaditaan",
     "description": "Yhdistä tämä laite, jotta voit tarkistaa sähköpostiosoitteet tunnettuja tietomurtotietoja vasten ja seurata uusia ilmoitettuja paljastumisia.",
-    "action": "Näytä Kudu Cloud"
+    "action": "Näytä Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud-yhteys vaatii huomiota",

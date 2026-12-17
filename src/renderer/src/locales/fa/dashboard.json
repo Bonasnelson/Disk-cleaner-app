@@ -22,8 +22,8 @@
   "statusCloudNotConnected": "متصل نیست",
   "cloudUpsellEyebrow": "ارتقای اختیاری به فضای ابری",
   "cloudUpsellTitle": "چهار قابلیت قدرتمند فضای ابری را فعال کنید",
-  "cloudUpsellDescription": "از پایش تهدیدهای امنیتی، اسکن آسیب‌پذیری‌ها، هشدارهای نشت اطلاعات و مدیریت از راه دور بهره‌مند شوید. اشتراک شما همچنین به ادامهٔ توسعهٔ متن‌باز Kudu کمک می‌کند.",
-  "cloudUpsellAction": "آشنایی با Kudu Cloud",
+  "cloudUpsellDescription": "از پایش تهدیدهای امنیتی، اسکن آسیب‌پذیری‌ها، هشدارهای نشت اطلاعات و مدیریت از راه دور بهره‌مند شوید. اشتراک شما همچنین به ادامهٔ توسعهٔ متن‌باز Tidy Drive کمک می‌کند.",
+  "cloudUpsellAction": "آشنایی با Tidy Drive Cloud",
   "toolLabelCleaner": "پاک‌سازی",
   "toolLabelRegistry": "رجیستری",
   "toolLabelDrivers": "درایورها",
@@ -98,7 +98,7 @@
   "greetingEvening": "عصر بخیر",
   "greetingDeviceNeedsAttention": "دستگاه شما به بررسی نیاز دارد. {{count}} تهدید فعال باقی مانده است.",
   "greetingDeviceNeedsAttentionPlural": "دستگاه شما به بررسی نیاز دارد. {{count}} تهدید فعال باقی مانده‌اند.",
-  "greetingEstablishingStatus": "Kudu هنوز در حال بررسی وضعیت این دستگاه است. برای دریافت گزارش دقیق از وضعیت سیستم، بررسی‌های باقی‌مانده را کامل کنید.",
+  "greetingEstablishingStatus": "Tidy Drive هنوز در حال بررسی وضعیت این دستگاه است. برای دریافت گزارش دقیق از وضعیت سیستم، بررسی‌های باقی‌مانده را کامل کنید.",
   "greetingHealthyAllUpToDate": "سیستم شما وضعیت خوبی دارد و همهٔ موارد مهم به‌روز هستند.",
   "greetingChecksCompleteItems": "بررسی‌ها کامل شده‌اند. {{count}} مورد آمادهٔ بررسی است.",
   "greetingChecksCompleteItemsPlural": "بررسی‌ها کامل شده‌اند. {{count}} مورد آمادهٔ بررسی هستند.",
@@ -114,7 +114,7 @@
   "briefingDescThreats": "{{count}} تهدید فعال نیاز به بررسی دارد.",
   "briefingDescThreatsPlural": "{{count}} تهدید فعال نیاز به بررسی دارند.",
   "briefingDescThreatsLastScan": " آخرین اسکن بدافزار در {{date}} انجام شد.",
-  "briefingDescClean": "در آخرین اسکن بدافزار در {{date}} هیچ تهدید فعالی پیدا نشد. Kudu از زمان شروع استفاده، در مجموع {{size}} فضا آزاد کرده است.",
+  "briefingDescClean": "در آخرین اسکن بدافزار در {{date}} هیچ تهدید فعالی پیدا نشد. Tidy Drive از زمان شروع استفاده، در مجموع {{size}} فضا آزاد کرده است.",
   "briefingDescBaseline": "یک اسکن کامل اجرا کنید تا وضعیت اولیهٔ امنیت سیستم مشخص شود و فرصت‌های امن برای پاک‌سازی شناسایی شوند.",
 
   "recommendedHeading": "پیشنهاد برای شما",
@@ -192,7 +192,7 @@
   "gameModeReadyLabel": "حالت بازی آماده است",
   "gameModeFocusResources": "پیش از شروع بازی، منابع سیستم را به بازی اختصاص دهید",
 
-  "cloudStatusConnected": "Kudu Cloud متصل است",
-  "cloudStatusNeedsAttention": "اتصال Kudu Cloud نیاز به بررسی دارد",
-  "cloudStatusConnect": "اتصال به Kudu Cloud"
+  "cloudStatusConnected": "Tidy Drive Cloud متصل است",
+  "cloudStatusNeedsAttention": "اتصال Tidy Drive Cloud نیاز به بررسی دارد",
+  "cloudStatusConnect": "اتصال به Tidy Drive Cloud"
 }

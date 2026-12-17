@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Centre de récupération",
-    "description": "Consultez et restaurez les modifications prises en charge effectuées par Kudu",
+    "description": "Consultez et restaurez les modifications prises en charge effectuées par Tidy Drive",
     "limits": "La récupération couvre les valeurs DWORD de confidentialité/du registre Windows enregistrées, les tâches planifiées et la configuration des services. La suppression définitive de fichiers ne peut pas être annulée. Les modifications plus anciennes ou non prises en charge peuvent ne disposer que d’une sauvegarde manuelle. Certains paramètres restaurés nécessitent un redémarrage.",
     "refresh": "Actualiser",
     "export": "Exporter l’historique de récupération",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Le mode Jeu dispose d’un instantané de récupération actif ou en attente.",
     "openGameMode": "Ouvrir la récupération du mode Jeu",
     "before": "État d’origine",
-    "after": "État après Kudu",
+    "after": "État après Tidy Drive",
     "absent": "La valeur n’existait pas",
     "restore": "Restaurer l’état d’origine",
     "previous": "Précédent",
@@ -21,7 +21,7 @@
     "backupDescription": "Ces fichiers de sauvegarde ne contiennent pas d’informations vérifiées sur l’état après modification. Vérifiez-les dans le dossier de sauvegarde avant de les restaurer manuellement ; leur importation peut écraser des paramètres plus récents. Un fichier de sauvegarde n’est pas un point de restauration du système d’exploitation.",
     "openBackups": "Ouvrir le dossier de sauvegarde",
     "confirmTitle": "Restaurer cette modification ?",
-    "confirmDescription": "Kudu vérifiera l’état actuel avant de restaurer la valeur d’origine enregistrée. Les modifications conflictuelles plus récentes seront conservées. Des privilèges d’administrateur peuvent être requis.",
+    "confirmDescription": "Tidy Drive vérifiera l’état actuel avant de restaurer la valeur d’origine enregistrée. Les modifications conflictuelles plus récentes seront conservées. Des privilèges d’administrateur peuvent être requis.",
     "status": {
       "pending": "Interrompu / en attente",
       "ready": "Disponible",
@@ -30,7 +30,7 @@
       "conflict": "Modification plus récente détectée"
     },
     "remove": "Supprimer l’entrée",
-    "removeDescription": "Supprimer cet enregistrement de récupération de l’historique local ? Cela ne modifie pas vos paramètres et ne supprime pas les sauvegardes du registre. Kudu ne pourra plus restaurer cette modification pour vous.",
+    "removeDescription": "Supprimer cet enregistrement de récupération de l’historique local ? Cela ne modifie pas vos paramètres et ne supprime pas les sauvegardes du registre. Tidy Drive ne pourra plus restaurer cette modification pour vous.",
     "unreadable": "Impossible de lire cet enregistrement de récupération. Il a peut-être été écrit par un autre compte utilisateur ou endommagé sur le disque.",
     "loading": "Chargement de l’historique de récupération…",
     "emptyTitle": "Votre historique de récupération commence ici",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Sauvegardes du registre",
-      "description": "Kudu enregistre les clés de registre qu’il s’apprête à modifier. Les sauvegardes ciblées peuvent être restaurées ici. Les exportations de branches complètes peuvent uniquement être consultées dans le dossier de sauvegarde, car leur importation annulerait des modifications sans rapport effectuées depuis.",
+      "description": "Tidy Drive enregistre les clés de registre qu’il s’apprête à modifier. Les sauvegardes ciblées peuvent être restaurées ici. Les exportations de branches complètes peuvent uniquement être consultées dans le dossier de sauvegarde, car leur importation annulerait des modifications sans rapport effectuées depuis.",
       "empty": "Aucune sauvegarde du registre pour le moment.",
       "restore": "Restaurer",
       "showInFolder": "Afficher dans le dossier",
       "moreKeys": "+{{count}} de plus",
       "requiresAdmin": "Nécessite les droits d’administrateur",
       "confirmTitle": "Restaurer cette sauvegarde du registre ?",
-      "confirmDescription": "Kudu importera les clés ci-dessous. Les valeurs de la sauvegarde remplacent les valeurs actuelles, et les clés et valeurs manquantes sont rétablies. Rien d’autre n’est supprimé, sauf que la restauration d’une sauvegarde pré-restauration supprime également les clés et valeurs ajoutées par la restauration qu’elle annule. Avant l’importation, Kudu enregistre l’état actuel de ces clés dans une sauvegarde pré-restauration. Certaines modifications ne prennent effet qu’après la déconnexion ou le redémarrage.",
+      "confirmDescription": "Tidy Drive importera les clés ci-dessous. Les valeurs de la sauvegarde remplacent les valeurs actuelles, et les clés et valeurs manquantes sont rétablies. Rien d’autre n’est supprimé, sauf que la restauration d’une sauvegarde pré-restauration supprime également les clés et valeurs ajoutées par la restauration qu’elle annule. Avant l’importation, Tidy Drive enregistre l’état actuel de ces clés dans une sauvegarde pré-restauration. Certaines modifications ne prennent effet qu’après la déconnexion ou le redémarrage.",
       "restored": "Restauration effectuée. L’état précédent a été enregistré dans {{file}}.",
       "restoredNoBackup": "Restauration effectuée. Aucune de ces clés n’existait auparavant, il n’y avait donc rien à sauvegarder au préalable.",
       "failed": "Échec de la restauration : {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Exportation de branche complète. Sa restauration annulerait des modifications sans rapport ; elle peut donc uniquement être consultée.",
         "too-large": "Trop volumineux pour être une sauvegarde ciblée.",
-        "format": "N’est pas dans le format d’exportation du registre utilisé par Kudu.",
-        "deletion": "Contient des entrées de suppression, ce que les sauvegardes Kudu ne font jamais.",
-        "forbidden-key": "Contient des clés en dehors des zones modifiées par Kudu.",
+        "format": "N’est pas dans le format d’exportation du registre utilisé par Tidy Drive.",
+        "deletion": "Contient des entrées de suppression, ce que les sauvegardes Tidy Drive ne font jamais.",
+        "forbidden-key": "Contient des clés en dehors des zones modifiées par Tidy Drive.",
         "empty": "Ne contient aucune clé de registre.",
         "unreadable": "Impossible à lire.",
-        "classes-root": "Contient des clés HKEY_CLASSES_ROOT, qui fusionnent les classes de la machine et celles de chaque utilisateur ; Kudu ne peut donc pas déterminer où les restaurer. Elles peuvent uniquement être inspectées.",
-        "unverified": "Cette sauvegarde ne peut pas être vérifiée — elle a peut-être été modifiée depuis que Kudu l’a créée, elle peut donc uniquement être examinée."
+        "classes-root": "Contient des clés HKEY_CLASSES_ROOT, qui fusionnent les classes de la machine et celles de chaque utilisateur ; Tidy Drive ne peut donc pas déterminer où les restaurer. Elles peuvent uniquement être inspectées.",
+        "unverified": "Cette sauvegarde ne peut pas être vérifiée — elle a peut-être été modifiée depuis que Tidy Drive l’a créée, elle peut donc uniquement être examinée."
       }
     }
   },

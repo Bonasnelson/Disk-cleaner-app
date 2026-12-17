@@ -5,8 +5,8 @@
   "refetchButton": "Làm mới",
   "cloudNotConfigured": {
     "title": "Yêu cầu Cloud Agent",
-    "description": "Quét CVE yêu cầu Kudu Cloud Pro. Kết nối thiết bị này để kiểm tra phần mềm đã cài đặt với các cảnh báo bảo mật hiện tại.",
-    "action": "Xem Kudu Cloud"
+    "description": "Quét CVE yêu cầu Tidy Drive Cloud Pro. Kết nối thiết bị này để kiểm tra phần mềm đã cài đặt với các cảnh báo bảo mật hiện tại.",
+    "action": "Xem Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent chưa kết nối",
@@ -18,7 +18,7 @@
     "action": "Kiểm tra kết nối Cloud"
   },
   "planRequired": {
-    "title": "Yêu cầu Kudu Cloud Pro",
+    "title": "Yêu cầu Tidy Drive Cloud Pro",
     "description": "Giám sát lỗ hổng bảo mật là tính năng Pro. Nâng cấp gói Cloud của bạn để quét phần mềm đã cài đặt với cơ sở dữ liệu CVE trực tiếp.",
     "action": "Xem các gói Cloud"
   },

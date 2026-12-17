@@ -3,9 +3,9 @@
   "pageDescription": "Controleer of uw e-mailadressen zijn blootgesteld in bekende datalekken",
   "loading": "Gegevens over datalekken laden...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud vereist",
+    "title": "Tidy Drive Cloud vereist",
     "description": "Verbind dit apparaat om e-mailadressen te controleren aan de hand van bekende informatie over datalekken en nieuw gemelde blootstelling te volgen.",
-    "action": "Kudu Cloud bekijken"
+    "action": "Tidy Drive Cloud bekijken"
   },
   "connectionError": {
     "title": "Cloudverbinding vereist aandacht",

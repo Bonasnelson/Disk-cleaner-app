@@ -19,7 +19,7 @@ let _configPath: string | null = null
 
 export function getDataDir(): string {
   if (!_dataDir) {
-    _dataDir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'Kudu-Dev')
+    _dataDir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'TidyDrive-Dev')
   }
   return _dataDir
 }

@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Otevřít Kudu",
+  "trayTooltip": "Tidy Drive",
+  "openTidy Drive": "Otevřít Tidy Drive",
   "quit": "Ukončit",
-  "scheduledTaskNotificationTitle": "Kudu – Naplánovaná úloha",
+  "scheduledTaskNotificationTitle": "Tidy Drive – Naplánovaná úloha",
   "scheduledTaskNotificationBody": "Spouští se „{{name}}“…",
-  "scanCompleteNotificationTitle": "Kudu – Kontrola dokončena",
+  "scanCompleteNotificationTitle": "Tidy Drive – Kontrola dokončena",
   "scanCompleteNotificationBody": "Bylo nalezeno {{itemCount}} položek ({{sizeMB}} MB), které lze vyčistit.",
   "scheduledScanName": "Naplánovaná kontrola",
-  "rendererStartupFailureTitle": "Kudu se nepodařilo spustit",
-  "rendererStartupFailureMessage": "Kudu nemohl spustit své rozhraní a musí se zavřít. Při hlášení tohoto problému přiložte soubor protokolu uvedený níže."
+  "rendererStartupFailureTitle": "Tidy Drive se nepodařilo spustit",
+  "rendererStartupFailureMessage": "Tidy Drive nemohl spustit své rozhraní a musí se zavřít. Při hlášení tohoto problému přiložte soubor protokolu uvedený níže."
 }

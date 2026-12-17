@@ -3,9 +3,9 @@
   "pageDescription": "בדקו אם כתובות הדוא\"ל שלכם נחשפו בפריצות נתונים מוכרות",
   "loading": "טוען נתוני פריצות...",
   "cloudNotConfigured": {
-    "title": "נדרש Kudu Cloud",
+    "title": "נדרש Tidy Drive Cloud",
     "description": "חברו את המכשיר הזה כדי לבדוק כתובות דוא\"ל מול מודיעין פריצות מוכר ולעקוב אחר חשיפות חדשות שדווחו.",
-    "action": "הצג את Kudu Cloud"
+    "action": "הצג את Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "חיבור ה-Cloud דורש תשומת לב",

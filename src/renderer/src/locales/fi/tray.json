@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Avaa Kudu",
+  "trayTooltip": "Tidy Drive",
+  "openTidy Drive": "Avaa Tidy Drive",
   "quit": "Lopeta",
-  "scheduledTaskNotificationTitle": "Kudu - Ajastettu tehtävä",
+  "scheduledTaskNotificationTitle": "Tidy Drive - Ajastettu tehtävä",
   "scheduledTaskNotificationBody": "Suoritetaan \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu - Tarkistus valmis",
+  "scanCompleteNotificationTitle": "Tidy Drive - Tarkistus valmis",
   "scanCompleteNotificationBody": "Löytyi {{itemCount}} kohdetta ({{sizeMB}} MB), jotka voidaan puhdistaa.",
   "scheduledScanName": "Ajastettu tarkistus",
-  "rendererStartupFailureTitle": "Kudu ei käynnistynyt",
-  "rendererStartupFailureMessage": "Kudu ei voinut käynnistää käyttöliittymäänsä, ja se on suljettava. Liitä alla mainittu lokitiedosto mukaan, kun ilmoitat tästä ongelmasta."
+  "rendererStartupFailureTitle": "Tidy Drive ei käynnistynyt",
+  "rendererStartupFailureMessage": "Tidy Drive ei voinut käynnistää käyttöliittymäänsä, ja se on suljettava. Liitä alla mainittu lokitiedosto mukaan, kun ilmoitat tästä ongelmasta."
 }

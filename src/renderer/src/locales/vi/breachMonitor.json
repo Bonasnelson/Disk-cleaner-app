@@ -3,9 +3,9 @@
   "pageDescription": "Kiểm tra xem địa chỉ email của bạn có bị lộ trong các vụ rò rỉ dữ liệu đã biết hay không",
   "loading": "Đang tải dữ liệu rò rỉ...",
   "cloudNotConfigured": {
-    "title": "Yêu cầu Kudu Cloud",
+    "title": "Yêu cầu Tidy Drive Cloud",
     "description": "Kết nối thiết bị này để kiểm tra địa chỉ email với dữ liệu tình báo về các vụ rò rỉ đã biết và theo dõi các trường hợp lộ lọt mới được báo cáo.",
-    "action": "Xem Kudu Cloud"
+    "action": "Xem Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Kết nối Cloud cần được xử lý",

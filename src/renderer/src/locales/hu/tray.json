@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Kudu megnyitása",
+  "trayTooltip": "Tidy Drive",
+  "openTidy Drive": "Tidy Drive megnyitása",
   "quit": "Kilépés",
-  "scheduledTaskNotificationTitle": "Kudu - Ütemezett feladat",
+  "scheduledTaskNotificationTitle": "Tidy Drive - Ütemezett feladat",
   "scheduledTaskNotificationBody": "\"{{name}}\" futtatása...",
-  "scanCompleteNotificationTitle": "Kudu - Vizsgálat befejezve",
+  "scanCompleteNotificationTitle": "Tidy Drive - Vizsgálat befejezve",
   "scanCompleteNotificationBody": "{{itemCount}} tisztítható elem található ({{sizeMB}} MB).",
   "scheduledScanName": "Ütemezett vizsgálat",
-  "rendererStartupFailureTitle": "A Kudu nem tudott elindulni",
-  "rendererStartupFailureMessage": "A Kudu nem tudta elindítani a felületét, és be kell zárnia. A probléma jelentésekor mellékelje az alább megadott naplófájlt."
+  "rendererStartupFailureTitle": "A Tidy Drive nem tudott elindulni",
+  "rendererStartupFailureMessage": "A Tidy Drive nem tudta elindítani a felületét, és be kell zárnia. A probléma jelentésekor mellékelje az alább megadott naplófájlt."
 }

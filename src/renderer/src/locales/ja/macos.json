@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "エラーの詳細を確認し、求められた場合は macOS のパスワードプロンプトを承認してください。",
-      "ipcCallFailed": "Kudu はプライバシー設定を適用できませんでした。"
+      "ipcCallFailed": "Tidy Drive はプライバシー設定を適用できませんでした。"
     },
     "serviceManager": {
       "pageDescription": "Mac 上のバックグラウンドサービスを確認して管理します",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Mac にログインしたときに Kudu を開きます",
+    "runAtStartupDesc": "Mac にログインしたときに Tidy Drive を開きます",
     "backupFolderDesc": "バックアップファイルを確認するときに、Recovery Centre はこのフォルダーを開きます。別のフォルダーを選択しても、既存のファイルは現在の場所に残ります。",
     "protectRecycleBinLabel": "ゴミ箱を保護",
     "protectRecycleBinDesc": "クリーニング時にゴミ箱をスキップして、削除したファイルを引き続き復元できるようにします"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu は 30 分ごとに、Mac のファイアウォール、ディスク暗号化、ソフトウェア更新、その他のセキュリティ設定を報告します。"
+    "featureHealthReportsDesc": "Tidy Drive は 30 分ごとに、Mac のファイアウォール、ディスク暗号化、ソフトウェア更新、その他のセキュリティ設定を報告します。"
   },
   "updates": {
     "pageDescription": "Mac 上のソフトウェアを最新の状態に保ちます"

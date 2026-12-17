@@ -2938,9 +2938,9 @@
       "startupSettingFailedAction": "1445799c033a2d17e2bad5d8610879e71ff0d73a8a3c2b932b43ad0449dac3a1",
       "startupSettingFailedDesc": "a7fb343a10ee0c4de12841feb6561e967a5292d5e6575df5ef7324ba8aeb3b1a",
       "startupSettingFailedToast": "6f1d126bdf0b52216a29e596a73102c5c82276b9aeff60331d163aa0e28758e1",
-      "supportKudu": "1e975daedb0cb9693c53a7ddaf2b532818a5c25a20002f0e80a0b66596251133",
-      "supportKuduAction": "090834e1828c2bf7920961e233aabbcee480859a31f58447f6aeba7d699845e0",
-      "supportKuduDescription": "8eb9bb7125d46fd67c8f47677f26da83f52ed2897670f651b72b97d00e49f73a",
+      "supportTidy Drive": "1e975daedb0cb9693c53a7ddaf2b532818a5c25a20002f0e80a0b66596251133",
+      "supportTidy DriveAction": "090834e1828c2bf7920961e233aabbcee480859a31f58447f6aeba7d699845e0",
+      "supportTidy DriveDescription": "8eb9bb7125d46fd67c8f47677f26da83f52ed2897670f651b72b97d00e49f73a",
       "themeDesc": "d1147c2ea16e017027e8bd2f82b9e0c4c01275b806fa3fac3de66977dd74ad37",
       "themeLabel": "efb52e7172b77731d996ff4f51cd7b3dcfd55fc6f07392994619418d58d170dd",
       "threatDetectionAlertsDesc": "be10bc5d76066c1623cb4d6fd57931b74dd0dae1a28c161db2bcd5cbef1da5ae",
@@ -3088,7 +3088,7 @@
       "statusBar.threatsDetectedPlural": "be26891b8e8985245165041ab4c6117f48fdbfc3a83aad152378d3a48822065b"
     },
     "tray": {
-      "openKudu": "1c046560b6455295490fa85af7c4bf1fb5d82445e61c202483b22a8c01fa1f6e",
+      "openTidy Drive": "1c046560b6455295490fa85af7c4bf1fb5d82445e61c202483b22a8c01fa1f6e",
       "quit": "b3eb37acb66ba4bbe8fb1ba296815daf194be94f5a5fb50dab2fb5e4a57ba29e",
       "rendererStartupFailureMessage": "9336d682e6b497c0a448792aca40441485edf4e55f6a3851bd4cf62eaf38be84",
       "rendererStartupFailureTitle": "bccec67eb1e2b185fe4bb954a2a109473604bf91386833a36f10bb255427e837",

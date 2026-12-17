@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Pusat Pemulihan",
-    "description": "Tinjau dan pulihkan perubahan yang didukung yang dibuat oleh Kudu",
+    "description": "Tinjau dan pulihkan perubahan yang didukung yang dibuat oleh Tidy Drive",
     "limits": "Pemulihan mencakup nilai DWORD privasi/registry Windows yang tercatat, tugas terjadwal, dan konfigurasi layanan. Penghapusan file permanen tidak dapat dibatalkan. Perubahan yang lebih lama atau tidak didukung mungkin hanya memiliki cadangan manual. Beberapa pengaturan yang dipulihkan memerlukan mulai ulang.",
     "refresh": "Segarkan",
     "export": "Ekspor riwayat pemulihan",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Game Mode memiliki snapshot pemulihan yang aktif atau tertunda.",
     "openGameMode": "Buka pemulihan Game Mode",
     "before": "Status asli",
-    "after": "Status setelah Kudu",
+    "after": "Status setelah Tidy Drive",
     "absent": "Nilai tidak ada",
     "restore": "Pulihkan status asli",
     "previous": "Sebelumnya",
@@ -21,7 +21,7 @@
     "backupDescription": "File cadangan ini tidak berisi informasi status setelah perubahan yang terverifikasi. Periksa file tersebut di folder cadangan sebelum memulihkannya secara manual; mengimpornya dapat menimpa pengaturan yang lebih baru. File cadangan bukan titik pemulihan OS.",
     "openBackups": "Buka folder cadangan",
     "confirmTitle": "Pulihkan perubahan ini?",
-    "confirmDescription": "Kudu akan memeriksa status saat ini sebelum memulihkan nilai asli yang tercatat. Perubahan baru yang bertentangan akan dipertahankan. Hak administrator mungkin diperlukan.",
+    "confirmDescription": "Tidy Drive akan memeriksa status saat ini sebelum memulihkan nilai asli yang tercatat. Perubahan baru yang bertentangan akan dipertahankan. Hak administrator mungkin diperlukan.",
     "status": {
       "pending": "Terputus / tertunda",
       "ready": "Tersedia",
@@ -30,7 +30,7 @@
       "conflict": "Perubahan yang lebih baru terdeteksi"
     },
     "remove": "Hapus entri",
-    "removeDescription": "Hapus catatan pemulihan ini dari riwayat lokal? Ini tidak mengubah pengaturan Anda atau menghapus cadangan registry. Kudu tidak akan lagi dapat memulihkan perubahan ini untuk Anda.",
+    "removeDescription": "Hapus catatan pemulihan ini dari riwayat lokal? Ini tidak mengubah pengaturan Anda atau menghapus cadangan registry. Tidy Drive tidak akan lagi dapat memulihkan perubahan ini untuk Anda.",
     "unreadable": "Catatan pemulihan ini tidak dapat dibaca. Catatan ini mungkin ditulis oleh akun pengguna lain atau rusak di disk.",
     "loading": "Memuat riwayat pemulihan…",
     "emptyTitle": "Riwayat pemulihan Anda dimulai di sini",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Cadangan registry",
-      "description": "Kudu menyimpan kunci registry yang akan diubah. Cadangan yang ditargetkan dapat dipulihkan di sini. Ekspor cabang penuh hanya dapat diperiksa di folder cadangan, karena mengimpornya akan mengembalikan perubahan lain yang tidak terkait yang dibuat sejak saat itu.",
+      "description": "Tidy Drive menyimpan kunci registry yang akan diubah. Cadangan yang ditargetkan dapat dipulihkan di sini. Ekspor cabang penuh hanya dapat diperiksa di folder cadangan, karena mengimpornya akan mengembalikan perubahan lain yang tidak terkait yang dibuat sejak saat itu.",
       "empty": "Belum ada cadangan registry.",
       "restore": "Pulihkan",
       "showInFolder": "Tampilkan di folder",
       "moreKeys": "+{{count}} lainnya",
       "requiresAdmin": "Memerlukan administrator",
       "confirmTitle": "Pulihkan cadangan registry ini?",
-      "confirmDescription": "Kudu akan mengimpor kunci di bawah ini. Nilai dari cadangan akan menggantikan nilai saat ini, dan kunci serta nilai yang hilang akan ditambahkan kembali. Tidak ada hal lain yang dihapus, kecuali bahwa memulihkan cadangan pra-pemulihan juga akan menghapus kunci dan nilai yang telah ditambahkan oleh pemulihan yang dibatalkannya. Sebelum mengimpor, Kudu menyimpan status saat ini dari kunci-kunci ini sebagai cadangan pra-pemulihan. Beberapa perubahan hanya berlaku setelah Anda keluar atau memulai ulang.",
+      "confirmDescription": "Tidy Drive akan mengimpor kunci di bawah ini. Nilai dari cadangan akan menggantikan nilai saat ini, dan kunci serta nilai yang hilang akan ditambahkan kembali. Tidak ada hal lain yang dihapus, kecuali bahwa memulihkan cadangan pra-pemulihan juga akan menghapus kunci dan nilai yang telah ditambahkan oleh pemulihan yang dibatalkannya. Sebelum mengimpor, Tidy Drive menyimpan status saat ini dari kunci-kunci ini sebagai cadangan pra-pemulihan. Beberapa perubahan hanya berlaku setelah Anda keluar atau memulai ulang.",
       "restored": "Dipulihkan. Status sebelumnya disimpan ke {{file}}.",
       "restoredNoBackup": "Dipulihkan. Tidak satu pun dari kunci ini ada sebelumnya, jadi tidak ada yang perlu dicadangkan terlebih dahulu.",
       "failed": "Pemulihan gagal: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Ekspor cabang penuh. Memulihkannya akan mengembalikan perubahan lain yang tidak terkait, sehingga hanya dapat diperiksa.",
         "too-large": "Terlalu besar untuk menjadi cadangan yang ditargetkan.",
-        "format": "Bukan dalam format ekspor registry yang ditulis oleh Kudu.",
-        "deletion": "Berisi entri penghapusan, yang tidak pernah ada dalam cadangan Kudu.",
-        "forbidden-key": "Berisi kunci di luar area yang diubah oleh Kudu.",
+        "format": "Bukan dalam format ekspor registry yang ditulis oleh Tidy Drive.",
+        "deletion": "Berisi entri penghapusan, yang tidak pernah ada dalam cadangan Tidy Drive.",
+        "forbidden-key": "Berisi kunci di luar area yang diubah oleh Tidy Drive.",
         "empty": "Tidak berisi kunci registry.",
         "unreadable": "Tidak dapat dibaca.",
-        "classes-root": "Berisi kunci HKEY_CLASSES_ROOT, yang menggabungkan kelas tingkat mesin dan per pengguna, sehingga Kudu tidak dapat menentukan ke mana kunci tersebut harus dipulihkan. Kunci ini hanya dapat diperiksa.",
-        "unverified": "Cadangan ini tidak dapat diverifikasi — mungkin telah diubah sejak Kudu menulisnya, sehingga hanya dapat diperiksa."
+        "classes-root": "Berisi kunci HKEY_CLASSES_ROOT, yang menggabungkan kelas tingkat mesin dan per pengguna, sehingga Tidy Drive tidak dapat menentukan ke mana kunci tersebut harus dipulihkan. Kunci ini hanya dapat diperiksa.",
+        "unverified": "Cadangan ini tidak dapat diverifikasi — mungkin telah diubah sejak Tidy Drive menulisnya, sehingga hanya dapat diperiksa."
       }
     }
   },

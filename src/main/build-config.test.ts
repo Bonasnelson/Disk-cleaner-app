@@ -53,22 +53,16 @@ describe('electron-builder.yml', () => {
     expect([...targets]).toEqual([[architecture, ['AppImage', 'deb']]])
   })
 
-  it('requests admin for the app executable', () => {
-    // Kudu edits HKLM, system directories and other machine-wide state, so the
-    // manifest asks for elevation rather than re-launching at runtime.
-    expect(option('win', 'requestedExecutionLevel')).toBe('requireAdministrator')
+  it('starts without administrator rights', () => {
+    // Elevation is asked for only when the user picks a tool or step that needs it.
+    expect(option('win', 'requestedExecutionLevel')).toBe('asInvoker')
+    expect(option('portable', 'requestExecutionLevel')).toBe('user')
   })
 
-  it('installs per-machine whenever the app manifest requires admin', () => {
-    // requestedExecutionLevel is applied to Kudu.exe only; the NSIS installer
-    // has a separate execution level derived from nsis.perMachine. If they
-    // disagree, the installer runs unelevated and installs an auto-elevating
-    // binary into user-writable %LOCALAPPDATA%\Programs — which both breaks the
-    // install and is a local privilege-escalation path, since the auto-launch
-    // task runs that exe with RunLevel HighestAvailable.
-    if (option('win', 'requestedExecutionLevel') === 'requireAdministrator') {
-      expect(option('nsis', 'perMachine')).toBe('true')
-    }
+  it('installs per-machine so the program folder is not user-writable', () => {
+    // The app relaunches itself elevated on request, so a standard user must not
+    // be able to swap the executable underneath that prompt.
+    expect(option('nsis', 'perMachine')).toBe('true')
   })
 
   it('keeps the one-click installer flow', () => {
@@ -80,20 +74,19 @@ describe('electron-builder.yml', () => {
 
   it('publishes a Windows portable artifact alongside NSIS', () => {
     expect(block('win').some((l) => l.includes('target: portable'))).toBe(true)
-    expect(option('portable', 'artifactName')).toBe('Kudu-Portable-${version}.${ext}')
-    expect(option('portable', 'requestExecutionLevel')).toBe('admin')
+    expect(option('portable', 'artifactName')).toBe('TidyDrive-Portable-${version}.${ext}')
     expect((load(CONFIG) as any).afterAllArtifactBuild).toBe('scripts/build-portable-zip.js')
   })
 
   it('publishes a stable AppImage name for in-place Linux auto-update', () => {
     // Versioned AppImage basenames make electron-updater write a new file and
     // delete the old one, breaking desktop Exec= paths (#401).
-    expect(option('appImage', 'artifactName')).toBe('Kudu-${arch}.${ext}')
+    expect(option('appImage', 'artifactName')).toBe('TidyDrive-${arch}.${ext}')
     expect(option('appImage', 'artifactName')).not.toContain('${version}')
   })
 
   it('keeps versioned Linux deb artifact names', () => {
-    expect(option('deb', 'artifactName')).toBe('Kudu-${version}-${arch}.${ext}')
+    expect(option('deb', 'artifactName')).toBe('TidyDrive-${version}-${arch}.${ext}')
   })
 
   it('publishes Linux AppImage for x64 and arm64', () => {

@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Centro de Recuperação",
-    "description": "Reveja e restaure alterações suportadas feitas pelo Kudu",
+    "description": "Reveja e restaure alterações suportadas feitas pelo Tidy Drive",
     "limits": "A recuperação abrange valores DWORD de privacidade/do registo do Windows registados, tarefas agendadas e configuração de serviços. A eliminação permanente de ficheiros não pode ser anulada. Alterações mais antigas ou não suportadas podem ter apenas uma cópia de segurança manual. Algumas definições restauradas requerem um reinício.",
     "refresh": "Atualizar",
     "export": "Exportar histórico de recuperação",
@@ -12,7 +12,7 @@
     "gameModeDescription": "O Modo de Jogo tem um instantâneo de recuperação ativo ou pendente.",
     "openGameMode": "Abrir recuperação do Modo de Jogo",
     "before": "Estado original",
-    "after": "Estado após o Kudu",
+    "after": "Estado após o Tidy Drive",
     "absent": "O valor não existia",
     "restore": "Restaurar estado original",
     "previous": "Anterior",
@@ -21,7 +21,7 @@
     "backupDescription": "Estes ficheiros de cópia de segurança não contêm informações verificadas do estado posterior. Inspecione-os na pasta de cópias de segurança antes de restaurar manualmente; importá-los pode substituir definições mais recentes. Um ficheiro de cópia de segurança não é um ponto de restauro do sistema operativo.",
     "openBackups": "Abrir pasta de cópias de segurança",
     "confirmTitle": "Restaurar esta alteração?",
-    "confirmDescription": "O Kudu irá verificar o estado atual antes de restaurar o valor original registado. Alterações conflitantes mais recentes serão preservadas. Podem ser necessários privilégios de administrador.",
+    "confirmDescription": "O Tidy Drive irá verificar o estado atual antes de restaurar o valor original registado. Alterações conflitantes mais recentes serão preservadas. Podem ser necessários privilégios de administrador.",
     "status": {
       "pending": "Interrompido / pendente",
       "ready": "Disponível",
@@ -30,7 +30,7 @@
       "conflict": "Alteração mais recente detetada"
     },
     "remove": "Remover entrada",
-    "removeDescription": "Remover este registo de recuperação do histórico local? Isto não altera as suas definições nem elimina cópias de segurança do registo. O Kudu deixará de poder restaurar esta alteração por si.",
+    "removeDescription": "Remover este registo de recuperação do histórico local? Isto não altera as suas definições nem elimina cópias de segurança do registo. O Tidy Drive deixará de poder restaurar esta alteração por si.",
     "unreadable": "Não foi possível ler este registo de recuperação. Pode ter sido escrito por outra conta de utilizador ou estar danificado no disco.",
     "loading": "A carregar o histórico de recuperação…",
     "emptyTitle": "O seu histórico de recuperação começa aqui",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Cópias de segurança do registo",
-      "description": "O Kudu guarda as chaves do registo que está prestes a alterar. As cópias de segurança direcionadas podem ser restauradas aqui. As exportações de ramos completos só podem ser inspecionadas na pasta de cópias de segurança, porque importá-las reverteria alterações não relacionadas efetuadas desde então.",
+      "description": "O Tidy Drive guarda as chaves do registo que está prestes a alterar. As cópias de segurança direcionadas podem ser restauradas aqui. As exportações de ramos completos só podem ser inspecionadas na pasta de cópias de segurança, porque importá-las reverteria alterações não relacionadas efetuadas desde então.",
       "empty": "Ainda não existem cópias de segurança do registo.",
       "restore": "Restaurar",
       "showInFolder": "Mostrar na pasta",
       "moreKeys": "+{{count}} mais",
       "requiresAdmin": "Requer administrador",
       "confirmTitle": "Restaurar esta cópia de segurança do registo?",
-      "confirmDescription": "O Kudu importará as chaves abaixo. Os valores da cópia de segurança substituirão os atuais, e as chaves e os valores em falta serão adicionados novamente. Nada mais será eliminado, exceto que a restauração de uma cópia de segurança pré-restauração também remove as chaves e os valores que a restauração desfeita tinha adicionado. Antes de importar, o Kudu guarda o estado atual destas chaves como uma cópia de segurança pré-restauração. Algumas alterações só entram em vigor depois de terminar sessão ou reiniciar.",
+      "confirmDescription": "O Tidy Drive importará as chaves abaixo. Os valores da cópia de segurança substituirão os atuais, e as chaves e os valores em falta serão adicionados novamente. Nada mais será eliminado, exceto que a restauração de uma cópia de segurança pré-restauração também remove as chaves e os valores que a restauração desfeita tinha adicionado. Antes de importar, o Tidy Drive guarda o estado atual destas chaves como uma cópia de segurança pré-restauração. Algumas alterações só entram em vigor depois de terminar sessão ou reiniciar.",
       "restored": "Restaurado. O estado anterior foi guardado em {{file}}.",
       "restoredNoBackup": "Restaurado. Nenhuma destas chaves existia anteriormente, por isso não havia nada para guardar primeiro.",
       "failed": "Falha ao restaurar: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Exportação de ramo completo. Restaurá-la reverteria alterações não relacionadas, por isso só pode ser inspecionada.",
         "too-large": "Demasiado grande para ser uma cópia de segurança direcionada.",
-        "format": "Não está no formato de exportação do registo utilizado pelo Kudu.",
-        "deletion": "Contém entradas de eliminação, o que nunca acontece nas cópias de segurança do Kudu.",
-        "forbidden-key": "Contém chaves fora das áreas alteradas pelo Kudu.",
+        "format": "Não está no formato de exportação do registo utilizado pelo Tidy Drive.",
+        "deletion": "Contém entradas de eliminação, o que nunca acontece nas cópias de segurança do Tidy Drive.",
+        "forbidden-key": "Contém chaves fora das áreas alteradas pelo Tidy Drive.",
         "empty": "Não contém chaves do registo.",
         "unreadable": "Não foi possível ler.",
-        "classes-root": "Contém chaves HKEY_CLASSES_ROOT, que combinam as classes do computador e por utilizador, pelo que o Kudu não consegue determinar para qual delas as restaurar. Só pode ser inspecionado.",
-        "unverified": "Não é possível verificar esta cópia de segurança — pode ter sido alterada desde que o Kudu a gravou, por isso só pode ser inspecionada."
+        "classes-root": "Contém chaves HKEY_CLASSES_ROOT, que combinam as classes do computador e por utilizador, pelo que o Tidy Drive não consegue determinar para qual delas as restaurar. Só pode ser inspecionado.",
+        "unverified": "Não é possível verificar esta cópia de segurança — pode ter sido alterada desde que o Tidy Drive a gravou, por isso só pode ser inspecionada."
       }
     }
   },

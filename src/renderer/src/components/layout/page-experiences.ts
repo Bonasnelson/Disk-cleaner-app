@@ -171,7 +171,7 @@ export const pageExperiences: Record<string, PageExperience> = {
   },
   '/history': { key: 'history', icon: History, family: 'workspace' },
   '/settings': { key: 'settings', icon: Settings2, family: 'workspace' },
-  '/about': { key: 'about', icon: Info, family: 'workspace' },
+  '/about': { key: 'aboutApp', icon: Info, family: 'workspace' },
   '/cloud': {
     key: 'cloud',
     icon: Cloud,

@@ -109,7 +109,7 @@ export function App() {
     } catch (err) {
       // Swallowing this is what let the wizard come back on every launch with
       // nothing to go on (issue #269). The main process forwards renderer
-      // console errors into kudu.log.
+      // console errors into tidy-drive.log.
       console.error('[onboarding] failed to persist completion:', err)
     }
   }
@@ -277,7 +277,7 @@ function PageTitleUpdater() {
     if (entry) {
       name = t(entry.key)
     }
-    document.title = name ? `${name} - Kudu` : 'Kudu'
+    document.title = name ? `${name} - Tidy Drive` : 'Tidy Drive'
   }, [location.pathname, t])
   return null
 }

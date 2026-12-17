@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Semak butiran ralat dan luluskan gesaan kata laluan macOS jika diminta.",
-      "ipcCallFailed": "Kudu tidak dapat menggunakan tetapan privasi."
+      "ipcCallFailed": "Tidy Drive tidak dapat menggunakan tetapan privasi."
     },
     "serviceManager": {
       "pageDescription": "Semak dan urus perkhidmatan latar belakang pada Mac anda",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Buka Kudu apabila anda log masuk ke Mac anda",
+    "runAtStartupDesc": "Buka Tidy Drive apabila anda log masuk ke Mac anda",
     "backupFolderDesc": "Pusat Pemulihan membuka folder ini apabila anda menyemak fail sandaran. Memilih folder lain akan membiarkan fail sedia ada kekal di lokasi asalnya.",
     "protectRecycleBinLabel": "Lindungi Trash",
     "protectRecycleBinDesc": "Langkau Trash semasa pembersihan supaya anda masih boleh memulihkan fail yang dipadam"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu melaporkan status firewall, penyulitan cakera, kemas kini perisian dan tetapan keselamatan lain pada Mac anda setiap 30 minit."
+    "featureHealthReportsDesc": "Tidy Drive melaporkan status firewall, penyulitan cakera, kemas kini perisian dan tetapan keselamatan lain pada Mac anda setiap 30 minit."
   },
   "updates": {
     "pageDescription": "Pastikan perisian pada Mac anda sentiasa dikemas kini"

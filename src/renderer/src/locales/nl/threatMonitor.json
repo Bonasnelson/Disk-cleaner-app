@@ -1,11 +1,11 @@
 {
   "pageTitle": "Bedreigingsmonitor",
   "pageDescription": "Realtime bewaking van netwerkverbindingen aan de hand van bekende bedreigingslijsten.",
-  "checkingConnection": "Kudu Cloud-verbinding controleren…",
+  "checkingConnection": "Tidy Drive Cloud-verbinding controleren…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro vereist",
-    "description": "Verbind dit apparaat met Kudu Cloud Pro om de actuele zwarte lijst met bedreigingen te ontvangen en verdachte netwerkactiviteit te bewaken.",
-    "action": "Kudu Cloud bekijken"
+    "title": "Tidy Drive Cloud Pro vereist",
+    "description": "Verbind dit apparaat met Tidy Drive Cloud Pro om de actuele zwarte lijst met bedreigingen te ontvangen en verdachte netwerkactiviteit te bewaken.",
+    "action": "Tidy Drive Cloud bekijken"
   },
   "connectionError": {
     "title": "Cloud-verbinding vereist aandacht",
@@ -13,7 +13,7 @@
     "action": "Cloud-verbinding controleren"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro vereist",
+    "title": "Tidy Drive Cloud Pro vereist",
     "description": "Bedreigingsbewaking is een Pro-functie. Upgrade uw Cloud-abonnement om op dit apparaat de live zwarte lijst met bedreigingen te ontvangen.",
     "action": "Cloud-abonnementen bekijken"
   },

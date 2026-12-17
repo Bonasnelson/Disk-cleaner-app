@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "त्रुटि विवरण जाँचें और यदि अनुरोध किया जाए तो macOS पासवर्ड प्रॉम्प्ट को स्वीकृति दें।",
-      "ipcCallFailed": "Kudu गोपनीयता सेटिंग्स लागू नहीं कर सका।"
+      "ipcCallFailed": "Tidy Drive गोपनीयता सेटिंग्स लागू नहीं कर सका।"
     },
     "serviceManager": {
       "pageDescription": "अपने Mac पर पृष्ठभूमि सेवाओं की समीक्षा करें और उनका प्रबंधन करें",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "जब आप अपने Mac में लॉग इन करें, तब Kudu खोलें",
+    "runAtStartupDesc": "जब आप अपने Mac में लॉग इन करें, तब Tidy Drive खोलें",
     "backupFolderDesc": "जब आप बैकअप फ़ाइलों की समीक्षा करते हैं, तो Recovery Centre यह फ़ोल्डर खोलता है। कोई अलग फ़ोल्डर चुनने पर मौजूदा फ़ाइलें वहीं रहेंगी जहाँ वे हैं।",
     "protectRecycleBinLabel": "Trash सुरक्षित रखें",
     "protectRecycleBinDesc": "सफाई के दौरान Trash को छोड़ दें ताकि आप हटाई गई फ़ाइलों को अभी भी पुनर्प्राप्त कर सकें"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu हर 30 मिनट में आपके Mac के firewall, डिस्क एन्क्रिप्शन, सॉफ़्टवेयर अपडेट और अन्य सुरक्षा सेटिंग्स की रिपोर्ट देता है।"
+    "featureHealthReportsDesc": "Tidy Drive हर 30 मिनट में आपके Mac के firewall, डिस्क एन्क्रिप्शन, सॉफ़्टवेयर अपडेट और अन्य सुरक्षा सेटिंग्स की रिपोर्ट देता है।"
   },
   "updates": {
     "pageDescription": "अपने Mac पर सॉफ़्टवेयर को अद्यतित रखें"

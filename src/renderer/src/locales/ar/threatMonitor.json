@@ -1,11 +1,11 @@
 {
   "pageTitle": "مراقب التهديدات",
   "pageDescription": "مراقبة فورية لاتصالات الشبكة مقارنةً بقوائم التهديدات المعروفة.",
-  "checkingConnection": "جارٍ التحقق من اتصال Kudu Cloud…",
+  "checkingConnection": "جارٍ التحقق من اتصال Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "يتطلب Kudu Cloud Pro",
-    "description": "قم بتوصيل هذا الجهاز بـ Kudu Cloud Pro لتلقي القائمة السوداء الحالية للتهديدات ومراقبة نشاط الشبكة المشبوه.",
-    "action": "عرض Kudu Cloud"
+    "title": "يتطلب Tidy Drive Cloud Pro",
+    "description": "قم بتوصيل هذا الجهاز بـ Tidy Drive Cloud Pro لتلقي القائمة السوداء الحالية للتهديدات ومراقبة نشاط الشبكة المشبوه.",
+    "action": "عرض Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "اتصال Cloud يحتاج إلى انتباه",
@@ -13,7 +13,7 @@
     "action": "مراجعة اتصال Cloud"
   },
   "planRequired": {
-    "title": "يتطلب Kudu Cloud Pro",
+    "title": "يتطلب Tidy Drive Cloud Pro",
     "description": "مراقبة التهديدات هي ميزة Pro. قم بترقية خطة Cloud الخاصة بك لتلقي القائمة السوداء المباشرة للتهديدات على هذا الجهاز.",
     "action": "عرض خطط Cloud"
   },

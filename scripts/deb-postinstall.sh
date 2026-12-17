@@ -4,7 +4,7 @@
 # sandboxed renderer processes without requiring unprivileged user namespaces
 # (which some distros like Linux Mint disable by default).
 
-SANDBOX="/opt/Kudu/chrome-sandbox"
+SANDBOX="/opt/Tidy Drive/chrome-sandbox"
 
 if [ -f "$SANDBOX" ]; then
   chown root:root "$SANDBOX"

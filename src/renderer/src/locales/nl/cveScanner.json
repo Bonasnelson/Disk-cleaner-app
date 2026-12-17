@@ -5,8 +5,8 @@
   "refetchButton": "Vernieuwen",
   "cloudNotConfigured": {
     "title": "Cloud Agent vereist",
-    "description": "Voor CVE-scans is Kudu Cloud Pro vereist. Verbind dit apparaat om geïnstalleerde software te controleren aan de hand van actuele beveiligingsadviezen.",
-    "action": "Kudu Cloud bekijken"
+    "description": "Voor CVE-scans is Tidy Drive Cloud Pro vereist. Verbind dit apparaat om geïnstalleerde software te controleren aan de hand van actuele beveiligingsadviezen.",
+    "action": "Tidy Drive Cloud bekijken"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent niet verbonden",
@@ -18,7 +18,7 @@
     "action": "Cloud-verbinding controleren"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro vereist",
+    "title": "Tidy Drive Cloud Pro vereist",
     "description": "Kwetsbaarheidscontrole is een Pro-functie. Upgrade uw Cloud-abonnement om geïnstalleerde software te scannen aan de hand van de live CVE-database.",
     "action": "Cloud-abonnementen bekijken"
   },

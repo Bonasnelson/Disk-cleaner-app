@@ -5,8 +5,8 @@
   "refetchButton": "Opdater",
   "cloudNotConfigured": {
     "title": "Cloud Agent påkrævet",
-    "description": "CVE-scanning kræver Kudu Cloud Pro. Tilslut denne enhed for at kontrollere installeret software mod aktuelle sikkerhedsadvarsler.",
-    "action": "Vis Kudu Cloud"
+    "description": "CVE-scanning kræver Tidy Drive Cloud Pro. Tilslut denne enhed for at kontrollere installeret software mod aktuelle sikkerhedsadvarsler.",
+    "action": "Vis Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent er ikke tilsluttet",
@@ -18,7 +18,7 @@
     "action": "Gennemgå Cloud-forbindelse"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro påkrævet",
+    "title": "Tidy Drive Cloud Pro påkrævet",
     "description": "Overvågning af sårbarheder er en Pro-funktion. Opgrader din Cloud-plan for at scanne installeret software mod den live CVE-database.",
     "action": "Vis Cloud-planer"
   },

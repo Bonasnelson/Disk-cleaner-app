@@ -3,9 +3,9 @@
   "pageDescription": "Ellenőrizze, hogy e-mail-címei szerepelnek-e ismert adatszivárgásokban",
   "loading": "Adatszivárgási adatok betöltése...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud szükséges",
+    "title": "Tidy Drive Cloud szükséges",
     "description": "Csatlakoztassa ezt az eszközt, hogy az e-mail-címeket ismert adatszivárgási információk alapján ellenőrizhesse, és nyomon követhesse az újonnan jelentett kitettségeket.",
-    "action": "Kudu Cloud megtekintése"
+    "action": "Tidy Drive Cloud megtekintése"
   },
   "connectionError": {
     "title": "A Cloud-kapcsolat figyelmet igényel",

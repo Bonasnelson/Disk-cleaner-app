@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Kontrollera felinformationen och godkänn lösenordsdialogrutan i macOS om du uppmanas att göra det.",
-      "ipcCallFailed": "Kudu kunde inte tillämpa sekretessinställningarna."
+      "ipcCallFailed": "Tidy Drive kunde inte tillämpa sekretessinställningarna."
     },
     "serviceManager": {
       "pageDescription": "Granska och hantera bakgrundstjänster på din Mac",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Öppna Kudu när du loggar in på din Mac",
+    "runAtStartupDesc": "Öppna Tidy Drive när du loggar in på din Mac",
     "backupFolderDesc": "Återställningscenter öppnar den här mappen när du granskar säkerhetskopior. Om du väljer en annan mapp lämnas befintliga filer där de är.",
     "protectRecycleBinLabel": "Skydda Papperskorgen",
     "protectRecycleBinDesc": "Hoppa över Papperskorgen vid rensning så att du fortfarande kan återställa borttagna filer"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu rapporterar om brandväggen, diskkrypteringen, programuppdateringarna och andra säkerhetsinställningar på din Mac var 30:e minut."
+    "featureHealthReportsDesc": "Tidy Drive rapporterar om brandväggen, diskkrypteringen, programuppdateringarna och andra säkerhetsinställningar på din Mac var 30:e minut."
   },
   "updates": {
     "pageDescription": "Håll programvaran på din Mac uppdaterad"

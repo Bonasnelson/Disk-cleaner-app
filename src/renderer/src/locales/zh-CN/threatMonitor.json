@@ -1,11 +1,11 @@
 {
   "pageTitle": "威胁监视器",
   "pageDescription": "根据已知威胁列表实时监控网络连接。",
-  "checkingConnection": "正在检查 Kudu Cloud 连接…",
+  "checkingConnection": "正在检查 Tidy Drive Cloud 连接…",
   "cloudNotConfigured": {
-    "title": "需要 Kudu Cloud Pro",
-    "description": "将此设备连接到 Kudu Cloud Pro，以接收当前的威胁黑名单并监控可疑的网络活动。",
-    "action": "查看 Kudu Cloud"
+    "title": "需要 Tidy Drive Cloud Pro",
+    "description": "将此设备连接到 Tidy Drive Cloud Pro，以接收当前的威胁黑名单并监控可疑的网络活动。",
+    "action": "查看 Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud 连接需要处理",
@@ -13,7 +13,7 @@
     "action": "检查 Cloud 连接"
   },
   "planRequired": {
-    "title": "需要 Kudu Cloud Pro",
+    "title": "需要 Tidy Drive Cloud Pro",
     "description": "威胁监控是 Pro 功能。升级您的 Cloud 方案，以便在此设备上接收实时威胁黑名单。",
     "action": "查看 Cloud 方案"
   },

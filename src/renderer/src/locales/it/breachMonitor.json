@@ -3,9 +3,9 @@
   "pageDescription": "Verifica se i tuoi indirizzi email sono stati esposti in violazioni dei dati note",
   "loading": "Caricamento dei dati sulle violazioni...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud richiesto",
+    "title": "Tidy Drive Cloud richiesto",
     "description": "Collega questo dispositivo per verificare gli indirizzi email rispetto alle informazioni note sulle violazioni e monitorare le nuove esposizioni segnalate.",
-    "action": "Visualizza Kudu Cloud"
+    "action": "Visualizza Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "La connessione Cloud richiede attenzione",

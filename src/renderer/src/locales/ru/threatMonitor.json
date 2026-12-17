@@ -1,11 +1,11 @@
 {
   "pageTitle": "Монитор угроз",
   "pageDescription": "Мониторинг сетевых подключений в реальном времени по известным спискам угроз.",
-  "checkingConnection": "Проверка подключения к Kudu Cloud…",
+  "checkingConnection": "Проверка подключения к Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "Требуется Kudu Cloud Pro",
-    "description": "Подключите это устройство к Kudu Cloud Pro, чтобы получать актуальный чёрный список угроз и отслеживать подозрительную сетевую активность.",
-    "action": "Открыть Kudu Cloud"
+    "title": "Требуется Tidy Drive Cloud Pro",
+    "description": "Подключите это устройство к Tidy Drive Cloud Pro, чтобы получать актуальный чёрный список угроз и отслеживать подозрительную сетевую активность.",
+    "action": "Открыть Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Подключение к Cloud требует внимания",
@@ -13,7 +13,7 @@
     "action": "Проверить подключение к Cloud"
   },
   "planRequired": {
-    "title": "Требуется Kudu Cloud Pro",
+    "title": "Требуется Tidy Drive Cloud Pro",
     "description": "Мониторинг угроз — функция Pro. Обновите свой тарифный план Cloud, чтобы получать на этом устройстве чёрный список угроз в реальном времени.",
     "action": "Просмотреть тарифы Cloud"
   },

@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Prüfen Sie die Fehlerdetails und bestätigen Sie bei Aufforderung die macOS-Kennwortabfrage.",
-      "ipcCallFailed": "Kudu konnte die Datenschutzeinstellungen nicht anwenden."
+      "ipcCallFailed": "Tidy Drive konnte die Datenschutzeinstellungen nicht anwenden."
     },
     "serviceManager": {
       "pageDescription": "Hintergrunddienste auf Ihrem Mac prüfen und verwalten",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Kudu öffnen, wenn Sie sich an Ihrem Mac anmelden",
+    "runAtStartupDesc": "Tidy Drive öffnen, wenn Sie sich an Ihrem Mac anmelden",
     "backupFolderDesc": "Das Wiederherstellungscenter öffnet diesen Ordner, wenn Sie Sicherungsdateien prüfen. Wenn Sie einen anderen Ordner auswählen, bleiben vorhandene Dateien an ihrem aktuellen Speicherort.",
     "protectRecycleBinLabel": "Papierkorb schützen",
     "protectRecycleBinDesc": "Den Papierkorb bei der Bereinigung überspringen, damit Sie gelöschte Dateien weiterhin wiederherstellen können"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu meldet alle 30 Minuten den Status der Firewall, der Festplattenverschlüsselung, der Software-Updates und anderer Sicherheitseinstellungen Ihres Mac."
+    "featureHealthReportsDesc": "Tidy Drive meldet alle 30 Minuten den Status der Firewall, der Festplattenverschlüsselung, der Software-Updates und anderer Sicherheitseinstellungen Ihres Mac."
   },
   "updates": {
     "pageDescription": "Software auf Ihrem Mac auf dem neuesten Stand halten"

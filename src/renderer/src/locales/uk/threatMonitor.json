@@ -1,11 +1,11 @@
 {
   "pageTitle": "Монітор загроз",
   "pageDescription": "Моніторинг мережевих з’єднань у реальному часі за відомими списками загроз.",
-  "checkingConnection": "Перевірка підключення до Kudu Cloud…",
+  "checkingConnection": "Перевірка підключення до Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "Потрібен Kudu Cloud Pro",
-    "description": "Підключіть цей пристрій до Kudu Cloud Pro, щоб отримувати актуальний чорний список загроз і відстежувати підозрілу мережеву активність.",
-    "action": "Переглянути Kudu Cloud"
+    "title": "Потрібен Tidy Drive Cloud Pro",
+    "description": "Підключіть цей пристрій до Tidy Drive Cloud Pro, щоб отримувати актуальний чорний список загроз і відстежувати підозрілу мережеву активність.",
+    "action": "Переглянути Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Підключення до Cloud потребує уваги",
@@ -13,7 +13,7 @@
     "action": "Перевірити підключення до Cloud"
   },
   "planRequired": {
-    "title": "Потрібен Kudu Cloud Pro",
+    "title": "Потрібен Tidy Drive Cloud Pro",
     "description": "Моніторинг загроз — це функція Pro. Оновіть свій тарифний план Cloud, щоб отримувати на цьому пристрої чорний список загроз у реальному часі.",
     "action": "Переглянути плани Cloud"
   },

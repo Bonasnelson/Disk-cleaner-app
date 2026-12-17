@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Ellenőrizze a hiba részleteit, és ha szükséges, hagyja jóvá a macOS jelszókérését.",
-      "ipcCallFailed": "A Kudu nem tudta alkalmazni az adatvédelmi beállításokat."
+      "ipcCallFailed": "A Tidy Drive nem tudta alkalmazni az adatvédelmi beállításokat."
     },
     "serviceManager": {
       "pageDescription": "A Macen futó háttérszolgáltatások áttekintése és kezelése",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "A Kudu megnyitása, amikor bejelentkezik a Macre",
+    "runAtStartupDesc": "A Tidy Drive megnyitása, amikor bejelentkezik a Macre",
     "backupFolderDesc": "A Helyreállítási központ ezt a mappát nyitja meg, amikor áttekinti a biztonsági mentési fájlokat. Másik mappa kiválasztása esetén a meglévő fájlok a jelenlegi helyükön maradnak.",
     "protectRecycleBinLabel": "Kuka védelme",
     "protectRecycleBinDesc": "A Kuka kihagyása tisztítás közben, hogy a törölt fájlokat továbbra is helyre lehessen állítani"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "A Kudu 30 percenként jelentést küld a Mac tűzfaláról, lemeztitkosításáról, szoftverfrissítéseiről és egyéb biztonsági beállításairól."
+    "featureHealthReportsDesc": "A Tidy Drive 30 percenként jelentést küld a Mac tűzfaláról, lemeztitkosításáról, szoftverfrissítéseiről és egyéb biztonsági beállításairól."
   },
   "updates": {
     "pageDescription": "Tartsa naprakészen a Macen lévő szoftvereket"

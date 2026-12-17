@@ -5,8 +5,8 @@
   "refetchButton": "تحديث",
   "cloudNotConfigured": {
     "title": "يلزم Cloud Agent",
-    "description": "يتطلب فحص CVE خدمة Kudu Cloud Pro. قم بتوصيل هذا الجهاز للتحقق من البرامج المثبتة مقارنةً بالتنبيهات الأمنية الحالية.",
-    "action": "عرض Kudu Cloud"
+    "description": "يتطلب فحص CVE خدمة Tidy Drive Cloud Pro. قم بتوصيل هذا الجهاز للتحقق من البرامج المثبتة مقارنةً بالتنبيهات الأمنية الحالية.",
+    "action": "عرض Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent غير متصل",
@@ -18,7 +18,7 @@
     "action": "مراجعة اتصال Cloud"
   },
   "planRequired": {
-    "title": "يلزم Kudu Cloud Pro",
+    "title": "يلزم Tidy Drive Cloud Pro",
     "description": "مراقبة الثغرات الأمنية ميزة Pro. قم بترقية خطة Cloud لفحص البرامج المثبتة باستخدام قاعدة بيانات CVE المباشرة.",
     "action": "عرض خطط Cloud"
   },

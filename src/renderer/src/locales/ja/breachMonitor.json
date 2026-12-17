@@ -3,9 +3,9 @@
   "pageDescription": "メールアドレスが既知のデータ侵害で漏えいしていないか確認します",
   "loading": "侵害データを読み込んでいます...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud が必要です",
+    "title": "Tidy Drive Cloud が必要です",
     "description": "このデバイスを接続して、メールアドレスを既知の侵害情報と照合し、新たに報告された漏えいを追跡します。",
-    "action": "Kudu Cloud を表示"
+    "action": "Tidy Drive Cloud を表示"
   },
   "connectionError": {
     "title": "Cloud 接続の確認が必要です",

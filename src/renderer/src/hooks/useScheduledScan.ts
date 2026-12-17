@@ -147,7 +147,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       restorePointAttempted = true
       if (!useSettingsStore.getState().settings.cleaner.createRestorePoint) return
       try {
-        await window.kudu.createRestorePoint(`Kudu scheduled clean — ${payload.scheduleName}`)
+        await window.kudu.createRestorePoint(`Tidy Drive scheduled clean — ${payload.scheduleName}`)
       } catch (error) {
         if (error instanceof ScheduleConditionChanged) throw error
         // Best-effort — don't block the clean

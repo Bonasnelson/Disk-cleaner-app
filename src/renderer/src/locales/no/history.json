@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Gjenopprettingssenter",
-    "description": "Se gjennom og gjenopprett støttede endringer gjort av Kudu",
+    "description": "Se gjennom og gjenopprett støttede endringer gjort av Tidy Drive",
     "limits": "Gjenoppretting dekker registrerte Windows DWORD-personvern-/registerverdier, planlagte oppgaver og tjenestekonfigurasjon. Permanent sletting av filer kan ikke angres. Eldre eller ikke-støttede endringer kan bare ha en manuell sikkerhetskopi. Noen gjenopprettede innstillinger krever omstart.",
     "refresh": "Oppdater",
     "export": "Eksporter gjenopprettingshistorikk",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Spillmodus har et aktivt eller ventende gjenopprettingsøyeblikksbilde.",
     "openGameMode": "Åpne gjenoppretting for spillmodus",
     "before": "Opprinnelig tilstand",
-    "after": "Tilstand etter Kudu",
+    "after": "Tilstand etter Tidy Drive",
     "absent": "Verdien fantes ikke",
     "restore": "Gjenopprett opprinnelig tilstand",
     "previous": "Forrige",
@@ -21,7 +21,7 @@
     "backupDescription": "Disse sikkerhetskopifilene inneholder ikke bekreftet informasjon om tilstanden etter endringen. Kontroller dem i sikkerhetskopimappen før du gjenoppretter manuelt; import av dem kan overskrive nyere innstillinger. En sikkerhetskopifil er ikke et gjenopprettingspunkt i operativsystemet.",
     "openBackups": "Åpne sikkerhetskopimappe",
     "confirmTitle": "Gjenopprette denne endringen?",
-    "confirmDescription": "Kudu vil kontrollere gjeldende tilstand før den registrerte opprinnelige verdien gjenopprettes. Nyere motstridende endringer blir bevart. Administratorrettigheter kan være påkrevd.",
+    "confirmDescription": "Tidy Drive vil kontrollere gjeldende tilstand før den registrerte opprinnelige verdien gjenopprettes. Nyere motstridende endringer blir bevart. Administratorrettigheter kan være påkrevd.",
     "status": {
       "pending": "Avbrutt / venter",
       "ready": "Tilgjengelig",
@@ -30,7 +30,7 @@
       "conflict": "Nyere endring oppdaget"
     },
     "remove": "Fjern oppføring",
-    "removeDescription": "Fjerne denne gjenopprettingsoppføringen fra lokal historikk? Dette endrer ikke innstillingene dine eller sletter sikkerhetskopier av registeret. Kudu vil ikke lenger kunne gjenopprette denne endringen for deg.",
+    "removeDescription": "Fjerne denne gjenopprettingsoppføringen fra lokal historikk? Dette endrer ikke innstillingene dine eller sletter sikkerhetskopier av registeret. Tidy Drive vil ikke lenger kunne gjenopprette denne endringen for deg.",
     "unreadable": "Denne gjenopprettingsoppføringen kunne ikke leses. Den kan ha blitt skrevet av en annen brukerkonto eller være skadet på disken.",
     "loading": "Laster inn gjenopprettingshistorikk …",
     "emptyTitle": "Gjenopprettingshistorikken din starter her",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Sikkerhetskopier av registeret",
-      "description": "Kudu lagrer registernøklene det er i ferd med å endre. Målrettede sikkerhetskopier kan gjenopprettes her. Eksporter av hele grener kan bare inspiseres i sikkerhetskopimappen, fordi import av dem ville rulle tilbake urelaterte endringer som er gjort siden.",
+      "description": "Tidy Drive lagrer registernøklene det er i ferd med å endre. Målrettede sikkerhetskopier kan gjenopprettes her. Eksporter av hele grener kan bare inspiseres i sikkerhetskopimappen, fordi import av dem ville rulle tilbake urelaterte endringer som er gjort siden.",
       "empty": "Ingen sikkerhetskopier av registeret ennå.",
       "restore": "Gjenopprett",
       "showInFolder": "Vis i mappe",
       "moreKeys": "+{{count}} til",
       "requiresAdmin": "Krever administrator",
       "confirmTitle": "Gjenopprette denne sikkerhetskopien av registeret?",
-      "confirmDescription": "Kudu vil importere nøklene nedenfor. Verdier fra sikkerhetskopien erstatter de gjeldende, og manglende nøkler og verdier legges til igjen. Ingenting annet slettes, bortsett fra at gjenoppretting av en sikkerhetskopi fra før gjenoppretting også fjerner nøklene og verdiene som gjenopprettingen den opphever hadde lagt til. Før import lagrer Kudu gjeldende tilstand for disse nøklene som en sikkerhetskopi fra før gjenoppretting. Noen endringer trer først i kraft etter at du logger av eller starter på nytt.",
+      "confirmDescription": "Tidy Drive vil importere nøklene nedenfor. Verdier fra sikkerhetskopien erstatter de gjeldende, og manglende nøkler og verdier legges til igjen. Ingenting annet slettes, bortsett fra at gjenoppretting av en sikkerhetskopi fra før gjenoppretting også fjerner nøklene og verdiene som gjenopprettingen den opphever hadde lagt til. Før import lagrer Tidy Drive gjeldende tilstand for disse nøklene som en sikkerhetskopi fra før gjenoppretting. Noen endringer trer først i kraft etter at du logger av eller starter på nytt.",
       "restored": "Gjenopprettet. Forrige tilstand ble lagret i {{file}}.",
       "restoredNoBackup": "Gjenopprettet. Ingen av disse nøklene fantes fra før, så det var ingenting å sikkerhetskopiere først.",
       "failed": "Gjenoppretting mislyktes: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Eksport av hel gren. Gjenoppretting ville rulle tilbake urelaterte endringer, så den kan bare inspiseres.",
         "too-large": "For stor til å være en målrettet sikkerhetskopi.",
-        "format": "Ikke i registereksportformatet som Kudu skriver.",
-        "deletion": "Inneholder sletteoppføringer, noe Kudu-sikkerhetskopier aldri gjør.",
-        "forbidden-key": "Inneholder nøkler utenfor områdene Kudu endrer.",
+        "format": "Ikke i registereksportformatet som Tidy Drive skriver.",
+        "deletion": "Inneholder sletteoppføringer, noe Tidy Drive-sikkerhetskopier aldri gjør.",
+        "forbidden-key": "Inneholder nøkler utenfor områdene Tidy Drive endrer.",
         "empty": "Inneholder ingen registernøkler.",
         "unreadable": "Kunne ikke leses.",
-        "classes-root": "Inneholder HKEY_CLASSES_ROOT-nøkler, som slår sammen maskinens og den enkelte brukerens klasser, så Kudu kan ikke avgjøre hvilken av dem de skal gjenopprettes til. De kan bare inspiseres.",
-        "unverified": "Denne sikkerhetskopien kan ikke verifiseres — den kan ha blitt endret siden Kudu opprettet den, så den kan bare inspiseres."
+        "classes-root": "Inneholder HKEY_CLASSES_ROOT-nøkler, som slår sammen maskinens og den enkelte brukerens klasser, så Tidy Drive kan ikke avgjøre hvilken av dem de skal gjenopprettes til. De kan bare inspiseres.",
+        "unverified": "Denne sikkerhetskopien kan ikke verifiseres — den kan ha blitt endret siden Tidy Drive opprettet den, så den kan bare inspiseres."
       }
     }
   },

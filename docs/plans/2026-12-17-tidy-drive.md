@@ -26,13 +26,15 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
   - Test: agent, updater and rule download make no request when off.
   - Verify: `npm run check`; run the app and confirm its processes open no connection to Kudu or update hosts.
   - Done: `npm run check` -> exit 0, 230 files, 3986 passed, 3 skipped, 0 lint errors. Built app on a fresh profile, watched 75 s (4 processes): no outside connections, no vendor names in the DNS cache. Hidden screens checked in the running app. The packaged build's update check is covered by a test only.
-- [ ] 3. Rebrand and drop always-administrator
+- [x] 3. Rebrand and drop always-administrator
   - `src/shared/brand.ts` (name in one place), `scripts/rebrand.mjs` (re-runnable replacement in locale text), new app ID, data folder, startup task name and placeholder icon. Internal names (`window.kudu`) stay, so later Kudu updates still merge.
   - `electron-builder.yml`: `asInvoker`, installer stays per-machine. Startup task no longer elevated. Admin tools use the existing `AdminBanner` / `relaunchWindowsAsAdmin`.
   - Update `build-config.test.ts`, which requires administrator today (the requirement changed).
   - Also: vendor links opened on click (help pages, releases, issues, sponsors, share links, systemd `Documentation=`), and the About text that offers update checks.
   - Test: no "Kudu" in user-visible text or build settings; licence and copyright kept.
   - Verify: `npm run check`; installer and portable build; every Part 2 screen opens in dark and light.
+  - Done: `npm run check` -> exit 0, 230 files, 3977 passed, 3 skipped, 0 lint errors. `package:win` -> installer, portable exe and zip; `Tidy Drive.exe` is `asInvoker` and started without elevation; licence in `resources/`. 34 screens captured dark and light, no outside connections.
+  - Changed from the plan: run-at-startup is a per-user Run entry, because an all-users logon task needs administrator rights to create. `startup-task-verify.test.ts` (17 tests of a copy of the removed task check) was deleted with it. `homepage` in `package.json` is a placeholder (`tidydrive.invalid`) until there is a real address.
 
 ## Phase 2: Guided Cleanup (new code in `src/main/guided/`)
 

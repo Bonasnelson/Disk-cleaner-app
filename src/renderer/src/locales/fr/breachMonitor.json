@@ -3,9 +3,9 @@
   "pageDescription": "Vérifiez si vos adresses e-mail ont été exposées dans des violations de données connues",
   "loading": "Chargement des données de violation...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud requis",
+    "title": "Tidy Drive Cloud requis",
     "description": "Connectez cet appareil pour vérifier les adresses e-mail par rapport aux renseignements connus sur les violations et suivre les nouvelles expositions signalées.",
-    "action": "Afficher Kudu Cloud"
+    "action": "Afficher Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "La connexion au Cloud nécessite votre attention",

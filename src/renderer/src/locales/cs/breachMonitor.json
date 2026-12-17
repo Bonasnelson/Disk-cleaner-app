@@ -3,9 +3,9 @@
   "pageDescription": "Zkontrolujte, zda vaše e-mailové adresy nebyly vystaveny známým únikům dat",
   "loading": "Načítání údajů o únicích dat...",
   "cloudNotConfigured": {
-    "title": "Vyžaduje se Kudu Cloud",
+    "title": "Vyžaduje se Tidy Drive Cloud",
     "description": "Připojte toto zařízení, abyste mohli kontrolovat e-mailové adresy vůči známým informacím o únicích dat a sledovat nově nahlášená vystavení.",
-    "action": "Zobrazit Kudu Cloud"
+    "action": "Zobrazit Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Připojení ke Cloud vyžaduje pozornost",

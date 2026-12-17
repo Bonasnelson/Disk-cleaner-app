@@ -3,9 +3,9 @@
   "pageDescription": "تحقق مما إذا كانت عناوين بريدك الإلكتروني قد انكشفت في اختراقات بيانات معروفة",
   "loading": "جارٍ تحميل بيانات الاختراقات...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud مطلوب",
+    "title": "Tidy Drive Cloud مطلوب",
     "description": "قم بتوصيل هذا الجهاز للتحقق من عناوين البريد الإلكتروني مقابل معلومات الاختراقات المعروفة وتتبع حالات الانكشاف المبلغ عنها حديثًا.",
-    "action": "عرض Kudu Cloud"
+    "action": "عرض Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "اتصال Cloud يحتاج إلى انتباه",

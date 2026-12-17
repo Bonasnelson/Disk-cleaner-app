@@ -1,11 +1,11 @@
 {
   "pageTitle": "Monitor Ancaman",
   "pageDescription": "Pemantauan real-time terhadap koneksi jaringan berdasarkan daftar ancaman yang diketahui.",
-  "checkingConnection": "Memeriksa koneksi Kudu Cloud…",
+  "checkingConnection": "Memeriksa koneksi Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro diperlukan",
-    "description": "Hubungkan perangkat ini ke Kudu Cloud Pro untuk menerima daftar hitam ancaman terbaru dan memantau aktivitas jaringan yang mencurigakan.",
-    "action": "Lihat Kudu Cloud"
+    "title": "Tidy Drive Cloud Pro diperlukan",
+    "description": "Hubungkan perangkat ini ke Tidy Drive Cloud Pro untuk menerima daftar hitam ancaman terbaru dan memantau aktivitas jaringan yang mencurigakan.",
+    "action": "Lihat Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Koneksi Cloud memerlukan perhatian",
@@ -13,7 +13,7 @@
     "action": "Tinjau koneksi Cloud"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro diperlukan",
+    "title": "Tidy Drive Cloud Pro diperlukan",
     "description": "Pemantauan ancaman adalah fitur Pro. Tingkatkan paket Cloud Anda untuk menerima daftar hitam ancaman langsung di perangkat ini.",
     "action": "Lihat paket Cloud"
   },

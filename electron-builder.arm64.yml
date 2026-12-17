@@ -12,12 +12,9 @@ win:
         - arm64
 
 nsis:
-  artifactName: Kudu-Setup-${version}-arm64.${ext}
+  artifactName: TidyDrive-Setup-${version}-arm64.${ext}
 
 portable:
-  artifactName: Kudu-Portable-${version}-arm64.${ext}
+  artifactName: TidyDrive-Portable-${version}-arm64.${ext}
 
-publish:
-  provider: github
-  releaseType: release
-  channel: latest-arm64
+publish: null

@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Kiểm tra chi tiết lỗi và chấp thuận lời nhắc nhập mật khẩu macOS nếu được yêu cầu.",
-      "ipcCallFailed": "Kudu không thể áp dụng các cài đặt quyền riêng tư."
+      "ipcCallFailed": "Tidy Drive không thể áp dụng các cài đặt quyền riêng tư."
     },
     "serviceManager": {
       "pageDescription": "Xem lại và quản lý các dịch vụ nền trên máy Mac của bạn",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Mở Kudu khi bạn đăng nhập vào máy Mac",
+    "runAtStartupDesc": "Mở Tidy Drive khi bạn đăng nhập vào máy Mac",
     "backupFolderDesc": "Trung tâm Khôi phục sẽ mở thư mục này khi bạn xem lại các tệp sao lưu. Việc chọn thư mục khác sẽ giữ nguyên các tệp hiện có ở vị trí hiện tại.",
     "protectRecycleBinLabel": "Bảo vệ Thùng rác",
     "protectRecycleBinDesc": "Bỏ qua Thùng rác khi dọn dẹp để bạn vẫn có thể khôi phục các tệp đã xóa"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu báo cáo về tường lửa, mã hóa đĩa, cập nhật phần mềm và các cài đặt bảo mật khác trên máy Mac của bạn mỗi 30 phút."
+    "featureHealthReportsDesc": "Tidy Drive báo cáo về tường lửa, mã hóa đĩa, cập nhật phần mềm và các cài đặt bảo mật khác trên máy Mac của bạn mỗi 30 phút."
   },
   "updates": {
     "pageDescription": "Luôn cập nhật phần mềm trên máy Mac của bạn"

@@ -3,9 +3,9 @@
   "pageDescription": "Kontroller om e-postadressene dine har blitt eksponert i kjente databrudd",
   "loading": "Laster inn data om databrudd...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud kreves",
+    "title": "Tidy Drive Cloud kreves",
     "description": "Koble til denne enheten for å kontrollere e-postadresser mot kjent informasjon om databrudd og spore nylig rapportert eksponering.",
-    "action": "Vis Kudu Cloud"
+    "action": "Vis Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud-tilkoblingen trenger oppmerksomhet",

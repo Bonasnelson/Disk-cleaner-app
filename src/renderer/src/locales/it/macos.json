@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Controlla i dettagli dell’errore e approva la richiesta della password di macOS, se richiesta.",
-      "ipcCallFailed": "Kudu non è riuscito ad applicare le impostazioni sulla privacy."
+      "ipcCallFailed": "Tidy Drive non è riuscito ad applicare le impostazioni sulla privacy."
     },
     "serviceManager": {
       "pageDescription": "Controlla e gestisci i servizi in background sul tuo Mac",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Apri Kudu quando accedi al tuo Mac",
+    "runAtStartupDesc": "Apri Tidy Drive quando accedi al tuo Mac",
     "backupFolderDesc": "Centro di ripristino apre questa cartella quando controlli i file di backup. Se scegli una cartella diversa, i file esistenti rimarranno dove si trovano.",
     "protectRecycleBinLabel": "Proteggi il Cestino",
     "protectRecycleBinDesc": "Salta il Cestino durante la pulizia, così potrai ancora recuperare i file eliminati"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu segnala ogni 30 minuti lo stato del firewall, della crittografia del disco, degli aggiornamenti software e di altre impostazioni di sicurezza del tuo Mac."
+    "featureHealthReportsDesc": "Tidy Drive segnala ogni 30 minuti lo stato del firewall, della crittografia del disco, degli aggiornamenti software e di altre impostazioni di sicurezza del tuo Mac."
   },
   "updates": {
     "pageDescription": "Mantieni aggiornato il software sul tuo Mac"

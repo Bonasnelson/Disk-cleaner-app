@@ -1,11 +1,11 @@
 {
   "pageTitle": "ตัวตรวจสอบภัยคุกคาม",
   "pageDescription": "ตรวจสอบการเชื่อมต่อเครือข่ายแบบเรียลไทม์เทียบกับรายการภัยคุกคามที่รู้จัก",
-  "checkingConnection": "กำลังตรวจสอบการเชื่อมต่อ Kudu Cloud…",
+  "checkingConnection": "กำลังตรวจสอบการเชื่อมต่อ Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "ต้องใช้ Kudu Cloud Pro",
-    "description": "เชื่อมต่ออุปกรณ์นี้กับ Kudu Cloud Pro เพื่อรับบัญชีดำภัยคุกคามล่าสุดและตรวจสอบกิจกรรมเครือข่ายที่น่าสงสัย",
-    "action": "ดู Kudu Cloud"
+    "title": "ต้องใช้ Tidy Drive Cloud Pro",
+    "description": "เชื่อมต่ออุปกรณ์นี้กับ Tidy Drive Cloud Pro เพื่อรับบัญชีดำภัยคุกคามล่าสุดและตรวจสอบกิจกรรมเครือข่ายที่น่าสงสัย",
+    "action": "ดู Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "การเชื่อมต่อ Cloud ต้องได้รับการตรวจสอบ",
@@ -13,7 +13,7 @@
     "action": "ตรวจสอบการเชื่อมต่อ Cloud"
   },
   "planRequired": {
-    "title": "ต้องใช้ Kudu Cloud Pro",
+    "title": "ต้องใช้ Tidy Drive Cloud Pro",
     "description": "การตรวจสอบภัยคุกคามเป็นคุณสมบัติ Pro อัปเกรดแผน Cloud ของคุณเพื่อรับบัญชีดำภัยคุกคามแบบสดบนอุปกรณ์นี้",
     "action": "ดูแผน Cloud"
   },

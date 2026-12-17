@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Kontrollér fejloplysningerne, og godkend macOS-adgangskodeprompten, hvis du bliver bedt om det.",
-      "ipcCallFailed": "Kudu kunne ikke anvende indstillingerne for anonymitet."
+      "ipcCallFailed": "Tidy Drive kunne ikke anvende indstillingerne for anonymitet."
     },
     "serviceManager": {
       "pageDescription": "Gennemgå og administrer baggrundstjenester på din Mac",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Åbn Kudu, når du logger ind på din Mac",
+    "runAtStartupDesc": "Åbn Tidy Drive, når du logger ind på din Mac",
     "backupFolderDesc": "Recovery Centre åbner denne mappe, når du gennemgår sikkerhedskopifiler. Hvis du vælger en anden mappe, bliver eksisterende filer liggende, hvor de er.",
     "protectRecycleBinLabel": "Beskyt Papirkurv",
     "protectRecycleBinDesc": "Spring Papirkurv over under rensning, så du stadig kan gendanne slettede filer"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu rapporterer om din Macs firewall, diskkryptering, softwareopdateringer og andre sikkerhedsindstillinger hvert 30. minut."
+    "featureHealthReportsDesc": "Tidy Drive rapporterer om din Macs firewall, diskkryptering, softwareopdateringer og andre sikkerhedsindstillinger hvert 30. minut."
   },
   "updates": {
     "pageDescription": "Hold softwaren på din Mac opdateret"

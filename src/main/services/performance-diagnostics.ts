@@ -192,7 +192,7 @@ export class PerformanceDiagnostics {
   refresh(id: string): Promise<DiagnosticSession> {
     return this.change(async () => {
       const s = await this.saved(id)
-      if (!s.upload) throw new Error('This recording has not been submitted to Kudu Cloud.')
+      if (!s.upload) throw new Error('This recording has not been submitted to Tidy Drive Cloud.')
       // The server authorises the linked key, so a rotated key can still read or retract.
       s.cloud = diagnosticCloudResult(
         await diagnosticsRequest('GET', id),
@@ -206,7 +206,7 @@ export class PerformanceDiagnostics {
   deleteCloud(id: string): Promise<void> {
     return this.change(async () => {
       const s = await this.saved(id)
-      if (!s.upload) throw new Error('This recording has not been submitted to Kudu Cloud.')
+      if (!s.upload) throw new Error('This recording has not been submitted to Tidy Drive Cloud.')
       let result: { deleted?: unknown } | null
       try {
         result = (await diagnosticsRequest('DELETE', id)) as { deleted?: unknown } | null

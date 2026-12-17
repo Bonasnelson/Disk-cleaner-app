@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Wiederherstellungscenter",
-    "description": "Überprüfen und wiederherstellen unterstützter Änderungen, die von Kudu vorgenommen wurden",
+    "description": "Überprüfen und wiederherstellen unterstützter Änderungen, die von Tidy Drive vorgenommen wurden",
     "limits": "Die Wiederherstellung umfasst aufgezeichnete Windows-DWORD-Datenschutz-/Registrierungswerte, geplante Aufgaben und Dienstkonfigurationen. Das dauerhafte Löschen von Dateien kann nicht rückgängig gemacht werden. Ältere oder nicht unterstützte Änderungen verfügen möglicherweise nur über eine manuelle Sicherung. Einige wiederhergestellte Einstellungen erfordern einen Neustart.",
     "refresh": "Aktualisieren",
     "export": "Wiederherstellungsverlauf exportieren",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Für Game Mode ist ein aktiver oder ausstehender Wiederherstellungsschnappschuss vorhanden.",
     "openGameMode": "Game Mode-Wiederherstellung öffnen",
     "before": "Ursprünglicher Zustand",
-    "after": "Zustand nach Kudu",
+    "after": "Zustand nach Tidy Drive",
     "absent": "Wert war nicht vorhanden",
     "restore": "Ursprünglichen Zustand wiederherstellen",
     "previous": "Zurück",
@@ -21,7 +21,7 @@
     "backupDescription": "Diese Sicherungsdateien enthalten keine verifizierten Informationen zum nachfolgenden Zustand. Prüfen Sie sie im Sicherungsordner, bevor Sie sie manuell wiederherstellen; beim Importieren können neuere Einstellungen überschrieben werden. Eine Sicherungsdatei ist kein OS-Wiederherstellungspunkt.",
     "openBackups": "Sicherungsordner öffnen",
     "confirmTitle": "Diese Änderung wiederherstellen?",
-    "confirmDescription": "Kudu überprüft den aktuellen Zustand, bevor der aufgezeichnete ursprüngliche Wert wiederhergestellt wird. Neuere widersprüchliche Änderungen bleiben erhalten. Administratorrechte können erforderlich sein.",
+    "confirmDescription": "Tidy Drive überprüft den aktuellen Zustand, bevor der aufgezeichnete ursprüngliche Wert wiederhergestellt wird. Neuere widersprüchliche Änderungen bleiben erhalten. Administratorrechte können erforderlich sein.",
     "status": {
       "pending": "Unterbrochen / ausstehend",
       "ready": "Verfügbar",
@@ -30,7 +30,7 @@
       "conflict": "Neuere Änderung erkannt"
     },
     "remove": "Eintrag entfernen",
-    "removeDescription": "Diesen Wiederherstellungseintrag aus dem lokalen Verlauf entfernen? Dadurch werden Ihre Einstellungen nicht geändert und Registrierungs-Sicherungen nicht gelöscht. Kudu kann diese Änderung dann nicht mehr für Sie wiederherstellen.",
+    "removeDescription": "Diesen Wiederherstellungseintrag aus dem lokalen Verlauf entfernen? Dadurch werden Ihre Einstellungen nicht geändert und Registrierungs-Sicherungen nicht gelöscht. Tidy Drive kann diese Änderung dann nicht mehr für Sie wiederherstellen.",
     "unreadable": "Dieser Wiederherstellungseintrag konnte nicht gelesen werden. Er wurde möglicherweise von einem anderen Benutzerkonto geschrieben oder auf dem Datenträger beschädigt.",
     "loading": "Wiederherstellungsverlauf wird geladen…",
     "emptyTitle": "Ihr Wiederherstellungsverlauf beginnt hier",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Registrierungs-Backups",
-      "description": "Kudu speichert die Registrierungsschlüssel, die geändert werden sollen. Gezielte Backups können hier wiederhergestellt werden. Exporte vollständiger Zweige können nur im Backup-Ordner eingesehen werden, da ein Import auch seitdem vorgenommene, nicht zusammenhängende Änderungen rückgängig machen würde.",
+      "description": "Tidy Drive speichert die Registrierungsschlüssel, die geändert werden sollen. Gezielte Backups können hier wiederhergestellt werden. Exporte vollständiger Zweige können nur im Backup-Ordner eingesehen werden, da ein Import auch seitdem vorgenommene, nicht zusammenhängende Änderungen rückgängig machen würde.",
       "empty": "Noch keine Registrierungs-Backups.",
       "restore": "Wiederherstellen",
       "showInFolder": "Im Ordner anzeigen",
       "moreKeys": "+{{count}} weitere",
       "requiresAdmin": "Administrator erforderlich",
       "confirmTitle": "Dieses Registrierungs-Backup wiederherstellen?",
-      "confirmDescription": "Kudu importiert die unten aufgeführten Schlüssel. Werte aus der Sicherung ersetzen die aktuellen, und fehlende Schlüssel und Werte werden wieder hinzugefügt. Nichts anderes wird gelöscht, außer dass beim Wiederherstellen einer Sicherung vor der Wiederherstellung auch die Schlüssel und Werte entfernt werden, die durch die damit rückgängig gemachte Wiederherstellung hinzugefügt wurden. Vor dem Importieren speichert Kudu den aktuellen Zustand dieser Schlüssel als Sicherung vor der Wiederherstellung. Einige Änderungen werden erst nach dem Abmelden oder einem Neustart wirksam.",
+      "confirmDescription": "Tidy Drive importiert die unten aufgeführten Schlüssel. Werte aus der Sicherung ersetzen die aktuellen, und fehlende Schlüssel und Werte werden wieder hinzugefügt. Nichts anderes wird gelöscht, außer dass beim Wiederherstellen einer Sicherung vor der Wiederherstellung auch die Schlüssel und Werte entfernt werden, die durch die damit rückgängig gemachte Wiederherstellung hinzugefügt wurden. Vor dem Importieren speichert Tidy Drive den aktuellen Zustand dieser Schlüssel als Sicherung vor der Wiederherstellung. Einige Änderungen werden erst nach dem Abmelden oder einem Neustart wirksam.",
       "restored": "Wiederhergestellt. Der vorherige Zustand wurde in {{file}} gespeichert.",
       "restoredNoBackup": "Wiederhergestellt. Keiner dieser Schlüssel war zuvor vorhanden, daher gab es nichts, was zuerst gesichert werden konnte.",
       "failed": "Wiederherstellung fehlgeschlagen: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Export eines vollständigen Zweigs. Eine Wiederherstellung würde auch nicht zusammenhängende Änderungen rückgängig machen, daher kann er nur eingesehen werden.",
         "too-large": "Zu groß, um ein gezieltes Backup zu sein.",
-        "format": "Nicht im Registrierungs-Exportformat, das Kudu schreibt.",
-        "deletion": "Enthält Lösch-Einträge, die Kudu-Backups nie enthalten.",
-        "forbidden-key": "Enthält Schlüssel außerhalb der Bereiche, die Kudu ändert.",
+        "format": "Nicht im Registrierungs-Exportformat, das Tidy Drive schreibt.",
+        "deletion": "Enthält Lösch-Einträge, die Tidy Drive-Backups nie enthalten.",
+        "forbidden-key": "Enthält Schlüssel außerhalb der Bereiche, die Tidy Drive ändert.",
         "empty": "Enthält keine Registrierungsschlüssel.",
         "unreadable": "Konnte nicht gelesen werden.",
-        "classes-root": "Enthält HKEY_CLASSES_ROOT-Schlüssel, die die Klassen des Computers und die benutzerspezifischen Klassen zusammenführen, sodass Kudu nicht erkennen kann, an welchen Ort sie wiederhergestellt werden sollen. Sie können nur überprüft werden.",
-        "unverified": "Diese Sicherung kann nicht verifiziert werden — sie wurde möglicherweise geändert, seit Kudu sie erstellt hat, und kann daher nur geprüft werden."
+        "classes-root": "Enthält HKEY_CLASSES_ROOT-Schlüssel, die die Klassen des Computers und die benutzerspezifischen Klassen zusammenführen, sodass Tidy Drive nicht erkennen kann, an welchen Ort sie wiederhergestellt werden sollen. Sie können nur überprüft werden.",
+        "unverified": "Diese Sicherung kann nicht verifiziert werden — sie wurde möglicherweise geändert, seit Tidy Drive sie erstellt hat, und kann daher nur geprüft werden."
       }
     }
   },

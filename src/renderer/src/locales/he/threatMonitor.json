@@ -1,11 +1,11 @@
 {
   "pageTitle": "ניטור איומים",
   "pageDescription": "ניטור בזמן אמת של חיבורי רשת מול רשימות איומים מוכרות.",
-  "checkingConnection": "בודק את החיבור ל-Kudu Cloud…",
+  "checkingConnection": "בודק את החיבור ל-Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "נדרש Kudu Cloud Pro",
-    "description": "חבר מכשיר זה ל-Kudu Cloud Pro כדי לקבל את הרשימה השחורה העדכנית של איומים ולנטר פעילות רשת חשודה.",
-    "action": "הצג את Kudu Cloud"
+    "title": "נדרש Tidy Drive Cloud Pro",
+    "description": "חבר מכשיר זה ל-Tidy Drive Cloud Pro כדי לקבל את הרשימה השחורה העדכנית של איומים ולנטר פעילות רשת חשודה.",
+    "action": "הצג את Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "חיבור ה-Cloud דורש תשומת לב",
@@ -13,7 +13,7 @@
     "action": "בדוק את חיבור ה-Cloud"
   },
   "planRequired": {
-    "title": "נדרש Kudu Cloud Pro",
+    "title": "נדרש Tidy Drive Cloud Pro",
     "description": "ניטור איומים הוא תכונת Pro. שדרג את תוכנית ה-Cloud שלך כדי לקבל במכשיר זה את הרשימה השחורה החיה של איומים.",
     "action": "הצג תוכניות Cloud"
   },

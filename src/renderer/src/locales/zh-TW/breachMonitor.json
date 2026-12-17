@@ -3,9 +3,9 @@
   "pageDescription": "檢查您的電子郵件地址是否曾在已知資料外洩事件中曝光",
   "loading": "正在載入外洩資料...",
   "cloudNotConfigured": {
-    "title": "需要 Kudu Cloud",
+    "title": "需要 Tidy Drive Cloud",
     "description": "連接此裝置，以根據已知外洩情報檢查電子郵件地址，並追蹤新通報的曝光事件。",
-    "action": "檢視 Kudu Cloud"
+    "action": "檢視 Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud 連線需要處理",

@@ -5,8 +5,8 @@
   "refetchButton": "Frissítés",
   "cloudNotConfigured": {
     "title": "Cloud Agent szükséges",
-    "description": "A CVE-vizsgálathoz Kudu Cloud Pro szükséges. Csatlakoztassa ezt az eszközt, hogy a telepített szoftvereket összevethesse az aktuális biztonsági figyelmeztetésekkel.",
-    "action": "Kudu Cloud megtekintése"
+    "description": "A CVE-vizsgálathoz Tidy Drive Cloud Pro szükséges. Csatlakoztassa ezt az eszközt, hogy a telepített szoftvereket összevethesse az aktuális biztonsági figyelmeztetésekkel.",
+    "action": "Tidy Drive Cloud megtekintése"
   },
   "cloudNotConnected": {
     "title": "A Cloud Agent nincs csatlakoztatva",
@@ -18,7 +18,7 @@
     "action": "Cloud-kapcsolat ellenőrzése"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro szükséges",
+    "title": "Tidy Drive Cloud Pro szükséges",
     "description": "A sérülékenység-figyelés Pro funkció. Frissítse Cloud-csomagját, hogy a telepített szoftvereket az élő CVE-adatbázissal vizsgálhassa.",
     "action": "Cloud-csomagok megtekintése"
   },

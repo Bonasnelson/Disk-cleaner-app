@@ -1,11 +1,11 @@
 {
   "pageTitle": "Monitor zagrożeń",
   "pageDescription": "Monitorowanie połączeń sieciowych w czasie rzeczywistym względem znanych list zagrożeń.",
-  "checkingConnection": "Sprawdzanie połączenia z Kudu Cloud…",
+  "checkingConnection": "Sprawdzanie połączenia z Tidy Drive Cloud…",
   "cloudNotConfigured": {
-    "title": "Wymagany Kudu Cloud Pro",
-    "description": "Połącz to urządzenie z Kudu Cloud Pro, aby otrzymywać aktualną czarną listę zagrożeń i monitorować podejrzaną aktywność sieciową.",
-    "action": "Wyświetl Kudu Cloud"
+    "title": "Wymagany Tidy Drive Cloud Pro",
+    "description": "Połącz to urządzenie z Tidy Drive Cloud Pro, aby otrzymywać aktualną czarną listę zagrożeń i monitorować podejrzaną aktywność sieciową.",
+    "action": "Wyświetl Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Połączenie z Cloud wymaga uwagi",
@@ -13,7 +13,7 @@
     "action": "Sprawdź połączenie z Cloud"
   },
   "planRequired": {
-    "title": "Wymagany Kudu Cloud Pro",
+    "title": "Wymagany Tidy Drive Cloud Pro",
     "description": "Monitorowanie zagrożeń to funkcja Pro. Uaktualnij swój plan Cloud, aby otrzymywać na tym urządzeniu czarną listę zagrożeń na żywo.",
     "action": "Wyświetl plany Cloud"
   },

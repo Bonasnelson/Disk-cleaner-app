@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Controleer de foutdetails en keur de macOS-wachtwoordprompt goed als daarom wordt gevraagd.",
-      "ipcCallFailed": "Kudu kon de privacy-instellingen niet toepassen."
+      "ipcCallFailed": "Tidy Drive kon de privacy-instellingen niet toepassen."
     },
     "serviceManager": {
       "pageDescription": "Controleer en beheer achtergrondservices op uw Mac",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Open Kudu wanneer u zich aanmeldt op uw Mac",
+    "runAtStartupDesc": "Open Tidy Drive wanneer u zich aanmeldt op uw Mac",
     "backupFolderDesc": "Herstelcentrum opent deze map wanneer u back-upbestanden bekijkt. Als u een andere map kiest, blijven bestaande bestanden op hun huidige locatie.",
     "protectRecycleBinLabel": "Prullenmand beschermen",
     "protectRecycleBinDesc": "Sla de Prullenmand over tijdens het opschonen, zodat u verwijderde bestanden nog kunt herstellen"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu rapporteert elke 30 minuten over de firewall, schijfversleuteling, software-updates en andere beveiligingsinstellingen van uw Mac."
+    "featureHealthReportsDesc": "Tidy Drive rapporteert elke 30 minuten over de firewall, schijfversleuteling, software-updates en andere beveiligingsinstellingen van uw Mac."
   },
   "updates": {
     "pageDescription": "Houd software op uw Mac up-to-date"

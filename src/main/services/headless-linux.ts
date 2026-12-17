@@ -63,7 +63,7 @@ export function relaunchForHeadlessLinux(): void {
     // for unpackaged launches and every user argument, including data-dir overrides.
     process.execve(process.execPath, [process.execPath, ...getHeadlessLinuxArgs()], process.env)
   } catch (error) {
-    console.error('Failed to relaunch headless Kudu process:', error)
+    console.error('Failed to relaunch headless Tidy Drive process:', error)
     process.exit(1)
   }
 }

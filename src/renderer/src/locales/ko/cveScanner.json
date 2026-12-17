@@ -5,8 +5,8 @@
   "refetchButton": "새로 고침",
   "cloudNotConfigured": {
     "title": "Cloud Agent 필요",
-    "description": "CVE 검사를 사용하려면 Kudu Cloud Pro가 필요합니다. 현재 보안 권고와 비교하여 설치된 소프트웨어를 확인하려면 이 장치를 연결하세요.",
-    "action": "Kudu Cloud 보기"
+    "description": "CVE 검사를 사용하려면 Tidy Drive Cloud Pro가 필요합니다. 현재 보안 권고와 비교하여 설치된 소프트웨어를 확인하려면 이 장치를 연결하세요.",
+    "action": "Tidy Drive Cloud 보기"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent가 연결되지 않음",
@@ -18,7 +18,7 @@
     "action": "Cloud 연결 검토"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro 필요",
+    "title": "Tidy Drive Cloud Pro 필요",
     "description": "취약점 모니터링은 Pro 기능입니다. 실시간 CVE 데이터베이스와 비교하여 설치된 소프트웨어를 검사하려면 Cloud 요금제를 업그레이드하세요.",
     "action": "Cloud 요금제 보기"
   },

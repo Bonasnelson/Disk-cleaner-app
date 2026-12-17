@@ -587,7 +587,7 @@ class CloudAgentService {
     // required...", etc.) — prefer it verbatim and fall back per-status.
     if (err.serverMessage) return err.serverMessage
     if (err.status === 402) {
-      return 'Kudu Cloud subscription required — add an active subscription to connect this device.'
+      return 'Tidy Drive Cloud subscription required — add an active subscription to connect this device.'
     }
     // 401 / 403 — invalid or unauthorized API key
     return 'Access denied — your API key is invalid or no longer authorized. Re-link this device.'
@@ -1601,7 +1601,7 @@ class CloudAgentService {
           parts.push(`${connCount} suspicious connection${connCount > 1 ? 's' : ''}`)
         if (dnsCount > 0) parts.push(`${dnsCount} suspicious DNS entr${dnsCount > 1 ? 'ies' : 'y'}`)
         new Notification({
-          title: 'Kudu - Threat Detected',
+          title: 'Tidy Drive - Threat Detected',
           body: `Detected ${parts.join(' and ')}.`,
           silent: false
         }).show()

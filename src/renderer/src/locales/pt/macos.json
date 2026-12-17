@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Verifique os detalhes do erro e autorize o pedido de palavra-passe do macOS, se solicitado.",
-      "ipcCallFailed": "O Kudu não conseguiu aplicar as definições de privacidade."
+      "ipcCallFailed": "O Tidy Drive não conseguiu aplicar as definições de privacidade."
     },
     "serviceManager": {
       "pageDescription": "Reveja e gira os serviços em segundo plano no seu Mac",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Abrir o Kudu quando iniciar sessão no seu Mac",
+    "runAtStartupDesc": "Abrir o Tidy Drive quando iniciar sessão no seu Mac",
     "backupFolderDesc": "O Centro de Recuperação abre esta pasta quando revê os ficheiros de cópia de segurança. Se escolher uma pasta diferente, os ficheiros existentes permanecem onde estão.",
     "protectRecycleBinLabel": "Proteger o Lixo",
     "protectRecycleBinDesc": "Ignorar o Lixo durante a limpeza para que ainda possa recuperar ficheiros eliminados"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "O Kudu comunica o estado da firewall, da encriptação do disco, das atualizações de software e de outras definições de segurança do seu Mac a cada 30 minutos."
+    "featureHealthReportsDesc": "O Tidy Drive comunica o estado da firewall, da encriptação do disco, das atualizações de software e de outras definições de segurança do seu Mac a cada 30 minutos."
   },
   "updates": {
     "pageDescription": "Mantenha o software no seu Mac atualizado"

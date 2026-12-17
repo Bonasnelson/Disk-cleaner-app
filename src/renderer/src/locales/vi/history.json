@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Trung tâm Khôi phục",
-    "description": "Xem lại và khôi phục các thay đổi được hỗ trợ do Kudu thực hiện",
+    "description": "Xem lại và khôi phục các thay đổi được hỗ trợ do Tidy Drive thực hiện",
     "limits": "Khôi phục áp dụng cho các giá trị DWORD quyền riêng tư/sổ đăng ký Windows đã được ghi lại, tác vụ đã lên lịch và cấu hình dịch vụ. Việc xóa tệp vĩnh viễn không thể hoàn tác. Các thay đổi cũ hơn hoặc không được hỗ trợ có thể chỉ có bản sao lưu thủ công. Một số cài đặt được khôi phục yêu cầu khởi động lại.",
     "refresh": "Làm mới",
     "export": "Xuất lịch sử khôi phục",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Chế độ Trò chơi có một ảnh chụp nhanh khôi phục đang hoạt động hoặc đang chờ xử lý.",
     "openGameMode": "Mở khôi phục Chế độ Trò chơi",
     "before": "Trạng thái ban đầu",
-    "after": "Trạng thái sau khi dùng Kudu",
+    "after": "Trạng thái sau khi dùng Tidy Drive",
     "absent": "Giá trị không tồn tại",
     "restore": "Khôi phục trạng thái ban đầu",
     "previous": "Trước",
@@ -21,7 +21,7 @@
     "backupDescription": "Các tệp sao lưu này không chứa thông tin trạng thái sau đã được xác minh. Hãy kiểm tra chúng trong thư mục sao lưu trước khi khôi phục thủ công; việc nhập chúng có thể ghi đè các cài đặt mới hơn. Tệp sao lưu không phải là điểm khôi phục của hệ điều hành.",
     "openBackups": "Mở thư mục sao lưu",
     "confirmTitle": "Khôi phục thay đổi này?",
-    "confirmDescription": "Kudu sẽ kiểm tra trạng thái hiện tại trước khi khôi phục giá trị ban đầu đã được ghi lại. Các thay đổi xung đột mới hơn sẽ được giữ nguyên. Có thể cần quyền quản trị viên.",
+    "confirmDescription": "Tidy Drive sẽ kiểm tra trạng thái hiện tại trước khi khôi phục giá trị ban đầu đã được ghi lại. Các thay đổi xung đột mới hơn sẽ được giữ nguyên. Có thể cần quyền quản trị viên.",
     "status": {
       "pending": "Bị gián đoạn / đang chờ",
       "ready": "Sẵn sàng",
@@ -30,7 +30,7 @@
       "conflict": "Đã phát hiện thay đổi mới hơn"
     },
     "remove": "Xóa mục",
-    "removeDescription": "Xóa bản ghi khôi phục này khỏi lịch sử cục bộ? Thao tác này không thay đổi cài đặt của bạn hoặc xóa bản sao lưu sổ đăng ký. Kudu sẽ không còn có thể khôi phục thay đổi này cho bạn nữa.",
+    "removeDescription": "Xóa bản ghi khôi phục này khỏi lịch sử cục bộ? Thao tác này không thay đổi cài đặt của bạn hoặc xóa bản sao lưu sổ đăng ký. Tidy Drive sẽ không còn có thể khôi phục thay đổi này cho bạn nữa.",
     "unreadable": "Không thể đọc bản ghi khôi phục này. Bản ghi có thể đã được tạo bởi tài khoản người dùng khác hoặc bị hỏng trên đĩa.",
     "loading": "Đang tải lịch sử khôi phục…",
     "emptyTitle": "Lịch sử khôi phục của bạn bắt đầu từ đây",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Bản sao lưu Registry",
-      "description": "Kudu lưu các khóa registry mà ứng dụng sắp thay đổi. Bạn có thể khôi phục các bản sao lưu mục tiêu tại đây. Các bản xuất toàn bộ nhánh chỉ có thể được xem trong thư mục sao lưu, vì việc nhập chúng sẽ hoàn tác các thay đổi không liên quan đã được thực hiện kể từ đó.",
+      "description": "Tidy Drive lưu các khóa registry mà ứng dụng sắp thay đổi. Bạn có thể khôi phục các bản sao lưu mục tiêu tại đây. Các bản xuất toàn bộ nhánh chỉ có thể được xem trong thư mục sao lưu, vì việc nhập chúng sẽ hoàn tác các thay đổi không liên quan đã được thực hiện kể từ đó.",
       "empty": "Chưa có bản sao lưu registry nào.",
       "restore": "Khôi phục",
       "showInFolder": "Hiển thị trong thư mục",
       "moreKeys": "+{{count}} mục nữa",
       "requiresAdmin": "Yêu cầu quyền quản trị viên",
       "confirmTitle": "Khôi phục bản sao lưu registry này?",
-      "confirmDescription": "Kudu sẽ nhập các khóa bên dưới. Các giá trị từ bản sao lưu sẽ thay thế các giá trị hiện tại và các khóa cũng như giá trị bị thiếu sẽ được thêm lại. Không có nội dung nào khác bị xóa, ngoại trừ việc khôi phục một bản sao lưu trước khi khôi phục cũng sẽ xóa các khóa và giá trị mà lần khôi phục bị hoàn tác đó đã thêm vào. Trước khi nhập, Kudu sẽ lưu trạng thái hiện tại của các khóa này thành một bản sao lưu trước khi khôi phục. Một số thay đổi chỉ có hiệu lực sau khi đăng xuất hoặc khởi động lại.",
+      "confirmDescription": "Tidy Drive sẽ nhập các khóa bên dưới. Các giá trị từ bản sao lưu sẽ thay thế các giá trị hiện tại và các khóa cũng như giá trị bị thiếu sẽ được thêm lại. Không có nội dung nào khác bị xóa, ngoại trừ việc khôi phục một bản sao lưu trước khi khôi phục cũng sẽ xóa các khóa và giá trị mà lần khôi phục bị hoàn tác đó đã thêm vào. Trước khi nhập, Tidy Drive sẽ lưu trạng thái hiện tại của các khóa này thành một bản sao lưu trước khi khôi phục. Một số thay đổi chỉ có hiệu lực sau khi đăng xuất hoặc khởi động lại.",
       "restored": "Đã khôi phục. Trạng thái trước đó đã được lưu vào {{file}}.",
       "restoredNoBackup": "Đã khôi phục. Trước đó không có khóa nào trong số này tồn tại, nên không có gì để sao lưu trước.",
       "failed": "Khôi phục thất bại: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Bản xuất toàn bộ nhánh. Việc khôi phục sẽ hoàn tác các thay đổi không liên quan, nên chỉ có thể xem.",
         "too-large": "Quá lớn để là một bản sao lưu mục tiêu.",
-        "format": "Không đúng định dạng xuất registry do Kudu tạo.",
-        "deletion": "Chứa các mục xóa, trong khi bản sao lưu của Kudu không bao giờ có.",
-        "forbidden-key": "Chứa các khóa nằm ngoài những khu vực mà Kudu thay đổi.",
+        "format": "Không đúng định dạng xuất registry do Tidy Drive tạo.",
+        "deletion": "Chứa các mục xóa, trong khi bản sao lưu của Tidy Drive không bao giờ có.",
+        "forbidden-key": "Chứa các khóa nằm ngoài những khu vực mà Tidy Drive thay đổi.",
         "empty": "Không chứa khóa registry nào.",
         "unreadable": "Không thể đọc được.",
-        "classes-root": "Chứa các khóa HKEY_CLASSES_ROOT, là nơi hợp nhất các lớp của máy và của từng người dùng, nên Kudu không thể xác định cần khôi phục chúng vào đâu. Chỉ có thể kiểm tra.",
-        "unverified": "Không thể xác minh bản sao lưu này — có thể nó đã bị thay đổi kể từ khi Kudu tạo ra, vì vậy chỉ có thể xem xét."
+        "classes-root": "Chứa các khóa HKEY_CLASSES_ROOT, là nơi hợp nhất các lớp của máy và của từng người dùng, nên Tidy Drive không thể xác định cần khôi phục chúng vào đâu. Chỉ có thể kiểm tra.",
+        "unverified": "Không thể xác minh bản sao lưu này — có thể nó đã bị thay đổi kể từ khi Tidy Drive tạo ra, vì vậy chỉ có thể xem xét."
       }
     }
   },

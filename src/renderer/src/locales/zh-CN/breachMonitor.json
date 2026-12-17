@@ -3,9 +3,9 @@
   "pageDescription": "检查您的电子邮件地址是否已在已知数据泄露事件中暴露",
   "loading": "正在加载泄露数据...",
   "cloudNotConfigured": {
-    "title": "需要 Kudu Cloud",
+    "title": "需要 Tidy Drive Cloud",
     "description": "连接此设备，以根据已知泄露情报检查电子邮件地址，并跟踪新报告的暴露情况。",
-    "action": "查看 Kudu Cloud"
+    "action": "查看 Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud 连接需要处理",

@@ -5,22 +5,18 @@ import type { ScanHistoryEntry } from '@shared/types'
 
 describe('cleanup share privacy projection', () => {
   it('encodes captions and titles without introducing extra query parameters', () => {
-    const caption = 'Recovered 2 GB & more #Kudu + friends? https://usekudu.com'
-    const title = 'Kudu & friends'
+    const caption = 'Recovered 2 GB & more #TidyDrive + friends?'
+    const title = 'Tidy Drive & friends'
     const links = cleanupShareLinks(caption, title)
+    expect(links.map((link) => link.name)).toEqual(['X', 'Reddit', 'Bluesky', 'WhatsApp'])
     for (const platform of links) {
       const url = new URL(platform.url)
       expect(url.protocol).toBe('https:')
-      if (platform.name === 'Reddit') {
-        expect(url.searchParams.get('title')).toBe(title)
-        expect(url.searchParams.get('url')).toBe('https://usekudu.com')
-      } else if (platform.name === 'Telegram') {
-        expect(url.searchParams.get('text')).toBe(caption.replace('https://usekudu.com', '').trim())
-        expect(url.searchParams.get('url')).toBe('https://usekudu.com')
-      } else {
-        expect(url.searchParams.get('text')).toBe(caption)
-        expect([...url.searchParams.keys()]).toEqual(['text'])
-      }
+      expect(url.searchParams.get('text')).toBe(caption)
+      expect([...url.searchParams.keys()]).toEqual(
+        platform.name === 'Reddit' ? ['title', 'text'] : ['text']
+      )
+      if (platform.name === 'Reddit') expect(url.searchParams.get('title')).toBe(title)
     }
   })
   const summary: CleanSummaryData = {
@@ -75,6 +71,11 @@ describe('cleanup share privacy projection', () => {
       expect(svg).not.toMatch(/Private|secret|locked/)
       expect(svg).not.toContain('<script>')
     }
+  })
+  it('puts this product, not the original one, on the card', () => {
+    const svg = cleanupCardSvg(shareCleanup(summary), 'dark', 'landscape', false, (key) => key)
+    expect(svg).toContain('>Tidy Drive</text>')
+    expect(svg).not.toMatch(/kudu/i)
   })
   it('never renders breakdown rows when disabled', () => {
     expect(

@@ -1,11 +1,11 @@
 {
   "pageTitle": "Tehdit İzleyici",
   "pageDescription": "Ağ bağlantılarının bilinen tehdit listelerine karşı gerçek zamanlı izlenmesi.",
-  "checkingConnection": "Kudu Cloud bağlantısı denetleniyor…",
+  "checkingConnection": "Tidy Drive Cloud bağlantısı denetleniyor…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro gerekli",
-    "description": "Güncel tehdit kara listesini almak ve şüpheli ağ etkinliğini izlemek için bu cihazı Kudu Cloud Pro'ya bağlayın.",
-    "action": "Kudu Cloud'u görüntüle"
+    "title": "Tidy Drive Cloud Pro gerekli",
+    "description": "Güncel tehdit kara listesini almak ve şüpheli ağ etkinliğini izlemek için bu cihazı Tidy Drive Cloud Pro'ya bağlayın.",
+    "action": "Tidy Drive Cloud'u görüntüle"
   },
   "connectionError": {
     "title": "Cloud bağlantısı ilgi gerektiriyor",
@@ -13,7 +13,7 @@
     "action": "Cloud bağlantısını gözden geçir"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro gerekli",
+    "title": "Tidy Drive Cloud Pro gerekli",
     "description": "Tehdit izleme bir Pro özelliğidir. Bu cihazda canlı tehdit kara listesini almak için Cloud planınızı yükseltin.",
     "action": "Cloud planlarını görüntüle"
   },

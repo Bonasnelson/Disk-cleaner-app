@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Verificați detaliile erorii și aprobați solicitarea de parolă macOS, dacă este cerută.",
-      "ipcCallFailed": "Kudu nu a putut aplica setările de confidențialitate."
+      "ipcCallFailed": "Tidy Drive nu a putut aplica setările de confidențialitate."
     },
     "serviceManager": {
       "pageDescription": "Revizuiți și gestionați serviciile de fundal de pe Mac-ul dvs.",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Deschideți Kudu când vă autentificați pe Mac",
+    "runAtStartupDesc": "Deschideți Tidy Drive când vă autentificați pe Mac",
     "backupFolderDesc": "Centrul de recuperare deschide acest folder când revizuiți fișierele de backup. Alegerea unui alt folder lasă fișierele existente în locația lor actuală.",
     "protectRecycleBinLabel": "Protejați Coșul de gunoi",
     "protectRecycleBinDesc": "Omiteți Coșul de gunoi în timpul curățării, astfel încât să puteți recupera în continuare fișierele șterse"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu raportează la fiecare 30 de minute starea firewallului, a criptării discului, a actualizărilor software și a altor setări de securitate de pe Mac."
+    "featureHealthReportsDesc": "Tidy Drive raportează la fiecare 30 de minute starea firewallului, a criptării discului, a actualizărilor software și a altor setări de securitate de pe Mac."
   },
   "updates": {
     "pageDescription": "Mențineți software-ul de pe Mac actualizat"

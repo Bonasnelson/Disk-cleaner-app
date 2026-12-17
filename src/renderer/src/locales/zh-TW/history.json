@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "復原中心",
-    "description": "檢視並還原 Kudu 所做的受支援變更",
+    "description": "檢視並還原 Tidy Drive 所做的受支援變更",
     "limits": "復原涵蓋已記錄的 Windows DWORD 隱私權/登錄值、排程工作與服務設定。永久刪除的檔案無法復原。較舊或不受支援的變更可能只有手動備份。部分已還原的設定需要重新啟動才會生效。",
     "refresh": "重新整理",
     "export": "匯出復原歷程",
@@ -12,7 +12,7 @@
     "gameModeDescription": "遊戲模式有一個作用中或待處理的復原快照。",
     "openGameMode": "開啟遊戲模式復原",
     "before": "原始狀態",
-    "after": "Kudu 套用後的狀態",
+    "after": "Tidy Drive 套用後的狀態",
     "absent": "值不存在",
     "restore": "還原原始狀態",
     "previous": "上一個",
@@ -21,7 +21,7 @@
     "backupDescription": "這些備份檔案不包含已驗證的變更後狀態資訊。手動還原前，請先在備份資料夾中檢查；匯入它們可能會覆寫較新的設定。備份檔案不是作業系統還原點。",
     "openBackups": "開啟備份資料夾",
     "confirmTitle": "要還原此變更嗎？",
-    "confirmDescription": "Kudu 會在還原已記錄的原始值之前檢查目前狀態。較新的衝突變更將會保留。可能需要系統管理員權限。",
+    "confirmDescription": "Tidy Drive 會在還原已記錄的原始值之前檢查目前狀態。較新的衝突變更將會保留。可能需要系統管理員權限。",
     "status": {
       "pending": "已中斷 / 待處理",
       "ready": "可用",
@@ -30,7 +30,7 @@
       "conflict": "偵測到較新的變更"
     },
     "remove": "移除項目",
-    "removeDescription": "要從本機歷程中移除此復原記錄嗎？這不會變更您的設定，也不會刪除登錄備份。Kudu 將無法再為您還原此變更。",
+    "removeDescription": "要從本機歷程中移除此復原記錄嗎？這不會變更您的設定，也不會刪除登錄備份。Tidy Drive 將無法再為您還原此變更。",
     "unreadable": "無法讀取此復原記錄。它可能是由其他使用者帳戶寫入，或磁碟上的資料已損毀。",
     "loading": "正在載入復原記錄…",
     "emptyTitle": "您的復原歷程從這裡開始",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "登錄備份",
-      "description": "Kudu 會儲存即將變更的登錄機碼。您可在此還原針對性的備份。完整分支匯出只能在備份資料夾中檢視，因為匯入它們會回復自那之後所做的其他無關變更。",
+      "description": "Tidy Drive 會儲存即將變更的登錄機碼。您可在此還原針對性的備份。完整分支匯出只能在備份資料夾中檢視，因為匯入它們會回復自那之後所做的其他無關變更。",
       "empty": "尚無登錄備份。",
       "restore": "還原",
       "showInFolder": "在資料夾中顯示",
       "moreKeys": "另外 +{{count}} 個",
       "requiresAdmin": "需要系統管理員權限",
       "confirmTitle": "要還原此登錄備份嗎？",
-      "confirmDescription": "Kudu 將匯入下列機碼。備份中的值會取代目前的值，遺失的機碼和值也會重新加入。除此之外，不會刪除任何其他內容，但還原「還原前備份」時，也會移除被其復原所撤銷的還原作業先前新增的機碼和值。匯入前，Kudu 會先將這些機碼的目前狀態儲存為「還原前備份」。某些變更可能要在您登出或重新啟動後才會生效。",
+      "confirmDescription": "Tidy Drive 將匯入下列機碼。備份中的值會取代目前的值，遺失的機碼和值也會重新加入。除此之外，不會刪除任何其他內容，但還原「還原前備份」時，也會移除被其復原所撤銷的還原作業先前新增的機碼和值。匯入前，Tidy Drive 會先將這些機碼的目前狀態儲存為「還原前備份」。某些變更可能要在您登出或重新啟動後才會生效。",
       "restored": "已還原。先前的狀態已儲存至 {{file}}。",
       "restoredNoBackup": "已還原。這些機碼先前皆不存在，因此沒有可先行備份的內容。",
       "failed": "還原失敗：{{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "完整分支匯出。還原它會回復無關的變更，因此只能檢視。",
         "too-large": "檔案過大，無法視為針對性備份。",
-        "format": "不是 Kudu 所寫入的登錄匯出格式。",
-        "deletion": "包含刪除項目，而 Kudu 備份不會包含此類項目。",
-        "forbidden-key": "包含超出 Kudu 變更範圍的機碼。",
+        "format": "不是 Tidy Drive 所寫入的登錄匯出格式。",
+        "deletion": "包含刪除項目，而 Tidy Drive 備份不會包含此類項目。",
+        "forbidden-key": "包含超出 Tidy Drive 變更範圍的機碼。",
         "empty": "未包含任何登錄機碼。",
         "unreadable": "無法讀取。",
-        "classes-root": "包含 HKEY_CLASSES_ROOT 機碼，此機碼會合併電腦層級與個別使用者的類別，因此 Kudu 無法判斷應將其還原到哪一方。只能進行檢視。",
-        "unverified": "無法驗證此備份——它可能在 Kudu 寫入後已遭變更，因此只能檢視。"
+        "classes-root": "包含 HKEY_CLASSES_ROOT 機碼，此機碼會合併電腦層級與個別使用者的類別，因此 Tidy Drive 無法判斷應將其還原到哪一方。只能進行檢視。",
+        "unverified": "無法驗證此備份——它可能在 Tidy Drive 寫入後已遭變更，因此只能檢視。"
       }
     }
   },

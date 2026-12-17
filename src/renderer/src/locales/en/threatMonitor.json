@@ -1,11 +1,11 @@
 {
   "pageTitle": "Threat Monitor",
   "pageDescription": "Real-time monitoring of network connections against known threat lists.",
-  "checkingConnection": "Checking Kudu Cloud connection…",
+  "checkingConnection": "Checking Tidy Drive Cloud connection…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro required",
-    "description": "Connect this device to Kudu Cloud Pro to receive the current threat blacklist and monitor suspicious network activity.",
-    "action": "View Kudu Cloud"
+    "title": "Tidy Drive Cloud Pro required",
+    "description": "Connect this device to Tidy Drive Cloud Pro to receive the current threat blacklist and monitor suspicious network activity.",
+    "action": "View Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud connection needs attention",
@@ -13,7 +13,7 @@
     "action": "Review Cloud connection"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro required",
+    "title": "Tidy Drive Cloud Pro required",
     "description": "Threat monitoring is a Pro feature. Upgrade your Cloud plan to receive the live threat blacklist on this device.",
     "action": "View Cloud plans"
   },

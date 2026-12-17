@@ -1,11 +1,11 @@
 {
   "pageTitle": "खतरा मॉनिटर",
   "pageDescription": "ज्ञात खतरा सूचियों के विरुद्ध नेटवर्क कनेक्शनों की रीयल-टाइम निगरानी।",
-  "checkingConnection": "Kudu Cloud कनेक्शन की जाँच की जा रही है…",
+  "checkingConnection": "Tidy Drive Cloud कनेक्शन की जाँच की जा रही है…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro आवश्यक है",
-    "description": "वर्तमान खतरा ब्लैकलिस्ट प्राप्त करने और संदिग्ध नेटवर्क गतिविधि की निगरानी करने के लिए इस डिवाइस को Kudu Cloud Pro से कनेक्ट करें।",
-    "action": "Kudu Cloud देखें"
+    "title": "Tidy Drive Cloud Pro आवश्यक है",
+    "description": "वर्तमान खतरा ब्लैकलिस्ट प्राप्त करने और संदिग्ध नेटवर्क गतिविधि की निगरानी करने के लिए इस डिवाइस को Tidy Drive Cloud Pro से कनेक्ट करें।",
+    "action": "Tidy Drive Cloud देखें"
   },
   "connectionError": {
     "title": "Cloud कनेक्शन पर ध्यान आवश्यक है",
@@ -13,7 +13,7 @@
     "action": "Cloud कनेक्शन की समीक्षा करें"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro आवश्यक है",
+    "title": "Tidy Drive Cloud Pro आवश्यक है",
     "description": "खतरा निगरानी एक Pro सुविधा है। इस डिवाइस पर लाइव खतरा ब्लैकलिस्ट प्राप्त करने के लिए अपनी Cloud योजना अपग्रेड करें।",
     "action": "Cloud योजनाएँ देखें"
   },

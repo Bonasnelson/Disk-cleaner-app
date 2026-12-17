@@ -3,9 +3,9 @@
   "pageDescription": "이메일 주소가 알려진 데이터 유출에 노출되었는지 확인합니다",
   "loading": "유출 데이터를 불러오는 중...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud 필요",
+    "title": "Tidy Drive Cloud 필요",
     "description": "이 장치를 연결하여 이메일 주소를 알려진 유출 정보와 대조하고 새로 보고된 노출을 추적하세요.",
-    "action": "Kudu Cloud 보기"
+    "action": "Tidy Drive Cloud 보기"
   },
   "connectionError": {
     "title": "Cloud 연결을 확인해야 합니다",

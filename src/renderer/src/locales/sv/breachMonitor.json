@@ -3,9 +3,9 @@
   "pageDescription": "Kontrollera om dina e-postadresser har exponerats i kända dataintrång",
   "loading": "Läser in intrångsdata...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud krävs",
+    "title": "Tidy Drive Cloud krävs",
     "description": "Anslut den här enheten för att kontrollera e-postadresser mot känd intrångsinformation och spåra nyligen rapporterad exponering.",
-    "action": "Visa Kudu Cloud"
+    "action": "Visa Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Cloud-anslutningen behöver åtgärdas",

@@ -1,11 +1,11 @@
 {
   "pageTitle": "脅威モニター",
   "pageDescription": "既知の脅威リストに照らしてネットワーク接続をリアルタイムで監視します。",
-  "checkingConnection": "Kudu Cloud 接続を確認しています…",
+  "checkingConnection": "Tidy Drive Cloud 接続を確認しています…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro が必要です",
-    "description": "このデバイスを Kudu Cloud Pro に接続すると、最新の脅威ブラックリストを受信し、不審なネットワーク アクティビティを監視できます。",
-    "action": "Kudu Cloud を表示"
+    "title": "Tidy Drive Cloud Pro が必要です",
+    "description": "このデバイスを Tidy Drive Cloud Pro に接続すると、最新の脅威ブラックリストを受信し、不審なネットワーク アクティビティを監視できます。",
+    "action": "Tidy Drive Cloud を表示"
   },
   "connectionError": {
     "title": "Cloud 接続の確認が必要です",
@@ -13,7 +13,7 @@
     "action": "Cloud 接続を確認"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro が必要です",
+    "title": "Tidy Drive Cloud Pro が必要です",
     "description": "脅威監視は Pro 機能です。このデバイスでライブ脅威ブラックリストを受信するには、Cloud プランをアップグレードしてください。",
     "action": "Cloud プランを表示"
   },

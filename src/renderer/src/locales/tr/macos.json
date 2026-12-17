@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Hata ayrıntılarını denetleyin ve istenirse macOS parola istemini onaylayın.",
-      "ipcCallFailed": "Kudu gizlilik ayarlarını uygulayamadı."
+      "ipcCallFailed": "Tidy Drive gizlilik ayarlarını uygulayamadı."
     },
     "serviceManager": {
       "pageDescription": "Mac'inizdeki arka plan hizmetlerini gözden geçirin ve yönetin",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Mac'inizde oturum açtığınızda Kudu'yu açın",
+    "runAtStartupDesc": "Mac'inizde oturum açtığınızda Tidy Drive'yu açın",
     "backupFolderDesc": "Kurtarma Merkezi, yedekleme dosyalarını gözden geçirdiğinizde bu klasörü açar. Farklı bir klasör seçmek, mevcut dosyaları bulundukları yerde bırakır.",
     "protectRecycleBinLabel": "Çöp Sepetini Koru",
     "protectRecycleBinDesc": "Silinen dosyaları yine de kurtarabilmeniz için temizlik sırasında Çöp Sepeti'ni atla"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu, Mac'inizin güvenlik duvarı, disk şifrelemesi, yazılım güncellemeleri ve diğer güvenlik ayarları hakkında her 30 dakikada bir rapor verir."
+    "featureHealthReportsDesc": "Tidy Drive, Mac'inizin güvenlik duvarı, disk şifrelemesi, yazılım güncellemeleri ve diğer güvenlik ayarları hakkında her 30 dakikada bir rapor verir."
   },
   "updates": {
     "pageDescription": "Mac'inizdeki yazılımları güncel tutun"

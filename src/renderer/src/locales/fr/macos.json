@@ -16,7 +16,7 @@
     },
     "privacy": {
       "applyFailedDescription": "Vérifiez les détails de l’erreur et approuvez l’invite de mot de passe macOS si elle est demandée.",
-      "ipcCallFailed": "Kudu n’a pas pu appliquer les paramètres de confidentialité."
+      "ipcCallFailed": "Tidy Drive n’a pas pu appliquer les paramètres de confidentialité."
     },
     "serviceManager": {
       "pageDescription": "Vérifiez et gérez les services en arrière-plan sur votre Mac",
@@ -25,7 +25,7 @@
     }
   },
   "settings": {
-    "runAtStartupDesc": "Ouvrir Kudu lorsque vous vous connectez à votre Mac",
+    "runAtStartupDesc": "Ouvrir Tidy Drive lorsque vous vous connectez à votre Mac",
     "backupFolderDesc": "Le Centre de récupération ouvre ce dossier lorsque vous consultez les fichiers de sauvegarde. Le choix d’un autre dossier laisse les fichiers existants à leur emplacement actuel.",
     "protectRecycleBinLabel": "Protéger la corbeille",
     "protectRecycleBinDesc": "Ignorer la corbeille pendant le nettoyage afin que vous puissiez toujours récupérer les fichiers supprimés"
@@ -91,7 +91,7 @@
     }
   },
   "cloud": {
-    "featureHealthReportsDesc": "Kudu transmet des rapports sur le pare-feu, le chiffrement du disque, les mises à jour logicielles et d’autres paramètres de sécurité de votre Mac toutes les 30 minutes."
+    "featureHealthReportsDesc": "Tidy Drive transmet des rapports sur le pare-feu, le chiffrement du disque, les mises à jour logicielles et d’autres paramètres de sécurité de votre Mac toutes les 30 minutes."
   },
   "updates": {
     "pageDescription": "Gardez les logiciels de votre Mac à jour"

@@ -3,9 +3,9 @@
   "pageDescription": "Verificați dacă adresele dvs. de e-mail au fost expuse în breșe de date cunoscute",
   "loading": "Se încarcă datele despre breșe...",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud este necesar",
+    "title": "Tidy Drive Cloud este necesar",
     "description": "Conectați acest dispozitiv pentru a verifica adresele de e-mail în raport cu informațiile cunoscute despre breșe și pentru a urmări noile expuneri raportate.",
-    "action": "Vedeți Kudu Cloud"
+    "action": "Vedeți Tidy Drive Cloud"
   },
   "connectionError": {
     "title": "Conexiunea Cloud necesită atenție",

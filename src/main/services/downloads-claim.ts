@@ -3,6 +3,7 @@ import type { BigIntStats } from 'fs'
 import { link, lstat, mkdtemp, open, realpath, rename, rmdir, unlink } from 'fs/promises'
 import { basename, join } from 'path'
 import { validateStorageRoot } from './storage-scan'
+import { APP_NAME } from '../../shared/brand'
 
 export type DownloadIdentity = Pick<
   BigIntStats,
@@ -39,7 +40,7 @@ export class DownloadsClaimBatch {
     private readonly allowed: (original: string, claimed: string) => Promise<boolean> = async () =>
       true,
     private readonly operations = { rename, link },
-    private readonly recoveryPrefix = 'Kudu Downloads Recovery-'
+    private readonly recoveryPrefix = `${APP_NAME} Downloads Recovery-`
   ) {}
 
   private async stageDirectory(): Promise<string> {

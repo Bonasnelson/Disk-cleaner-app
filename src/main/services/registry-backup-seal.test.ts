@@ -33,12 +33,12 @@ import {
 const DIR = 'C:\\Users\\me\\Documents\\Kudu Backups'
 const folderId = (dir: string) =>
   createHash('sha256').update(resolve(dir).toLowerCase(), 'utf8').digest('hex').slice(0, 32)
-const KEY = 'HKLM\\SOFTWARE\\Kudu\\RegistryBackupSeals\\' + folderId(DIR)
+const KEY = 'HKLM\\SOFTWARE\\Tidy Drive\\RegistryBackupSeals\\' + folderId(DIR)
 const NAME = 'registry-backup-targeted-2026-09-20T04-54-02-325Z.reg'
 const BYTES = Buffer.from('backup bytes')
 const HASH = createHash('sha256').update(BYTES).digest('hex')
 const queryOutput = (rows: string[]) =>
-  ['', 'HKEY_LOCAL_MACHINE\\SOFTWARE\\Kudu\\RegistryBackupSeals', ...rows, ''].join('\r\n')
+  ['', 'HKEY_LOCAL_MACHINE\\SOFTWARE\\Tidy Drive\\RegistryBackupSeals', ...rows, ''].join('\r\n')
 
 const platform = process.platform
 beforeEach(() => {
@@ -157,7 +157,7 @@ describe('sealKeyFor', () => {
       mkdirSync(a)
       mkdirSync(b)
       const keyA = await sealKeyFor(a)
-      expect(keyA).toMatch(/^HKLM\\SOFTWARE\\Kudu\\RegistryBackupSeals\\[0-9a-f]{32}$/)
+      expect(keyA).toMatch(/^HKLM\\SOFTWARE\\Tidy Drive\\RegistryBackupSeals\\[0-9a-f]{32}$/)
       expect(await sealKeyFor(b)).not.toBe(keyA)
       expect(await sealKeyFor(a.toUpperCase())).toBe(keyA)
       expect(await sealKeyFor(join(a, '.'))).toBe(keyA)
@@ -171,7 +171,7 @@ describe('sealKeyFor', () => {
     await sealBackup(other, NAME, BYTES)
     await removeSeal(DIR, NAME)
     const keys = mocks.native.mock.calls.map((c) => c[1][1])
-    expect(keys[0]).toBe('HKLM\\SOFTWARE\\Kudu\\RegistryBackupSeals\\' + folderId(other))
+    expect(keys[0]).toBe('HKLM\\SOFTWARE\\Tidy Drive\\RegistryBackupSeals\\' + folderId(other))
     expect(keys[1]).toBe(KEY)
     expect(keys[0]).not.toBe(keys[1])
   })

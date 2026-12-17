@@ -5,8 +5,8 @@
   "refetchButton": "Reîmprospătare",
   "cloudNotConfigured": {
     "title": "Cloud Agent necesar",
-    "description": "Scanarea CVE necesită Kudu Cloud Pro. Conectați acest dispozitiv pentru a verifica software-ul instalat în raport cu buletinele de securitate curente.",
-    "action": "Vizualizați Kudu Cloud"
+    "description": "Scanarea CVE necesită Tidy Drive Cloud Pro. Conectați acest dispozitiv pentru a verifica software-ul instalat în raport cu buletinele de securitate curente.",
+    "action": "Vizualizați Tidy Drive Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent nu este conectat",
@@ -18,7 +18,7 @@
     "action": "Verificați conexiunea Cloud"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro necesar",
+    "title": "Tidy Drive Cloud Pro necesar",
     "description": "Monitorizarea vulnerabilităților este o funcție Pro. Actualizați-vă planul Cloud pentru a scana software-ul instalat în raport cu baza de date CVE în timp real.",
     "action": "Vizualizați planurile Cloud"
   },

@@ -51,11 +51,7 @@ export function SettingsPage() {
       // Revert the toggle — the OS rejected the change
       save({ runAtStartup: !enabled })
       toast.error(t('startupSettingFailedToast'), {
-        description: t('startupSettingFailedDesc'),
-        action: {
-          label: t('startupSettingFailedAction'),
-          onClick: () => window.open('https://usekudu.com/help/startup-failed', '_blank')
-        }
+        description: t('startupSettingFailedDesc')
       })
     }
   }
@@ -144,7 +140,7 @@ export function SettingsPage() {
             <Row
               label={t('runAtStartupLabel')}
               desc={t('portableStartupDesc', {
-                defaultValue: 'Run at startup requires the installed version of Kudu.'
+                defaultValue: 'Run at startup requires the installed version of Tidy Drive.'
               })}
             >
               <span className="text-[12px] text-zinc-500">
@@ -517,7 +513,7 @@ function BackupFolderRow({
   const isCustom = path.length > 0
   const displayPath = isCustom
     ? path
-    : t('backupFolderDefaultLabel', 'Default (Documents/Kudu Backups)')
+    : t('backupFolderDefaultLabel', 'Default (Documents/Tidy Drive Backups)')
   return (
     <div className="space-y-3">
       <div>
@@ -527,7 +523,7 @@ function BackupFolderRow({
         <p className="mt-0.5 text-[12px]" style={{ color: 'var(--text-muted)' }}>
           {t(
             'backupFolderDesc',
-            'Where Kudu writes registry and shell-extension backups before making changes. Existing backups stay in their previous location when you switch folders.'
+            'Where Tidy Drive writes registry and shell-extension backups before making changes. Existing backups stay in their previous location when you switch folders.'
           )}
         </p>
       </div>

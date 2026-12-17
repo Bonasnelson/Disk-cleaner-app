@@ -1,7 +1,7 @@
 {
   "recovery": {
     "title": "Återställningscenter",
-    "description": "Granska och återställ ändringar som Kudu har gjort och som stöds",
+    "description": "Granska och återställ ändringar som Tidy Drive har gjort och som stöds",
     "limits": "Återställning omfattar registrerade Windows DWORD-värden för sekretess/registrets värden, schemalagda aktiviteter och tjänstkonfiguration. Permanent filborttagning kan inte ångras. Äldre eller ändringar som inte stöds kan endast ha en manuell säkerhetskopia. Vissa återställda inställningar kräver en omstart.",
     "refresh": "Uppdatera",
     "export": "Exportera återställningshistorik",
@@ -12,7 +12,7 @@
     "gameModeDescription": "Spelläge har en aktiv eller väntande återställningsögonblicksbild.",
     "openGameMode": "Öppna återställning för spelläge",
     "before": "Ursprungligt tillstånd",
-    "after": "Tillstånd efter Kudu",
+    "after": "Tillstånd efter Tidy Drive",
     "absent": "Värdet fanns inte",
     "restore": "Återställ ursprungligt tillstånd",
     "previous": "Föregående",
@@ -21,7 +21,7 @@
     "backupDescription": "Dessa säkerhetskopior innehåller inte verifierad information om efterföljande tillstånd. Granska dem i säkerhetskopieringsmappen innan du återställer manuellt. Om du importerar dem kan nyare inställningar skrivas över. En säkerhetskopia är inte en återställningspunkt i operativsystemet.",
     "openBackups": "Öppna säkerhetskopieringsmapp",
     "confirmTitle": "Återställa den här ändringen?",
-    "confirmDescription": "Kudu kontrollerar det aktuella tillståndet innan det registrerade ursprungliga värdet återställs. Nyare motstridiga ändringar bevaras. Administratörsbehörighet kan krävas.",
+    "confirmDescription": "Tidy Drive kontrollerar det aktuella tillståndet innan det registrerade ursprungliga värdet återställs. Nyare motstridiga ändringar bevaras. Administratörsbehörighet kan krävas.",
     "status": {
       "pending": "Avbruten / väntande",
       "ready": "Tillgänglig",
@@ -30,7 +30,7 @@
       "conflict": "Nyare ändring upptäckt"
     },
     "remove": "Ta bort post",
-    "removeDescription": "Ta bort den här återställningsposten från lokal historik? Detta ändrar inte dina inställningar och tar inte bort säkerhetskopior av registret. Kudu kommer inte längre att kunna återställa den här ändringen åt dig.",
+    "removeDescription": "Ta bort den här återställningsposten från lokal historik? Detta ändrar inte dina inställningar och tar inte bort säkerhetskopior av registret. Tidy Drive kommer inte längre att kunna återställa den här ändringen åt dig.",
     "unreadable": "Den här återställningsposten kunde inte läsas. Den kan ha skrivits av ett annat användarkonto eller skadats på disken.",
     "loading": "Läser in återställningshistorik…",
     "emptyTitle": "Din återställningshistorik börjar här",
@@ -41,14 +41,14 @@
     },
     "registryBackups": {
       "title": "Säkerhetskopior av registret",
-      "description": "Kudu sparar registernycklarna som programmet är på väg att ändra. Riktade säkerhetskopior kan återställas här. Exporter av hela grenar kan endast granskas i säkerhetskopieringsmappen, eftersom en import av dem skulle återställa även orelaterade ändringar som gjorts sedan dess.",
+      "description": "Tidy Drive sparar registernycklarna som programmet är på väg att ändra. Riktade säkerhetskopior kan återställas här. Exporter av hela grenar kan endast granskas i säkerhetskopieringsmappen, eftersom en import av dem skulle återställa även orelaterade ändringar som gjorts sedan dess.",
       "empty": "Inga säkerhetskopior av registret ännu.",
       "restore": "Återställ",
       "showInFolder": "Visa i mapp",
       "moreKeys": "+{{count}} till",
       "requiresAdmin": "Kräver administratör",
       "confirmTitle": "Återställa den här säkerhetskopian av registret?",
-      "confirmDescription": "Kudu importerar nycklarna nedan. Värden från säkerhetskopian ersätter de nuvarande och saknade nycklar och värden läggs tillbaka. Inget annat tas bort, förutom att återställning av en säkerhetskopia från före återställning även tar bort de nycklar och värden som den återställning som ångras hade lagt till. Innan importen sparar Kudu det aktuella tillståndet för dessa nycklar som en säkerhetskopia från före återställning. Vissa ändringar börjar gälla först efter att du har loggat ut eller startat om.",
+      "confirmDescription": "Tidy Drive importerar nycklarna nedan. Värden från säkerhetskopian ersätter de nuvarande och saknade nycklar och värden läggs tillbaka. Inget annat tas bort, förutom att återställning av en säkerhetskopia från före återställning även tar bort de nycklar och värden som den återställning som ångras hade lagt till. Innan importen sparar Tidy Drive det aktuella tillståndet för dessa nycklar som en säkerhetskopia från före återställning. Vissa ändringar börjar gälla först efter att du har loggat ut eller startat om.",
       "restored": "Återställd. Det tidigare tillståndet sparades i {{file}}.",
       "restoredNoBackup": "Återställd. Ingen av dessa nycklar fanns tidigare, så det fanns inget att säkerhetskopiera först.",
       "failed": "Återställningen misslyckades: {{error}}",
@@ -61,13 +61,13 @@
       "blocked": {
         "full-export": "Export av hel gren. Att återställa den skulle återställa även orelaterade ändringar, så den kan endast granskas.",
         "too-large": "För stor för att vara en riktad säkerhetskopia.",
-        "format": "Inte i det registerexportformat som Kudu skriver.",
-        "deletion": "Innehåller borttagningsposter, vilket Kudu-säkerhetskopior aldrig gör.",
-        "forbidden-key": "Innehåller nycklar utanför de områden som Kudu ändrar.",
+        "format": "Inte i det registerexportformat som Tidy Drive skriver.",
+        "deletion": "Innehåller borttagningsposter, vilket Tidy Drive-säkerhetskopior aldrig gör.",
+        "forbidden-key": "Innehåller nycklar utanför de områden som Tidy Drive ändrar.",
         "empty": "Innehåller inga registernycklar.",
         "unreadable": "Kunde inte läsas.",
-        "classes-root": "Innehåller HKEY_CLASSES_ROOT-nycklar, som sammanfogar datorns och användarens klassnycklar, så Kudu kan inte avgöra vilken plats de ska återställas till. De kan bara granskas.",
-        "unverified": "Den här säkerhetskopian kan inte verifieras — den kan ha ändrats sedan Kudu skapade den, så den kan bara granskas."
+        "classes-root": "Innehåller HKEY_CLASSES_ROOT-nycklar, som sammanfogar datorns och användarens klassnycklar, så Tidy Drive kan inte avgöra vilken plats de ska återställas till. De kan bara granskas.",
+        "unverified": "Den här säkerhetskopian kan inte verifieras — den kan ha ändrats sedan Tidy Drive skapade den, så den kan bara granskas."
       }
     }
   },
