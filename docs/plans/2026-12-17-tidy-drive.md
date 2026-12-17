@@ -16,10 +16,11 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
 
 ## Phase 1: import and rebrand
 
-- [ ] 1. Import and baseline
+- [x] 1. Import and baseline
   - Add `upstream` remote, take the files of tag `v3.16.0` without the upstream contributor instruction files. Merge both `.gitignore` files. Delete the workflows that publish or deploy. Commit as "Import Kudu 3.16.0".
   - Run `npm ci`, `npm run check`, and build the unchanged fork with `npm run package:win -- --publish never`.
   - Test: none (import). Verify: check result and built files recorded; any failure that already exists is listed.
+  - Done: `npm run check` -> 228 files, 3980 passed, 3 skipped, 0 lint errors (153 warnings); `npm run package:win -- --publish never` -> installer, portable exe and portable zip in `dist/`. Install needs npm 11 (`npx npm@11 ci`). Publish and deploy workflows kept but their automatic triggers removed, because tests read them.
 - [ ] 2. Turn off cloud, updates and telemetry
   - `src/shared/features.ts` (new flags), `src/main/index.ts` (`initAutoUpdater`, `cloudAgent.start`), `daemon.ts`, `ipc/malware-scanner.ipc.ts` (rule download), `electron-builder.yml` (`publish`), `Sidebar.tsx` and `App.tsx` (hide Threat Monitor, Vulnerability Scanner, Breach Monitor, Diagnostics, Cloud).
   - Test: agent, updater and rule download make no request when off.
