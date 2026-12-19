@@ -26,6 +26,8 @@ export interface CleanupDeps {
   freeSpace: () => Promise<number | null>
   signal?: AbortSignal
   onProgress?: (id: string, done: number) => void
+  /** Told of each error that became a row's outcome, so it can be looked into. */
+  onError?: (what: string, error: unknown) => void
 }
 
 const skipped = (id: string, reason: CleanupReason, detail?: string): ItemOutcome => ({
@@ -33,6 +35,13 @@ const skipped = (id: string, reason: CleanupReason, detail?: string): ItemOutcom
   outcome: 'skipped',
   reason,
   ...(detail ? { detail } : {}),
+  removedBytes: 0
+})
+
+const failed = (id: string): ItemOutcome => ({
+  id,
+  outcome: 'failed',
+  reason: 'could-not-delete',
   removedBytes: 0
 })
 
@@ -52,8 +61,15 @@ export async function checkSelection(
   const checkRows = async (): Promise<void> => {
     while (next < rows.length) {
       const at = next++
-      const { failures, holds } = await examine(rows[at], facts, signal)
-      checks[at] = { id: rows[at].id, failures, holds }
+      const { id, path } = rows[at]
+      try {
+        const { failures, holds } = await examine(rows[at], facts, signal)
+        checks[at] = { id, failures, holds }
+      } catch (error) {
+        if (signal?.aborted) throw error
+        const detail = `${path} could not be checked`
+        checks[at] = { id, failures: [{ check: 'not-checked', detail }], holds: [] }
+      }
     }
   }
   await Promise.all(Array.from({ length: ROWS_AT_ONCE }, checkRows))
@@ -62,7 +78,8 @@ export async function checkSelection(
 
 /**
  * Delete the picked rows of a reviewed list. Every check runs again for each row
- * just before it goes, and nothing outside the list is touched.
+ * just before it goes, and nothing outside the list is touched. An error is that
+ * row's outcome and the rest carry on, so there is always a report.
  */
 export async function cleanUp(
   items: GuidedItem[],
@@ -72,7 +89,14 @@ export async function cleanUp(
   const listed = new Map(items.map((item) => [item.id, item]))
   const picked = [...new Set(request.ids)]
   const freeBefore = await deps.freeSpace()
-  const facts = await deps.facts()
+  /** For `catch`: note what went wrong and answer with this instead. */
+  const instead =
+    <T>(what: string, answer: T) =>
+    (error: unknown): T => {
+      deps.onError?.(what, error)
+      return answer
+    }
+  const facts = await deps.facts().catch(instead('Guided Cleanup could not read the PC:', null))
   const outcomes = new Map<string, ItemOutcome>()
   const forAdmin: GuidedItem[] = []
 
@@ -88,21 +112,33 @@ export async function cleanUp(
     } else {
       // Administrator rows are checked here too: this process sees the user's own
       // settings, which the elevated one may not.
-      const refused = await refusal(item, request.confirmed, facts)
+      const refused = facts
+        ? await refusal(item, request.confirmed, facts).catch(
+            instead(`Guided Cleanup could not check ${item.path}:`, skipped(id, 'not-checked'))
+          )
+        : skipped(id, 'not-checked')
       if (refused) outcomes.set(id, refused)
       else if (request.dryRun) outcomes.set(id, { id, outcome: 'would-remove', removedBytes: 0 })
       else if (item.needsAdmin && deps.elevate) forAdmin.push(item)
-      else outcomes.set(id, await removeRow(item))
+      else {
+        const what = `Guided Cleanup could not delete ${item.path}:`
+        outcomes.set(id, await removeRow(item).catch(instead(what, failed(id))))
+      }
       if (outcomes.has(id)) deps.onProgress?.(id, outcomes.size)
     }
   }
 
   if (forAdmin.length > 0 && deps.elevate) {
-    const done = deps.signal?.aborted ? [] : await deps.elevate(forAdmin, request.confirmed)
-    for (const { id } of forAdmin) {
-      const outcome = done?.find((entry) => entry.id === id)
-      const missed = deps.signal?.aborted ? 'cancelled' : 'needs-admin'
-      outcomes.set(id, outcome ?? skipped(id, done ? 'changed' : missed))
+    try {
+      const done = deps.signal?.aborted ? [] : await deps.elevate(forAdmin, request.confirmed)
+      for (const { id } of forAdmin) {
+        const outcome = done?.find((entry) => entry.id === id)
+        const missed = deps.signal?.aborted ? 'cancelled' : 'needs-admin'
+        outcomes.set(id, outcome ?? skipped(id, done ? 'changed' : missed))
+      }
+    } catch (error) {
+      deps.onError?.('Guided Cleanup administrator step failed:', error)
+      for (const { id } of forAdmin) outcomes.set(id, failed(id))
     }
   }
 
@@ -187,13 +223,22 @@ async function emptyBin(
   deps: CleanupDeps
 ): Promise<ItemOutcome> {
   const drive = item.name.charAt(0)
-  const before = await deps.recycleBin.query(drive)
+  const report = (error: unknown): null => {
+    deps.onError?.(`Guided Cleanup could not use the Recycle Bin of ${item.name}`, error)
+    return null
+  }
+  const before = await deps.recycleBin.query(drive).catch(report)
+  if (!before) return skipped(item.id, 'not-checked')
   // Anything binned since the review has not been seen by the user.
   if (before.size > item.size) return skipped(item.id, 'changed')
   if (dryRun) return { id: item.id, outcome: 'would-remove', removedBytes: 0 }
-  const { payloadsFailed } = await deps.recycleBin.empty(drive)
-  const after = await deps.recycleBin.query(drive)
-  const removedBytes = Math.max(0, before.size - after.size)
+  const emptied = await deps.recycleBin.empty(drive).catch(report)
+  if (!emptied) return failed(item.id)
+  const { payloadsFailed } = emptied
+  const after = await deps.recycleBin.query(drive).catch(report)
+  // If it cannot be read again, what emptying reported is all there is to go on.
+  const gone = after ? before.size - after.size : payloadsFailed ? 0 : before.size
+  const removedBytes = Math.max(0, gone)
   if (payloadsFailed === 0) return { id: item.id, outcome: 'removed', removedBytes }
   return {
     id: item.id,

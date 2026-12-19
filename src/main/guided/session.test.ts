@@ -301,4 +301,24 @@ describe.skipIf(process.platform !== 'win32')('a guided clean-up from scan to re
       await scanning
     })
   })
+
+  it('records a clean-up in which everything went wrong', async () => {
+    const guided = session({
+      cleanupDeps: (drive, options) => ({
+        ...pc().cleanupDeps(drive, options),
+        facts: async () => {
+          throw new Error('not available')
+        }
+      })
+    })
+    await guided.scan('C', () => {})
+
+    const report = await guided.clean(
+      { ids: rows.map((item) => item.id), confirmed: [], dryRun: false },
+      () => {}
+    )
+
+    expect(report.outcomes.map((o) => o.reason)).toEqual(['not-checked', 'not-checked'])
+    expect(recorded).toEqual([report])
+  })
 })

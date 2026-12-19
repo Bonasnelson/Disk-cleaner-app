@@ -84,6 +84,112 @@ describe.skipIf(process.platform !== 'win32')('cleaning up what was picked', () 
       [o.outcome, o.reason, o.removedBytes].filter((x) => x !== undefined).join(' ')
     )
 
+  const broken = async (): Promise<never> => {
+    throw new Error('not available')
+  }
+
+  /** A Recycle Bin row and two folders, with three bytes in the bin. */
+  const withBin = async (): Promise<GuidedItem[]> => {
+    bin = { count: 1, size: 3 }
+    await tree.file('one/a.bin', 10)
+    await tree.file('two/b.bin', 20)
+    const recycled: GuidedItem = {
+      ...(await row('one')),
+      id: 'bin',
+      name: 'C:',
+      category: 'recycle-bin',
+      path: 'C:\\$Recycle.Bin',
+      risk: 'check',
+      size: 3
+    }
+    return [recycled, await row('one'), await row('two')]
+  }
+
+  it('skips only the row whose check throws', async () => {
+    const items = await withBin()
+    let asked = 0
+    const source = {
+      source: 'a setting',
+      get text(): string {
+        if (asked++ === 0) throw new Error('unreadable setting')
+        return ''
+      }
+    }
+    facts.running = [source]
+
+    const report = await run(items)
+
+    expect(brief(report.outcomes)).toEqual(['removed 3', 'skipped not-checked 0', 'removed 20'])
+    expect([await exists('one'), await exists('two')]).toEqual([true, false])
+  })
+
+  it('still empties the Recycle Bin when the facts for folders cannot be read', async () => {
+    const report = await run(await withBin(), {}, { facts: broken })
+
+    expect(brief(report.outcomes)).toEqual([
+      'removed 3',
+      'skipped not-checked 0',
+      'skipped not-checked 0'
+    ])
+    expect([await exists('one'), await exists('two')]).toEqual([true, true])
+  })
+
+  it.each([
+    ['cannot be read', { query: broken }, 'skipped not-checked 0'],
+    ['cannot be emptied', { empty: broken }, 'failed could-not-delete 0']
+  ])('cleans the other rows when the Recycle Bin %s', async (_what, over, expected) => {
+    const items = await withBin()
+    const recycleBin = { ...deps().recycleBin, ...over }
+
+    const report = await run(items, {}, { recycleBin })
+
+    expect(brief(report.outcomes)).toEqual([expected, 'removed 10', 'removed 20'])
+  })
+
+  it('takes the bin as emptied when it cannot be read afterwards', async () => {
+    const items = await withBin()
+    let asked = 0
+    const query = async () => (asked++ === 0 ? bin : broken())
+
+    const report = await run(items, {}, { recycleBin: { ...deps().recycleBin, query } })
+
+    expect(brief(report.outcomes)).toEqual(['removed 3', 'removed 10', 'removed 20'])
+  })
+
+  it('reports administrator rows as failed when the administrator step throws', async () => {
+    const items = await withBin()
+    items[1].needsAdmin = true
+
+    const report = await run(items, {}, { elevate: broken })
+
+    expect(brief(report.outcomes)).toEqual([
+      'removed 3',
+      'failed could-not-delete 0',
+      'removed 20'
+    ])
+  })
+
+  it('shows a row as not checked when looking at it for review throws', async () => {
+    const items = await withBin()
+    let asked = 0
+    facts.running = [
+      {
+        source: 'a setting',
+        get text(): string {
+          if (asked++ === 0) throw new Error('unreadable setting')
+          return ''
+        }
+      }
+    ]
+
+    const checks = await checkSelection(items, ['bin', items[1].id, items[2].id], facts)
+
+    expect(checks.flatMap((check) => check.failures.map((failure) => failure.check))).toEqual([
+      'not-checked'
+    ])
+    expect(checks).toHaveLength(3)
+  })
+
   it('removes only what was picked and reports the space', async () => {
     await tree.file('one/a.bin', 10)
     await tree.file('two/b.bin', 20)
