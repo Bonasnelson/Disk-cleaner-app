@@ -1,6 +1,7 @@
-import { mkdir, mkdtemp, realpath, rm, utimes, writeFile } from 'fs/promises'
+import { mkdir, mkdtemp, realpath, utimes, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import path from 'path'
+import { removeMadeUp } from '../../services/made-up-links'
 
 /** A made-up folder tree for tests, in its own temporary folder. */
 export async function madeUpTree(prefix: string) {
@@ -16,7 +17,7 @@ export async function madeUpTree(prefix: string) {
       if (changed) await utimes(full, changed, changed)
       return full
     },
-    remove: () => rm(root, { recursive: true, force: true })
+    remove: async () => removeMadeUp(root)
   }
 }
 
