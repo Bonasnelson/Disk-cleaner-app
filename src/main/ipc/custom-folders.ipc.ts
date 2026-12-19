@@ -1,4 +1,5 @@
-import { app, ipcMain, shell } from 'electron'
+import { app, ipcMain } from 'electron'
+import { moveToRecycleBin } from '../services/recycle'
 import { join } from 'path'
 import { IPC } from '../../shared/channels'
 import { CustomFolders } from '../services/custom-folders'
@@ -11,7 +12,7 @@ export function registerCustomFoldersIpc(getWindow: WindowGetter): void {
   const folders = new CustomFolders(
     join(app.getPath('userData'), 'custom-folders.json'),
     () => expandExclusions(getSettings().exclusions),
-    (path) => shell.trashItem(path)
+    moveToRecycleBin
   )
   ipcMain.handle(IPC.CUSTOM_FOLDERS_LIST, () => folders.list())
   ipcMain.handle(IPC.CUSTOM_FOLDERS_PICK, async () => {

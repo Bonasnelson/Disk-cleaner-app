@@ -4,6 +4,7 @@ import { link, lstat, mkdtemp, open, realpath, rename, rmdir, unlink } from 'fs/
 import { basename, join } from 'path'
 import { validateStorageRoot } from './storage-scan'
 import { APP_NAME } from '../../shared/brand'
+import { assertRecyclable } from './recycle-limit'
 
 export type DownloadIdentity = Pick<
   BigIntStats,
@@ -87,6 +88,8 @@ export class DownloadsClaimBatch {
         !sameDownloadIdentity(original, expected)
       )
         return { trashed: false }
+      // Asked before the file is moved, so a refused one never leaves its folder.
+      await assertRecyclable(path)
       const directory = await this.stageDirectory()
       const destination = join(directory, basename(path))
       await this.operations.rename(path, destination)

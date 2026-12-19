@@ -17,6 +17,8 @@ import { assertCustomFolderPath, CustomFolders, isBroadUnixCustomFolder } from '
 import { mountPoints } from './mount-points'
 import { assertLocalCustomFilesystem } from './custom-folder-filesystem'
 
+vi.mock('./recycle-limit', () => ({ assertRecyclable: vi.fn(async () => {}) }))
+
 vi.mock('./custom-folder-filesystem', () => ({
   assertLocalCustomFilesystem: vi.fn(async () => {})
 }))

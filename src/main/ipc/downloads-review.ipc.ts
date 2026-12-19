@@ -1,4 +1,5 @@
 import { app, ipcMain, shell } from 'electron'
+import { moveToRecycleBin } from '../services/recycle'
 import { IPC } from '../../shared/channels'
 import { DownloadsReview } from '../services/downloads-review'
 import { expandExclusions } from '../services/file-utils'
@@ -8,7 +9,7 @@ export function registerDownloadsReviewIpc(): void {
   const review = new DownloadsReview(
     () => app.getPath('downloads'),
     () => expandExclusions(getSettings().exclusions),
-    (path) => shell.trashItem(path),
+    moveToRecycleBin,
     (path) => shell.showItemInFolder(path)
   )
   ipcMain.handle(IPC.DOWNLOADS_SCAN, () => review.scan())

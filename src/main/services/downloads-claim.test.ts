@@ -17,6 +17,8 @@ import { tmpdir } from 'os'
 import { basename, dirname, join } from 'path'
 import { DownloadsClaimBatch } from './downloads-claim'
 
+vi.mock('./recycle-limit', () => ({ assertRecyclable: vi.fn(async () => {}) }))
+
 describe('atomic Downloads claims', () => {
   let root: string, original: string
   beforeEach(async () => {

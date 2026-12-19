@@ -9,12 +9,16 @@ import {
   symlink,
   realpath,
   unlink,
-  readFile
+  readFile,
+  readdir
 } from 'fs/promises'
 import { basename, dirname } from 'path'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { DownloadsReview } from './downloads-review'
+
+const recyclable = vi.hoisted(() => vi.fn(async (_path: string) => {}))
+vi.mock('./recycle-limit', () => ({ assertRecyclable: recyclable }))
 
 describe('DownloadsReview filesystem safety', () => {
   let fixture: string, root: string, configured: string, exclusions: string[]
@@ -63,6 +67,14 @@ describe('DownloadsReview filesystem safety', () => {
     ])
     expect(result.skipped).toBe(4)
     expect(trash).not.toHaveBeenCalled()
+  })
+  it('leaves a file the Recycle Bin cannot hold exactly where it is', async () => {
+    await writeFile(join(root, 'setup.exe'), 'data')
+    const scan = await review.scan()
+    recyclable.mockRejectedValueOnce(new Error('Too big for the bin.'))
+    const result = await review.trashSelected(scan.scanId, [scan.files[0].id])
+    expect(result).toEqual({ trashedIds: [], skippedIds: [scan.files[0].id] })
+    expect(await readdir(root)).toEqual(['setup.exe'])
   })
   it('accepts only session-bound opaque IDs, deduplicates IDs and expires previous scans', async () => {
     await writeFile(join(root, 'setup.exe'), 'data')
