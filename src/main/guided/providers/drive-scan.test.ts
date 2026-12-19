@@ -36,6 +36,7 @@ describe.skipIf(process.platform !== 'win32')('scan of one drive', () => {
           estimatedSize: 1,
           installDate: '',
           installLocation: '',
+          displayIcon: '',
           displayVersion: ''
         } as InstalledProgram
       ],

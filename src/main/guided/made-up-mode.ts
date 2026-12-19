@@ -64,7 +64,7 @@ export function madeUpPrograms(env: NodeJS.ProcessEnv): InstalledProgram[] {
       publisher: 'Example',
       displayVersion: '1.0',
       installDate: '20240101',
-      estimatedSize: 3 * 1024 * 1024,
+      estimatedSize: 3 * 1024 ** 3,
       installLocation: join(env.ProgramFiles as string, 'Made-up Studio'),
       uninstallString: 'uninstall.exe',
       quietUninstallString: '',

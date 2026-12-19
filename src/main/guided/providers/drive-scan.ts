@@ -66,8 +66,8 @@ export async function scanDrive(options: DriveScanOptions): Promise<GuidedScan> 
   } else unavailable.push('runtimes')
 
   if (programs) {
-    const systemDrive = env.SystemDrive ?? 'C:'
-    items.push(...(await unusedPrograms({ programs, drive, systemDrive, now: options.now, signal })))
+    const { now } = options
+    items.push(...(await unusedPrograms({ programs, env, drive, now, signal, onProgress })))
   } else unavailable.push('programs')
 
   const warnings: GuidedWarning[] = []
