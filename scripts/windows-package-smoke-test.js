@@ -1,11 +1,9 @@
 const assert = require('node:assert/strict')
 const { spawnSync } = require('node:child_process')
-const { createHash } = require('node:crypto')
-const { existsSync, mkdtempSync, readFileSync } = require('node:fs')
+const { existsSync, mkdtempSync } = require('node:fs')
 const { rm } = require('node:fs/promises')
 const { tmpdir } = require('node:os')
 const path = require('node:path')
-const yaml = require('js-yaml')
 const { getPath7za } = require('app-builder-lib/out/toolsets/7zip')
 
 async function main() {
@@ -16,19 +14,7 @@ async function main() {
   assert(['x64', 'arm64'].includes(process.arch))
   const version = require('../package.json').version
   const suffix = process.arch === 'arm64' ? '-arm64' : ''
-  const channel = `latest${suffix}`
-  const installerName = `Kudu-Setup-${version}${suffix}.exe`
-  const installer = path.resolve('dist', installerName)
-  const manifest = yaml.load(readFileSync(path.resolve('dist', `${channel}.yml`), 'utf8'))
-  assert.equal(manifest.version, version)
-  assert.equal(manifest.path, installerName)
-  assert.deepEqual(
-    manifest.files.map((file) => file.url),
-    [installerName]
-  )
-  const contents = readFileSync(installer)
-  assert.equal(manifest.files[0].sha512, createHash('sha512').update(contents).digest('base64'))
-  assert.equal(manifest.files[0].size, contents.length)
+  const installer = path.resolve('dist', `TidyDrive-Setup-${version}${suffix}.exe`)
 
   const temporary = mkdtempSync(path.join(tmpdir(), 'kudu-windows-smoke-'))
   const installed = path.join(temporary, 'installed')
@@ -46,27 +32,25 @@ async function main() {
   const smoke = (directory, isPortable) => {
     const resources = path.join(directory, 'resources')
     assert.equal(existsSync(path.join(resources, 'portable.json')), isPortable)
-    const config = yaml.load(readFileSync(path.join(resources, 'app-update.yml'), 'utf8'))
-    assert.equal(config.channel || 'latest', channel, 'Wrong packaged update channel')
+    // There is no update feed, so the package must not point at one.
+    assert.equal(existsSync(path.join(resources, 'app-update.yml')), false)
     run(process.execPath, [
       path.resolve(__dirname, 'package-smoke-test.js'),
-      path.join(directory, 'Kudu.exe')
+      path.join(directory, 'Tidy Drive.exe')
     ])
   }
   try {
     run(installer, ['/S', `/D=${installed}`])
     smoke(installed, false)
-    // Reinstall through the same NSIS path used by the updater, retaining native architecture.
+    // Reinstall over the top, as an upgrade would, retaining native architecture.
     run(installer, ['/S', '--updated', `/D=${installed}`])
     smoke(installed, false)
-    const zip = path.resolve('dist', `Kudu-Portable-${version}-${process.arch}.zip`)
+    const zip = path.resolve('dist', `TidyDrive-Portable-${version}-${process.arch}.zip`)
     run(await getPath7za(), ['x', zip, `-o${portable}`, '-y'])
     smoke(portable, true)
-    console.log(
-      `Windows ${process.arch} install, reinstall, update metadata, and portable ZIP passed`
-    )
+    console.log(`Windows ${process.arch} install, reinstall, and portable ZIP passed`)
   } finally {
-    const uninstaller = path.join(installed, 'Uninstall Kudu.exe')
+    const uninstaller = path.join(installed, 'Uninstall Tidy Drive.exe')
     if (existsSync(uninstaller)) run(uninstaller, ['/S', `_?=${installed}`])
     assert.equal(path.dirname(temporary), path.resolve(tmpdir()))
     await rm(temporary, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })

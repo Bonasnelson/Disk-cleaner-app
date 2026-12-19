@@ -80,6 +80,26 @@ describe('electron-builder.yml', () => {
   })
 })
 
+describe('packaging smoke workflow', () => {
+  // It only runs on a schedule or a pull request, so a stale name goes unnoticed.
+  it('launches the executables the build produces', () => {
+    const workflow = load(
+      readFileSync(path.resolve(__dirname, '../../.github/workflows/package-smoke.yml'), 'utf-8')
+    ) as any
+    const { productName } = load(CONFIG) as any
+    const { name } = JSON.parse(
+      readFileSync(path.resolve(__dirname, '../../package.json'), 'utf-8')
+    )
+    expect(workflow.jobs.package.strategy.matrix.include.map((job: any) => job.executable)).toEqual(
+      [
+        `dist/win-unpacked/${productName}.exe`,
+        `dist/win-arm64-unpacked/${productName}.exe`,
+        `dist/linux-arm64-unpacked/${name}`
+      ]
+    )
+  })
+})
+
 describe('Explorer menu entry', () => {
   const script = () =>
     readFileSync(path.resolve(__dirname, '../../resources/installer.nsh'), 'utf-8')

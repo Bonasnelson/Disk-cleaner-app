@@ -94,7 +94,7 @@ async function runPackagedSmoke() {
       })
     )
     // Linux CI lacks a configured sandbox helper. Omit Ozone/GPU flags so
-    // this exercises Kudu's automatic headless bootstrap in packaged builds.
+    // this exercises the app's automatic headless bootstrap in packaged builds.
     const flags = process.platform === 'linux' ? ['--no-sandbox'] : []
     // Keep all CLI state in a disposable directory, including on developer machines.
     const cli = (...args) => run([...flags, `--kudu-data-dir=${temporary}`, '--cli', ...args])
@@ -108,10 +108,10 @@ async function runPackagedSmoke() {
       6
     )
     assert.equal(typeof JSON.parse(invalid).error, 'string')
-    // A deliberately invalid key exits before starting cloud/network activity.
+    // Cloud features are off, so the daemon must refuse to start.
     assert.match(
       run([...flags, `--kudu-data-dir=${temporary}`, '--daemon', '--api-key', 'x'], {}, 1),
-      /API key must be between 10 and 200 characters/
+      /Cloud management is turned off/
     )
     console.log('Packaged CLI smoke tests passed')
   } finally {
