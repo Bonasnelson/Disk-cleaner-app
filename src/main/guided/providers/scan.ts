@@ -1,6 +1,7 @@
 import { lstat, readdir } from 'fs/promises'
 import { basename, isAbsolute, join, resolve } from 'path'
 import type { GuidedCategory, GuidedItem } from '../../../shared/guided-types'
+import { linkAtOrAbove } from '../../services/links'
 import { findSteamLibraries, readSteamGameName } from '../../services/steam-shader-cache'
 import { mentions, type Reference } from '../checks'
 import { LOCATIONS, type Location } from './locations'
@@ -119,7 +120,7 @@ async function fromTable(options: ScanOptions): Promise<Candidate[]> {
 /** The location itself, or its matching children. Links are never listed. */
 async function rowPaths(base: string, location: Location): Promise<string[]> {
   try {
-    if (!(await lstat(base)).isDirectory()) return []
+    if (!(await lstat(base)).isDirectory() || (await linkAtOrAbove(base))) return []
     if (!location.folders && !location.files) return [base]
     const entries = await readdir(base, { withFileTypes: true })
     return entries

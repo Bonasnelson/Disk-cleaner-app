@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'fs/promises'
+import { mkdir, mkdtemp, realpath, symlink, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import path from 'path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -17,6 +17,10 @@ vi.mock('fs/promises', async (importOriginal) => {
 })
 
 import { scanLocations, type ScanOptions } from './scan'
+import { LINK_FORMS, makeJunction, removeMadeUp } from '../../services/made-up-links'
+
+// Making a junction starts Windows tools, which can be slow when the whole suite runs.
+vi.setConfig({ testTimeout: 30_000 })
 
 // Every test works on made-up files in its own temporary folder.
 describe.skipIf(process.platform !== 'win32')('guided scan', () => {
@@ -43,9 +47,7 @@ describe.skipIf(process.platform !== 'win32')('guided scan', () => {
     }
   })
 
-  afterEach(async () => {
-    await rm(root, { recursive: true, force: true })
-  })
+  afterEach(() => removeMadeUp(root))
 
   async function file(relative: string, bytes = 10, content?: string): Promise<void> {
     const full = path.join(root, relative)
@@ -174,6 +176,28 @@ describe.skipIf(process.platform !== 'win32')('guided scan', () => {
     await mkdir(path.join(root, 'Local'), { recursive: true })
     await symlink(path.join(root, 'photos'), path.join(root, 'Local', 'fake-updater'), 'junction')
     await symlink(path.join(root, 'photos'), path.join(root, 'Local', 'D3DSCache'), 'junction')
+
+    expect(await rows()).toEqual([])
+  })
+
+  it.each(LINK_FORMS)('adds nothing from behind a %s junction', async (form) => {
+    await file('photos/a.jpg')
+    await file('photos/D3DSCache/b.val')
+    await mkdir(path.join(root, 'Local'), { recursive: true })
+    const photos = path.join(root, 'photos')
+    // As a listed item, as a fixed location and inside a listed item.
+    makeJunction(photos, path.join(root, 'Local', 'fake-updater'), form)
+    makeJunction(photos, path.join(root, 'Local', 'D3DSCache'), form)
+    expect(await rows()).toEqual([])
+
+    await file('Local/notes-updater/installer.exe', 13)
+    makeJunction(photos, path.join(root, 'Local', 'notes-updater', 'alias'), form)
+    expect(await rows()).toEqual(['updates app-update notes-updater safe 13'])
+  })
+
+  it.each(LINK_FORMS)('adds nothing from a location below a %s junction', async (form) => {
+    await file('elsewhere/D3DSCache/x.val', 18)
+    makeJunction(path.join(root, 'elsewhere'), path.join(root, 'Local'), form)
 
     expect(await rows()).toEqual([])
   })
