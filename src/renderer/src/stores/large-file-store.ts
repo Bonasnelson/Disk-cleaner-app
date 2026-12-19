@@ -3,8 +3,34 @@ import type {
   LargeFileScanResult,
   LargeFileScanProgress,
   LargeFileDeleteMode,
-  LargeFileDeleteResult
+  LargeFileDeleteResult,
+  LargeFileEntry
 } from '@shared/types'
+
+export interface LargeFileFilter {
+  /** Part of a file name; empty shows every name. */
+  name: string
+  /** An extension such as `.mp4`; empty shows every type. */
+  type: string
+  oldOnly: boolean
+}
+
+const NO_FILTER: LargeFileFilter = { name: '', type: '', oldOnly: false }
+const ONE_YEAR_MS = 365 * 86_400_000
+
+export function visibleFiles(
+  files: LargeFileEntry[],
+  filter: LargeFileFilter,
+  now: number
+): LargeFileEntry[] {
+  const name = filter.name.trim().toLowerCase()
+  return files.filter(
+    (file) =>
+      file.name.toLowerCase().includes(name) &&
+      (!filter.type || file.extension === filter.type) &&
+      (!filter.oldOnly || now - file.lastModified > ONE_YEAR_MS)
+  )
+}
 
 interface LargeFileState {
   directory: string | null
@@ -16,7 +42,9 @@ interface LargeFileState {
   progress: LargeFileScanProgress | null
   result: LargeFileScanResult | null
 
+  /** Only ever files the filter shows, so nothing hidden can be deleted. */
   selectedPaths: Set<string>
+  filter: LargeFileFilter
   deleteMode: LargeFileDeleteMode
   deleteResult: LargeFileDeleteResult | null
 
@@ -29,6 +57,7 @@ interface LargeFileState {
   setResult: (result: LargeFileScanResult | null) => void
   setDeleteMode: (mode: LargeFileDeleteMode) => void
   setDeleteResult: (result: LargeFileDeleteResult | null) => void
+  setFilter: (patch: Partial<LargeFileFilter>) => void
   togglePath: (path: string) => void
   selectAll: () => void
   deselectAll: () => void
@@ -47,6 +76,7 @@ export const useLargeFileStore = create<LargeFileState>((set, get) => ({
   result: null,
 
   selectedPaths: new Set(),
+  filter: NO_FILTER,
   deleteMode: 'recycle',
   deleteResult: null,
 
@@ -59,6 +89,13 @@ export const useLargeFileStore = create<LargeFileState>((set, get) => ({
   setResult: (result) => set({ result }),
   setDeleteMode: (deleteMode) => set({ deleteMode }),
   setDeleteResult: (deleteResult) => set({ deleteResult }),
+  setFilter: (patch) =>
+    set((s) => {
+      const filter = { ...s.filter, ...patch }
+      const shown = visibleFiles(s.result?.files ?? [], filter, Date.now())
+      const selected = shown.map((f) => f.path).filter((path) => s.selectedPaths.has(path))
+      return { filter, selectedPaths: new Set(selected) }
+    }),
   togglePath: (path) =>
     set((s) => {
       const next = new Set(s.selectedPaths)
@@ -69,8 +106,8 @@ export const useLargeFileStore = create<LargeFileState>((set, get) => ({
   selectAll: () => {
     const result = get().result
     if (!result) return
-    const selected = new Set<string>()
-    for (const file of result.files) selected.add(file.path)
+    const shown = visibleFiles(result.files, get().filter, Date.now())
+    const selected = new Set(shown.map((file) => file.path))
     set({ selectedPaths: selected })
   },
   deselectAll: () => set({ selectedPaths: new Set() }),
@@ -82,9 +119,14 @@ export const useLargeFileStore = create<LargeFileState>((set, get) => ({
     for (const p of get().selectedPaths) {
       if (!deletedPaths.has(p)) nextSelected.add(p)
     }
+    // A type with no file left is no longer offered in the list of types, which would then
+    // read "All types" while still filtering.
+    const { filter } = get()
+    const typeGone = !files.some((f) => f.extension === filter.type)
     set({
       result: { ...result, files },
-      selectedPaths: nextSelected
+      selectedPaths: nextSelected,
+      filter: typeGone ? { ...filter, type: '' } : filter
     })
   },
   reset: () =>
@@ -93,6 +135,7 @@ export const useLargeFileStore = create<LargeFileState>((set, get) => ({
       progress: null,
       result: null,
       selectedPaths: new Set(),
+      filter: NO_FILTER,
       deleteResult: null
     })
 }))

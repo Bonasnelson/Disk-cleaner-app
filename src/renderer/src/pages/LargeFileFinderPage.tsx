@@ -14,7 +14,7 @@ import {
   FileUp
 } from 'lucide-react'
 import { cn, formatBytes } from '@/lib/utils'
-import { useLargeFileStore } from '@/stores/large-file-store'
+import { useLargeFileStore, visibleFiles } from '@/stores/large-file-store'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { PageHeader } from '@/components/layout/PageHeader'
 
@@ -66,6 +66,15 @@ export function LargeFileFinderPage() {
     return store.result.files.reduce((sum, f) => sum + f.size, 0)
   }, [store.result])
 
+  const shown = useMemo(
+    () => visibleFiles(store.result?.files ?? [], store.filter, Date.now()),
+    [store.result, store.filter]
+  )
+  const types = useMemo(
+    () => [...new Set(store.result?.files.map((f) => f.extension).filter(Boolean))].sort(),
+    [store.result]
+  )
+
   const handleSelectDir = async () => {
     const dir = await window.kudu?.largeFilesSelectDir?.()
     if (dir) store.setDirectory(dir)
@@ -116,7 +125,10 @@ export function LargeFileFinderPage() {
           )
         }
         if (result.failed > 0) {
-          toast.error(t('deleteFailed', { failed: result.failed }))
+          // Why a file was refused matters: it may be too big for the Recycle Bin.
+          toast.error(t('deleteFailed', { failed: result.failed }), {
+            description: result.errors.find((e) => e.reason !== 'excluded')?.reason
+          })
         }
         store.setStatus('complete')
       }
@@ -359,6 +371,56 @@ export function LargeFileFinderPage() {
 
           {store.result.files.length > 0 ? (
             <>
+              {/* Filters */}
+              <div className="mb-3 flex flex-wrap items-center gap-3">
+                <input
+                  type="search"
+                  value={store.filter.name}
+                  onChange={(e) => store.setFilter({ name: e.target.value })}
+                  placeholder={t('filterName')}
+                  aria-label={t('filterName')}
+                  className="w-56 rounded-lg px-3 py-1.5 text-[12px]"
+                  style={{
+                    background: 'var(--bg-subtle-2)',
+                    border: '1px solid var(--border-medium)',
+                    color: 'var(--text-primary)'
+                  }}
+                />
+                <select
+                  value={store.filter.type}
+                  onChange={(e) => store.setFilter({ type: e.target.value })}
+                  aria-label={t('filterType')}
+                  className="rounded-lg px-3 py-1.5 text-[12px]"
+                  style={{
+                    background: 'var(--bg-subtle-2)',
+                    border: '1px solid var(--border-medium)',
+                    color: 'var(--text-secondary)'
+                  }}
+                >
+                  <option value="">{t('allTypes')}</option>
+                  {types.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+                <label
+                  className="flex cursor-pointer items-center gap-2 text-[12px]"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={store.filter.oldOnly}
+                    onChange={(e) => store.setFilter({ oldOnly: e.target.checked })}
+                    className="h-3.5 w-3.5 accent-amber-500"
+                  />
+                  {t('filterOld')}
+                </label>
+                <span className="ml-auto text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  {t('filterNote', { shown: shown.length, total: store.result.files.length })}
+                </span>
+              </div>
+
               {/* Action bar */}
               <div className="mb-4 flex items-center gap-3">
                 <button
@@ -366,7 +428,8 @@ export function LargeFileFinderPage() {
                     if (selectedCount > 0) store.deselectAll()
                     else store.selectAll()
                   }}
-                  className="rounded-xl px-4 py-2 text-[12px] font-medium text-zinc-400 transition-colors hover:text-zinc-200"
+                  disabled={shown.length === 0}
+                  className="rounded-xl px-4 py-2 text-[12px] font-medium text-zinc-400 transition-colors hover:text-zinc-200 disabled:opacity-40"
                   style={{ background: 'var(--bg-subtle-2)' }}
                 >
                   {selectedCount > 0 ? t('deselectAll') : t('selectAll')}
@@ -440,7 +503,12 @@ export function LargeFileFinderPage() {
                 className="min-h-0 flex-1 overflow-y-auto rounded-xl"
                 style={{ background: 'var(--card-bg)', border: '1px solid var(--border-subtle)' }}
               >
-                {store.result.files.map((file, idx) => (
+                {shown.length === 0 && (
+                  <p className="px-4 py-4 text-[13px]" style={{ color: 'var(--text-muted)' }}>
+                    {t('noFilterMatches')}
+                  </p>
+                )}
+                {shown.map((file, idx) => (
                   <div
                     key={file.path}
                     className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-white/[0.02]"
