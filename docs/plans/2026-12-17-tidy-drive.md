@@ -63,11 +63,12 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
   - Test: only picked items go; junction target survives; locked, changed or outside paths are refused; dry run deletes nothing.
   - Verify: `npx vitest run src/main/guided`.
   - Done: `guided/cleanup.ts`, `remove-tree.ts`, `elevated.ts`, `receipt.ts`, `system.ts`. The elevated copy takes row ids, never paths, and deletes only rows its own scan marks as administrator. Retry and naming the app on screen are part of task 8. The administrator step has not been tried through a real Windows prompt. A read-only run on this PC led to two fixes: paths too long for Windows to look up, and slow checks. `npm run check`: exit 0, 245 files, 4114 passed, 3 skipped, 0 lint errors.
-- [ ] 8. Guided Cleanup page
+- [x] 8. Guided Cleanup page
   - `ipc/guided-cleanup.ipc.ts`, `channels.ts`, preload, `GuidedCleanupPage.tsx`, store, first item under Clean up, steps Scan / Review / Clean, existing components. New text in English; other languages fall back to it.
   - A development-only setting points the scan at a made-up folder tree (ignored in packaged builds).
   - Test: nothing preselected; bulk selection skips password folders; each of those is confirmed separately.
   - Verify: run the whole flow on the made-up tree, dark and light.
+  - Done: flow run in the app on `scripts/made-up-guided-tree.mjs` trees, dark and light: nothing preselected, password folder left until ticked, junction target kept, held file skipped then removed by retry. Two fixes found there: a trial run counted its rows as skipped, and it cleared the picks. `npm run check`: exit 0, 249 files, 4161 passed, 3 skipped, 0 lint errors.
 - [ ] 9. Scheduled scan
   - `scheduler.ts`: guided scan task, reclaimable-size limit, approved categories, notification. No elevation.
   - Test: deletes only approved "safe" items; nothing without approval.

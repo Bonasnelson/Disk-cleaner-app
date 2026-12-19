@@ -1,5 +1,6 @@
 import { FEATURES } from '@shared/features'
 import { DownloadsReviewPage } from './pages/DownloadsReviewPage'
+import { GuidedCleanupPage } from './pages/GuidedCleanupPage'
 import { AppSpacePage } from './pages/AppSpacePage'
 import { StorageHistoryPage } from './pages/StorageHistoryPage'
 import { useEffect, useState } from 'react'
@@ -163,6 +164,7 @@ export function App() {
         <AppShell>
           <Routes>
             <Route path="/" element={<DashboardPage />} />
+            <Route path="/guided" element={<GuidedCleanupPage />} />
             <Route path="/cleaner" element={<CleanerPage />} />
             <Route path="/custom-folders" element={<CustomFoldersPage />} />
             <Route path="/registry" element={<RegistryPage />} />
@@ -231,6 +233,7 @@ export function App() {
 // Every route title is sourced from the same translations as its page or nav item.
 const ROUTE_TITLES: Record<string, { key: string }> = {
   '/': { key: 'dashboard' },
+  '/guided': { key: 'guidedCleanup:pageTitle' },
   '/cleaner': { key: 'cleaner:pageTitle' },
   '/custom-folders': { key: 'settings:sectionCustomFolders' },
   '/registry': { key: 'registry:pageTitle' },

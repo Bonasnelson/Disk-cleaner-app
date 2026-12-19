@@ -1,0 +1,240 @@
+{
+  "pageTitle": "Guided Cleanup",
+  "description": "Find what is taking up space, see what each item is, and delete only what you pick.",
+  "drive": "Drive",
+  "driveOption": "{{letter}}: {{label}} ({{free}} free of {{total}})",
+  "scan": "Scan",
+  "scanAgain": "Scan again",
+  "scanning": "Looking through your drive",
+  "checking": "Checking that your picks are safe to remove",
+  "cleaning": "Cleaning",
+  "cleaningProgress": "{{done}} of {{total}} done",
+  "cancel": "Cancel",
+  "intro": "Scanning only reads. Nothing is deleted until you pick items, see the checks and confirm.",
+  "nothingFound": "Nothing to clean up was found on this drive.",
+  "found_one": "{{count}} item found, {{size}} in total",
+  "found_other": "{{count}} items found, {{size}} in total",
+  "selectAllSafe": "Select all safe",
+  "selectNone": "Select none",
+  "selected_one": "{{count}} item picked, {{size}}",
+  "selected_other": "{{count}} items picked, {{size}}",
+  "review": "Check my picks",
+  "lastChanged": "Changed {{when}}",
+  "installed": "Installed {{when}}",
+  "usedBy": "Used by: {{names}}",
+  "partialSize": "Part of this could not be read, so it is bigger than shown and cannot be deleted.",
+  "needsAdmin": "Needs your permission as administrator",
+  "effectLabel": "If you delete it",
+  "openUninstall": "Open Windows uninstall",
+  "categories": {
+    "updates": "Downloaded updates",
+    "developer": "Developer downloads",
+    "caches": "Caches",
+    "installers": "Installer leftovers",
+    "leftovers": "Left behind by removed programs",
+    "ai-sessions": "AI coding sessions",
+    "recycle-bin": "Recycle Bin",
+    "programs": "Large programs you have not used in a while",
+    "runtimes": "Installed programming tools (for information)"
+  },
+  "risks": { "safe": "Safe", "check": "Check first", "keep": "Keep" },
+  "warnings": {
+    "licenceTitle": "Possible licence-bypass tool",
+    "licenceBody": "Found: {{names}}. Tools that get around software licences often carry malware. Scan your PC for malware.",
+    "scanMalware": "Scan for malware",
+    "antivirusTitle": "Two antivirus programs are installed",
+    "antivirusBody": "Found: {{names}}. Running two at once slows the PC and can make them miss things. Keep one."
+  },
+  "unavailable": {
+    "leftovers": "Folders left by removed programs could not be worked out, so none are listed.",
+    "runtimes": "Installed programming tools could not be read.",
+    "programs": "The list of installed programs could not be read.",
+    "antivirus": "Antivirus programs could not be checked."
+  },
+  "confirm": {
+    "title": "Check before deleting",
+    "willGo_one": "{{count}} item will be deleted, {{size}}",
+    "willGo_other": "{{count}} items will be deleted, {{size}}",
+    "willStay_one": "{{count}} item will be left alone",
+    "willStay_other": "{{count}} items will be left alone",
+    "ready": "Passed every check",
+    "secretTitle": "These hold things that cannot be got back",
+    "secretItem": "Delete {{name}} and lose its {{lost}} for good",
+    "secretHint": "Left alone unless you tick it here.",
+    "permanent": "Deleted items do not go to the Recycle Bin. They cannot be brought back.",
+    "adminNote": "Windows will ask for your permission once, for the items that need it.",
+    "dryRun": "Try it first: check everything but delete nothing",
+    "back": "Back to the list",
+    "delete": "Delete",
+    "tryRun": "Run the check",
+    "dialogTitle": "Delete these items?",
+    "dialogBody_one": "{{count}} item ({{size}}) will be deleted for good.",
+    "dialogBody_other": "{{count}} items ({{size}}) will be deleted for good."
+  },
+  "secrets": {
+    "bookmarks": "bookmarks",
+    "keys": "keys",
+    "saved passwords": "saved passwords"
+  },
+  "report": {
+    "title": "Done",
+    "dryTitle": "Nothing was deleted",
+    "dryBody": "This was a trial run. These are the results it would give.",
+    "freeSpace": "Free space: {{before}} before, {{after}} after",
+    "freeUnknown": "Windows did not report the free space.",
+    "stillTitle": "Still on the list",
+    "notPicked": "{{size}} you did not pick",
+    "needsAdmin": "{{size}} needs administrator permission",
+    "inUse": "{{size}} is in use: close the program and try again",
+    "other": "{{size}} was skipped for another reason",
+    "retry": "Try the in-use items again",
+    "partialHint": "Scan again to see what is left.",
+    "backToList": "Back to the list"
+  },
+  "outcomes": {
+    "removed": "Removed",
+    "would-remove": "Would be removed",
+    "partial": "Partly removed",
+    "skipped": "Left alone",
+    "failed": "Could not remove"
+  },
+  "reasons": {
+    "protected": "It is in a place this app never deletes from.",
+    "link": "It is or contains a shortcut folder that leads somewhere else, so it was not touched.",
+    "in-use": "A running program is using it. Close that program and try again.",
+    "locked": "A file is open. Close the program that has it open and try again.",
+    "referenced": "Your settings or a shortcut point into it.",
+    "unsaved-work": "It holds unsaved or auto-recovery work.",
+    "database": "It holds database files that may be your data.",
+    "documents": "It holds documents or camera photos.",
+    "excluded": "You excluded it in Settings.",
+    "unreadable": "Part of it could not be read, so it could not be checked.",
+    "not-checked": "A safety check could not finish.",
+    "not-listed": "It is no longer on the list. Scan again.",
+    "information-only": "It is shown for information only.",
+    "needs-confirmation": "It holds things that cannot be got back and was not ticked.",
+    "changed": "It changed after you reviewed it. Scan again.",
+    "needs-admin": "Administrator permission was not given.",
+    "could-not-delete": "Windows did not allow it to be deleted.",
+    "cancelled": "Cancelled before it was reached."
+  },
+  "errors": {
+    "scan": "The scan could not finish. Nothing was deleted.",
+    "check": "The safety checks could not finish. Nothing was deleted.",
+    "clean": "The clean-up stopped with an error. Scan again to see what is left."
+  },
+  "kinds": {
+    "nvidia-update": {
+      "what": "Graphics driver updates that were already downloaded.",
+      "effect": "The NVIDIA app downloads an update again if it needs one."
+    },
+    "ollama-update": {
+      "what": "Downloaded updates for Ollama.",
+      "effect": "Ollama downloads the next update again. Your models are not touched."
+    },
+    "app-update": {
+      "what": "An update a program downloaded for itself.",
+      "effect": "The program downloads it again if it still needs it."
+    },
+    "playwright-browser": {
+      "what": "A test browser downloaded by the Playwright developer tool.",
+      "effect": "Tests that use it stop working until you install it again."
+    },
+    "selenium-browser": {
+      "what": "A browser or driver downloaded by the Selenium developer tool.",
+      "effect": "Selenium downloads it again when needed."
+    },
+    "gradle-distribution": {
+      "what": "A copy of the Gradle build tool.",
+      "effect": "A project that needs this version downloads it again."
+    },
+    "unused-jdk": {
+      "what": "A Java development kit that no setting or shortcut points to.",
+      "effect": "A project set to use it would need it installed again."
+    },
+    "directx-shader-cache": {
+      "what": "Graphics files Windows builds so games and apps draw faster.",
+      "effect": "They are rebuilt. A game may stutter the first time."
+    },
+    "gpu-shader-cache": {
+      "what": "Graphics files built by your graphics driver.",
+      "effect": "They are rebuilt. A game may stutter the first time."
+    },
+    "editor-crash-reports": {
+      "what": "Crash reports kept by a code editor.",
+      "effect": "The reports are gone. The editor works as before."
+    },
+    "editor-service-worker": {
+      "what": "Web page cache of a code editor.",
+      "effect": "The editor rebuilds it when it needs it."
+    },
+    "code-index": {
+      "what": "A search index of your code made by an AI assistant.",
+      "effect": "The assistant indexes your projects again. Your code is not touched."
+    },
+    "game-shader-cache": {
+      "what": "Graphics files a game launcher built for a game.",
+      "effect": "They are rebuilt. The game may stutter the first time."
+    },
+    "pc-maker-setup": {
+      "what": "Setup files your PC maker left on the drive.",
+      "effect": "You would download a driver from the maker's website if you ever need to reinstall it."
+    },
+    "driver-unpack": {
+      "what": "Files unpacked while installing a graphics driver.",
+      "effect": "The installed driver keeps working. Reinstalling needs a new download."
+    },
+    "windows-update-leftover": {
+      "what": "Files left over from a Windows update.",
+      "effect": "Windows creates them again if an update needs them."
+    },
+    "vendor-temp": {
+      "what": "Temporary files left by an Adobe installer.",
+      "effect": "Nothing you installed changes."
+    },
+    "installer-file": {
+      "what": "A setup file you can run to install a program.",
+      "effect": "You would have to download it again to reinstall."
+    },
+    "recycle-bin": {
+      "what": "Files you deleted that are still kept on this drive.",
+      "effect": "They are gone for good and can no longer be restored."
+    },
+    "removed-program": {
+      "what": "A folder that seems to belong to a program that is no longer installed. The match is by name, so look first.",
+      "effect": "Settings and data kept there are lost. A portable program kept there stops working."
+    },
+    "ai-claude": {
+      "what": "A saved Claude Code conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-codex": {
+      "what": "A saved Codex conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-copilot": {
+      "what": "A saved Copilot conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-temp": {
+      "what": "Temporary files from AI coding sessions.",
+      "effect": "Running sessions could lose working files. Finished ones are not affected."
+    },
+    "unused-program": {
+      "what": "A large program that does not seem to have been used for a long time.",
+      "effect": "Remove it with Windows uninstall. This app never deletes program folders."
+    },
+    "runtime-python": {
+      "what": "An installed copy of Python.",
+      "effect": "Shown for information. Remove it with Windows uninstall if you are sure nothing needs it."
+    },
+    "runtime-java": {
+      "what": "An installed copy of Java.",
+      "effect": "Shown for information. Remove it with Windows uninstall if you are sure nothing needs it."
+    },
+    "runtime-node": {
+      "what": "An installed copy of Node.js.",
+      "effect": "Shown for information. Remove it with Windows uninstall if you are sure nothing needs it."
+    }
+  }
+}

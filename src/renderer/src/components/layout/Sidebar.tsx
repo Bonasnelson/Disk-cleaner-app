@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   LayoutDashboard,
+  ListChecks,
   Sparkles,
   Database,
   Zap,
@@ -87,6 +88,12 @@ const navGroups: NavGroup[] = [
         label: 'Clean up',
         path: '/cleaner',
         children: [
+          {
+            icon: ListChecks,
+            labelKey: 'guidedCleanup:pageTitle',
+            label: 'Guided Cleanup',
+            path: '/guided'
+          },
           {
             icon: Sparkles,
             labelKey: 'cleaner:pageTitle',
@@ -370,7 +377,7 @@ export function Sidebar() {
   const location = useLocation()
   const navigate = useNavigate()
   const badgeCounts = useBadgeCounts()
-  const { features } = usePlatform()
+  const { features, platform } = usePlatform()
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null)
 
   // Schedules promo card: auto-hides once the user has any schedule (even a paused
@@ -398,6 +405,7 @@ export function Sidebar() {
       .map((item) => {
         if (!item.children) return item
         const filtered = item.children.filter((child) => {
+          if (child.path === '/guided' && platform !== 'win32') return false
           if (child.path === '/game-mode' && !features.gameMode) return false
           if (child.path === '/registry' && !features.registry) return false
           if (child.path === '/debloater' && !features.debloater) return false

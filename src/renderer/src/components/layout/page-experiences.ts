@@ -15,6 +15,7 @@ import {
   HardDrive,
   History,
   Info,
+  ListChecks,
   Mail,
   MousePointerClick,
   PackageMinus,
@@ -60,6 +61,12 @@ export const pageExperiences: Record<string, PageExperience> = {
     icon: Activity,
     family: 'performance',
     steps: ['recordSession', 'inspectRecording', 'consentAnalysis']
+  },
+  '/guided': {
+    key: 'guided',
+    icon: ListChecks,
+    family: 'care',
+    steps: ['guidedScan', 'guidedReview', 'guidedClean']
   },
   '/cleaner': {
     key: 'cleaner',

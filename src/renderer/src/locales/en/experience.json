@@ -55,6 +55,9 @@
   },
   "workflow": "How this tool works",
   "steps": {
+    "guidedScan": "Scan your drive",
+    "guidedReview": "Review each item",
+    "guidedClean": "Clean what you picked",
     "scan": "Scan for clutter",
     "reviewClean": "Review & clean",
     "scanRegistry": "Scan the registry",
@@ -138,6 +141,7 @@
     "consentAnalysis": "Choose whether to share"
   },
   "routes": {
+    "guided": "See what each item is, then delete only what you pick.",
     "downloads": "Review forgotten downloads and choose what to keep.",
     "cleaner": "Make space for what matters. Scan for clutter, compare categories, then review what to remove.",
     "registry": "Find outdated registry entries and review the proposed fixes before making changes.",
