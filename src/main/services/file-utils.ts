@@ -7,6 +7,7 @@ import { constants, existsSync } from 'fs'
 import type { Dirent, Stats } from 'fs'
 import { dirname, join, relative, resolve, sep } from 'path'
 import { isDeletionRoot } from './deletion-path-policy'
+import { isLink, linkAtOrAbove } from './links'
 import { randomUUID, randomBytes } from 'crypto'
 import type {
   ScanItem,
@@ -113,13 +114,17 @@ async function deleteDirectoryBestEffort(
       continue
     }
 
-    if (info.isDirectory() && !info.isSymbolicLink()) {
+    // The listing also marks the junctions lstat takes for folders.
+    if (info.isDirectory() && !info.isSymbolicLink() && !entry.isSymbolicLink()) {
       await deleteDirectoryBestEffort(childPath, failures)
       continue
     }
 
+    // lstat takes a volume junction for a folder, so rm refuses it; rmdir takes the link alone.
     const failure = await attemptDelete(childPath, () =>
-      rm(childPath, { force: true, maxRetries: 3, retryDelay: 100 })
+      info.isDirectory()
+        ? rmdir(childPath)
+        : rm(childPath, { force: true, maxRetries: 3, retryDelay: 100 })
     )
     if (failure) recordDeleteFailure(failures, childPath, failure)
   }
@@ -322,6 +327,12 @@ export async function isExcludedResolved(path: string, exclusions: string[]): Pr
  * For directories, recursively overwrite all files within.
  */
 async function secureOverwrite(filePath: string, regularFileOnly = false): Promise<void> {
+  // lstat takes a junction to a volume for a folder, so ask the listings once up front.
+  if (await linkAtOrAbove(resolve(filePath))) return
+  await overwriteTree(filePath, regularFileOnly)
+}
+
+async function overwriteTree(filePath: string, regularFileOnly = false): Promise<void> {
   const stats = await lstat(filePath)
   if (regularFileOnly && !stats.isFile()) return
   // Unlink aliases normally; overwriting them would alter data owned by another
@@ -336,7 +347,7 @@ async function secureOverwrite(filePath: string, regularFileOnly = false): Promi
   if (stats.isDirectory()) {
     const entries = await readdir(filePath, { withFileTypes: true })
     for (const entry of entries) {
-      await secureOverwrite(join(filePath, entry.name))
+      if (!entry.isSymbolicLink()) await overwriteTree(join(filePath, entry.name))
     }
     return
   }
@@ -426,7 +437,7 @@ export async function safeDelete(filePath: string, regularFileOnly = false): Pro
   }
 
   // Files and symlinks have no independent descendants to salvage.
-  if (!rootInfo.isDirectory() || rootInfo.isSymbolicLink()) {
+  if (!rootInfo.isDirectory() || (await isLink(filePath).catch(() => true))) {
     return { path: filePath, success: false, reason: deleteFailureReason(initialFailure) }
   }
 

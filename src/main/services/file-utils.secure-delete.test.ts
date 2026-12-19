@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mkdtemp, mkdir, writeFile, readFile, symlink, link, rm, lstat } from 'fs/promises'
+import { mkdtemp, mkdir, writeFile, readFile, symlink, link, rm, lstat, open } from 'fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
@@ -12,6 +12,10 @@ vi.mock('./scan-cache', () => ({
 }))
 vi.mock('./deletion-log-store', () => ({ recordDeletions: () => {} }))
 import { safeDelete } from './file-utils'
+import { LINK_FORMS, makeJunction, removeMadeUp } from './made-up-links'
+
+// Making a junction starts Windows tools, which can be slow when the whole suite runs.
+vi.setConfig({ testTimeout: 30_000 })
 
 const roots: string[] = []
 async function fixture() {
@@ -26,7 +30,7 @@ async function fixture() {
   return { root, cache, outside, keep }
 }
 afterEach(async () => {
-  for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true })
+  for (const root of roots.splice(0)) removeMadeUp(root)
 })
 
 describe('secure deletion link boundaries', () => {
@@ -45,6 +49,30 @@ describe('secure deletion link boundaries', () => {
     expect((await safeDelete(alias)).success).toBe(true)
     expect(await readFile(keep, 'utf8')).toBe('preserve')
   })
+  it.skipIf(process.platform !== 'win32').each(LINK_FORMS)(
+    'writes nothing behind a %s junction inside, as or above the item',
+    async (form) => {
+      const { root, cache, outside, keep } = await fixture()
+      makeJunction(outside, join(cache, 'linked'), form)
+      expect((await safeDelete(cache)).success).toBe(true)
+      expect(await readFile(keep, 'utf8')).toBe('preserve')
+
+      const alias = join(root, 'alias')
+      makeJunction(outside, alias, form)
+      expect((await safeDelete(alias)).success).toBe(true)
+      expect(await readFile(keep, 'utf8')).toBe('preserve')
+
+      // A file asked for through the link may be removed, but never overwritten.
+      makeJunction(outside, alias, form)
+      const held = await open(keep, 'r')
+      try {
+        await safeDelete(join(alias, 'keep.txt'))
+        expect(await held.readFile('utf8')).toBe('preserve')
+      } finally {
+        await held.close()
+      }
+    }
+  )
   it('unlinks a hard-linked cache file without corrupting the other name', async () => {
     const { cache, keep } = await fixture()
     const alias = join(cache, 'shared')

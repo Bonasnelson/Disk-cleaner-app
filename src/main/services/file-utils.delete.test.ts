@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync 
 import { tmpdir } from 'os'
 import { join } from 'path'
 import type { ScanItem } from '../../shared/types'
+import { LINK_FORMS, makeJunction, removeMadeUp } from './made-up-links'
 
 const state = vi.hoisted(() => ({
   rootPath: '',
@@ -84,6 +85,9 @@ vi.mock('./delete-failure-probe', () => ({
 import { cleanItems, safeDelete } from './file-utils'
 import { getCleanupReceipt } from './cleanup-receipts'
 
+// Making a junction starts Windows tools, which can be slow when the whole suite runs.
+vi.setConfig({ testTimeout: 30_000 })
+
 let testDir: string
 
 function createTree(): { root: string; removable: string; locked: string } {
@@ -113,7 +117,7 @@ describe('granular directory deletion fallback', () => {
   })
 
   afterEach(() => {
-    if (testDir && existsSync(testDir)) rmSync(testDir, { recursive: true, force: true })
+    if (testDir && existsSync(testDir)) removeMadeUp(testDir)
   })
 
   it('removes the whole tree when only the coarse recursive delete fails', async () => {
@@ -268,4 +272,37 @@ describe('granular directory deletion fallback', () => {
     expect(existsSync(root)).toBe(false)
     expect(existsSync(externalFile)).toBe(true)
   })
+
+  it.skipIf(process.platform !== 'win32').each(LINK_FORMS)(
+    'does not follow a %s junction when clearing a tree file by file',
+    async (form) => {
+      const { root } = createTree()
+      const external = join(testDir, 'keep-external')
+      mkdirSync(external)
+      writeFileSync(join(external, 'keep.dat'), 'keep')
+      makeJunction(external, join(root, 'external-link'), form)
+      state.rootPath = root
+      state.rootFailuresRemaining = 2
+
+      expect((await safeDelete(root)).success).toBe(true)
+      expect(existsSync(join(external, 'keep.dat'))).toBe(true)
+    }
+  )
+
+  it.skipIf(process.platform !== 'win32').each(LINK_FORMS)(
+    'does not follow a %s junction that is itself the item',
+    async (form) => {
+      const external = join(testDir, 'keep-external')
+      mkdirSync(external)
+      writeFileSync(join(external, 'keep.dat'), 'keep')
+      const alias = join(testDir, 'alias')
+      makeJunction(external, alias, form)
+      state.rootPath = alias
+      state.rootFailuresRemaining = 2
+
+      await safeDelete(alias)
+
+      expect(existsSync(join(external, 'keep.dat'))).toBe(true)
+    }
+  )
 })
