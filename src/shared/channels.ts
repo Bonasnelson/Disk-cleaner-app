@@ -127,6 +127,7 @@ export const IPC = {
   DISK_ANALYZE: 'disk:analyze',
   DISK_DRIVES: 'disk:drives',
   DISK_FILE_TYPES: 'disk:file-types',
+  DISK_CHILDREN: 'disk:children',
 
   // Disk repair (SFC/DISM/CHKDSK)
   DISK_REPAIR_SFC: 'disk:repair:sfc',

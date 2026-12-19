@@ -8,6 +8,7 @@ import { isAdmin } from '../services/elevation'
 import { disk } from '../guided/disk'
 import type {
   DiskNode,
+  DiskListing,
   DriveInfo,
   FileTypeInfo,
   DiskRepairResult,
@@ -19,6 +20,7 @@ import { psUtf8, ConsoleOutputDecoder } from '../services/exec-utf8'
 const execFileAsync = promisify(execFile)
 
 const MAX_DEPTH = 3
+const LIST_LIMIT = 500
 
 // ── Internal helpers ──
 
@@ -31,6 +33,9 @@ interface Walk {
   sizes: Map<string, number>
   onFile?: (name: string, size: number) => void
 }
+
+/** What the last analysis found: the only folders whose contents can be listed. */
+let analysis: Pick<Walk, 'sizes' | 'repeats'> | null = null
 
 const newWalk = (): Walk => ({ seen: new Set(), repeats: new Set(), sizes: new Map() })
 
@@ -109,7 +114,10 @@ export async function analyzeFolder(
   root: string,
   mainWindow: BrowserWindow | null = null
 ): Promise<DiskNode> {
-  const node = await walk(root, 0, newWalk())
+  analysis = null
+  const state = newWalk()
+  const node = await walk(root, 0, state)
+  analysis = { sizes: state.sizes, repeats: state.repeats }
   sendProgress(mainWindow, 'disk', root, node.children!.length, node.size)
   return node
 }
@@ -136,6 +144,50 @@ export async function fileTypesUnder(
   return [...extMap.entries()]
     .map(([extension, data]) => ({ extension, totalSize: data.size, fileCount: data.count }))
     .sort((a, b) => b.totalSize - a.totalSize)
+}
+
+/** The biggest things directly in a folder of the last analysis. */
+async function listFolder(dirPath: unknown): Promise<DiskListing> {
+  const nothing: DiskListing = { items: [], rest: { count: 0, size: 0 } }
+  const known = analysis
+  if (!known || typeof dirPath !== 'string' || !known.sizes.has(dirPath)) return nothing
+
+  let entries
+  try {
+    entries = await disk.readdir(dirPath, { withFileTypes: true })
+  } catch {
+    return nothing
+  }
+
+  const found: DiskNode[] = []
+  for (const entry of entries) {
+    if (entry.isSymbolicLink()) continue
+    const path = join(dirPath, entry.name)
+    if (entry.isDirectory()) {
+      const size = known.sizes.get(path)
+      // A folder made since the analysis has no size yet.
+      if (size !== undefined) found.push({ name: entry.name, path, size, children: [] })
+      continue
+    }
+    try {
+      const { size } = await fileSpace(path)
+      found.push({
+        name: entry.name,
+        path,
+        size: known.repeats.has(path) ? 0 : size,
+        isFile: true
+      })
+    } catch {
+      // Skip inaccessible
+    }
+  }
+
+  found.sort((a, b) => b.size - a.size)
+  const others = found.slice(LIST_LIMIT)
+  return {
+    items: found.slice(0, LIST_LIMIT),
+    rest: { count: others.length, size: others.reduce((sum, item) => sum + item.size, 0) }
+  }
 }
 
 // ── Exported core logic ──
@@ -610,6 +662,8 @@ export function registerDiskAnalyzerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.DISK_FILE_TYPES, (_event, drive: string) => getFileTypes(drive, getWindow()))
 
   ipcMain.handle(IPC.DISK_ANALYZE, (_event, drive: string) => analyzeDisk(drive, getWindow()))
+
+  ipcMain.handle(IPC.DISK_CHILDREN, (_event, path: unknown) => listFolder(path))
 
   // Disk repair
   ipcMain.handle(IPC.DISK_REPAIR_SFC, async (_event, drive: unknown): Promise<DiskRepairResult> => {

@@ -37,6 +37,7 @@ import type {
   StartupItem,
   StartupBootTrace,
   DiskNode,
+  DiskListing,
   DriveInfo,
   KuduSettings,
   BloatwareApp,
@@ -379,6 +380,8 @@ const api = {
   diskDrives: (): Promise<DriveInfo[]> => ipcRenderer.invoke(IPC.DISK_DRIVES),
   diskFileTypes: (driveLetter: string): Promise<FileTypeInfo[]> =>
     ipcRenderer.invoke(IPC.DISK_FILE_TYPES, driveLetter),
+  diskChildren: (path: string): Promise<DiskListing> =>
+    ipcRenderer.invoke(IPC.DISK_CHILDREN, path),
 
   // Disk repair
   diskRepairSfc: (drive: string): Promise<DiskRepairResult> =>

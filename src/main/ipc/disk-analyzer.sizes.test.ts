@@ -12,9 +12,15 @@ vi.mock('electron', () => ({
   }
 }))
 
-import { analyzeFolder, fileTypesUnder } from './disk-analyzer.ipc'
+import { analyzeFolder, fileTypesUnder, registerDiskAnalyzerIpc } from './disk-analyzer.ipc'
 import { madeUpTree, type MadeUpTree } from '../guided/providers/made-up-tree'
 import { LINK_FORMS, makeJunction } from '../services/made-up-links'
+import type { DiskListing } from '../../shared/types'
+
+registerDiskAnalyzerIpc(() => null)
+const open = (path: unknown) => handlers.get('disk:children')!({}, path) as Promise<DiskListing>
+const named = (listing: DiskListing) => listing.items.map((i) => [i.name, i.size])
+const nothing = { items: [], rest: { count: 0, size: 0 } }
 
 describe('analysis of a folder', { timeout: 30_000 }, () => {
   let tree: MadeUpTree
@@ -23,7 +29,7 @@ describe('analysis of a folder', { timeout: 30_000 }, () => {
   })
   afterEach(async () => tree.remove())
 
-  it('finds a file eight folders deep in the total and file types', async () => {
+  it('finds a file eight folders deep in file types and in its folder', async () => {
     await tree.file('a/b/c/d/e/f/g/h/deep.iso', 8192)
 
     const root = await analyzeFolder(tree.root)
@@ -32,6 +38,17 @@ describe('analysis of a folder', { timeout: 30_000 }, () => {
     expect(await fileTypesUnder(tree.root)).toEqual([
       { extension: '.iso', totalSize: 8192, fileCount: 1 }
     ])
+    expect(await open(tree.at('a/b/c/d/e/f/g/h'))).toEqual({
+      items: [
+        {
+          name: 'deep.iso',
+          path: tree.at('a/b/c/d/e/f/g/h/deep.iso'),
+          size: 8192,
+          isFile: true
+        }
+      ],
+      rest: { count: 0, size: 0 }
+    })
   })
 
   it('counts a file with two hard links once', async () => {
@@ -47,6 +64,8 @@ describe('analysis of a folder', { timeout: 30_000 }, () => {
       totalSize: 8192,
       fileCount: 1
     })
+    const listed = [...named(await open(tree.at('one'))), ...named(await open(tree.at('two')))]
+    expect(listed.reduce((sum, [, size]) => sum + (size as number), 0)).toBe(12288)
   })
 
   it.runIf(process.platform === 'win32')(
@@ -59,6 +78,10 @@ describe('analysis of a folder', { timeout: 30_000 }, () => {
       const root = await analyzeFolder(tree.root)
 
       expect(root.size).toBe(8192)
+      expect(named(await open(tree.at('c')))).toEqual([
+        ['plain.bin', 8192],
+        ['zeros.log', 0]
+      ])
     }
   )
 
@@ -70,8 +93,34 @@ describe('analysis of a folder', { timeout: 30_000 }, () => {
     const root = await analyzeFolder(tree.at('in'))
 
     expect(root.size).toBe(4096)
+    expect(named(await open(tree.at('in')))).toEqual([['own.bin', 4096]])
+    expect(await open(tree.at('in/link'))).toEqual(nothing)
     expect(await fileTypesUnder(tree.at('in'))).toEqual([
       { extension: '.bin', totalSize: 4096, fileCount: 1 }
     ])
+  })
+
+  it('returns nothing for a path outside the analysis', async () => {
+    await tree.file('in/own.bin', 4096)
+    await tree.file('outside/other.bin', 4096)
+
+    await analyzeFolder(tree.at('in'))
+
+    expect(await open(tree.at('outside'))).toEqual(nothing)
+    expect(await open(tree.root)).toEqual(nothing)
+    expect(await open(`${tree.at('in')}/../outside`)).toEqual(nothing)
+    expect(await open(42)).toEqual(nothing)
+  })
+
+  it('lists the 500 biggest and sums the rest', async () => {
+    for (let i = 0; i < 500; i++) await tree.file(`many/big-${i}.bin`, 8192)
+    for (let i = 0; i < 3; i++) await tree.file(`many/small-${i}.bin`, 4096)
+
+    await analyzeFolder(tree.root)
+    const listing = await open(tree.at('many'))
+
+    expect(listing.items).toHaveLength(500)
+    expect(listing.items.every((item) => item.size === 8192)).toBe(true)
+    expect(listing.rest).toEqual({ count: 3, size: 12288 })
   })
 })

@@ -290,6 +290,13 @@ export interface DiskNode {
   size: number
   children?: DiskNode[]
   isFile?: boolean
+  /** What a listing left out after its biggest items. */
+  rest?: { count: number; size: number }
+}
+
+export interface DiskListing {
+  items: DiskNode[]
+  rest: { count: number; size: number }
 }
 
 export interface DriveInfo {
