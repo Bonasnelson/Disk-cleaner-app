@@ -4,6 +4,12 @@ import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path'
 import pkg from './package.json'
 
+// Windows programs are started by name (powershell.exe, cmd.exe), and the search looks in the
+// current folder first. Started from File Explorer, that folder can hold anyone's files. This
+// turns that part of the search off. It must be the first line of the built file: a package
+// (systeminformation) starts PowerShell while it loads, before any of the app's own code.
+const programSearch = "process.env.NoDefaultCurrentDirectoryInExePath = '1';"
+
 export default defineConfig({
   main: {
     plugins: [externalizeDepsPlugin()],
@@ -11,6 +17,7 @@ export default defineConfig({
       rollupOptions: {
         // Electron provides it at run time: fs without the .asar handling.
         external: ['original-fs'],
+        output: { banner: programSearch },
         input: {
           index: resolve(__dirname, 'src/main/index.ts'),
           'yara-worker': resolve(__dirname, 'src/main/workers/yara-worker.ts'),
