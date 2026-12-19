@@ -1,11 +1,11 @@
 import { BrowserWindow, ipcMain } from 'electron'
-import { readdir, stat } from 'fs/promises'
 import { execFile, spawn } from 'child_process'
 import { promisify } from 'util'
 import { join, basename, sep } from 'path'
 import { IPC } from '../../shared/channels'
 import { extname } from 'path'
 import { isAdmin } from '../services/elevation'
+import { disk } from '../guided/disk'
 import type {
   DiskNode,
   DriveInfo,
@@ -19,15 +19,32 @@ import { psUtf8, ConsoleOutputDecoder } from '../services/exec-utf8'
 const execFileAsync = promisify(execFile)
 
 const MAX_DEPTH = 3
-const FILE_TYPE_MAX_DEPTH = 4
 
 // ── Internal helpers ──
 
-async function analyzeDirectory(
-  dirPath: string,
-  depth: number,
-  mainWindow: BrowserWindow | null
-): Promise<DiskNode> {
+interface Walk {
+  /** Ids of files with several hard links that have been counted. */
+  seen: Set<string>
+  /** Paths left out because the same file was already counted under another path. */
+  repeats: Set<string>
+  /** Size of every folder walked. */
+  sizes: Map<string, number>
+  onFile?: (name: string, size: number) => void
+}
+
+const newWalk = (): Walk => ({ seen: new Set(), repeats: new Set(), sizes: new Map() })
+
+/** The room a file takes on the disk, and its id if other paths can lead to it. */
+async function fileSpace(path: string): Promise<{ size: number; id: string | null }> {
+  const info = await disk.lstat(path, { bigint: true })
+  return {
+    size: Number(info.blocks) * 512,
+    id: info.nlink > 1n ? `${info.dev}:${info.ino}` : null
+  }
+}
+
+/** Measure everything under a folder. Links are neither entered nor counted. */
+async function walk(dirPath: string, depth: number, state: Walk): Promise<DiskNode> {
   const node: DiskNode = {
     name: basename(dirPath) || dirPath,
     path: dirPath,
@@ -35,117 +52,90 @@ async function analyzeDirectory(
     children: []
   }
 
-  if (depth >= MAX_DEPTH) {
-    // Keep the returned tree shallow for the renderer, but continue measuring
-    // the complete subtree. Stopping the size scan here silently omitted every
-    // file nested below the tree depth limit.
-    node.size = await measureDirectorySize(dirPath)
-    return node
-  }
-
   try {
-    const entries = await readdir(dirPath, { withFileTypes: true })
+    const entries = await disk.readdir(dirPath, { withFileTypes: true })
 
     for (const entry of entries) {
+      if (entry.isSymbolicLink()) continue
       const fullPath = join(dirPath, entry.name)
       try {
         if (entry.isDirectory()) {
-          const child = await analyzeDirectory(fullPath, depth + 1, mainWindow)
-          node.children!.push(child)
+          const child = await walk(fullPath, depth + 1, state)
           node.size += child.size
+          // The returned tree stays shallow; deeper folders are listed on demand.
+          if (depth < MAX_DEPTH) node.children!.push(child)
         } else {
-          const s = await stat(fullPath)
-          node.size += s.size
+          const { size, id } = await fileSpace(fullPath)
+          if (id && state.seen.has(id)) {
+            state.repeats.add(fullPath)
+            continue
+          }
+          if (id) state.seen.add(id)
+          node.size += size
+          state.onFile?.(entry.name, size)
         }
       } catch {
         // Skip inaccessible
       }
     }
-
-    if (depth === 0 && mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send(IPC.SCAN_PROGRESS, {
-        phase: 'scanning',
-        category: 'disk',
-        currentPath: dirPath,
-        progress: 50,
-        itemsFound: node.children!.length,
-        sizeFound: node.size
-      })
-    }
   } catch {
     // Inaccessible directory
   }
 
-  node.children?.sort((a, b) => b.size - a.size)
+  state.sizes.set(dirPath, node.size)
+  node.children!.sort((a, b) => b.size - a.size)
   return node
 }
 
-async function collectFileTypes(
-  dirPath: string,
-  depth: number,
-  extMap: Map<string, { size: number; count: number }>,
-  mainWindow: BrowserWindow | null
-): Promise<void> {
-  if (depth >= FILE_TYPE_MAX_DEPTH) return
-  try {
-    const entries = await readdir(dirPath, { withFileTypes: true })
-    for (const entry of entries) {
-      const fullPath = join(dirPath, entry.name)
-      try {
-        if (entry.isDirectory()) {
-          await collectFileTypes(fullPath, depth + 1, extMap, mainWindow)
-        } else {
-          const s = await stat(fullPath)
-          const ext = (extname(entry.name) || '(no extension)').toLowerCase()
-          const existing = extMap.get(ext)
-          if (existing) {
-            existing.size += s.size
-            existing.count += 1
-          } else {
-            extMap.set(ext, { size: s.size, count: 1 })
-          }
-        }
-      } catch {
-        // Skip inaccessible
-      }
-    }
-    if (depth === 0 && mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send(IPC.SCAN_PROGRESS, {
-        phase: 'scanning',
-        category: 'disk-file-types',
-        currentPath: dirPath,
-        progress: 50,
-        itemsFound: extMap.size,
-        sizeFound: 0
-      })
-    }
-  } catch {
-    // Inaccessible directory
-  }
+function sendProgress(
+  mainWindow: BrowserWindow | null,
+  category: string,
+  currentPath: string,
+  itemsFound: number,
+  sizeFound: number
+): void {
+  if (!mainWindow || mainWindow.isDestroyed()) return
+  mainWindow.webContents.send(IPC.SCAN_PROGRESS, {
+    phase: 'scanning',
+    category,
+    currentPath,
+    progress: 50,
+    itemsFound,
+    sizeFound
+  })
 }
 
-async function measureDirectorySize(dirPath: string): Promise<number> {
-  let size = 0
-  try {
-    const entries = await readdir(dirPath, { withFileTypes: true })
-    for (const entry of entries) {
-      try {
-        const fullPath = join(dirPath, entry.name)
-        if (entry.isDirectory()) {
-          size += await measureDirectorySize(fullPath)
-        } else {
-          const s = await stat(fullPath)
-          // Do not count or follow directory symlinks/junctions.
-          if (!s.isDirectory()) size += s.size
-        }
-      } catch {
-        // Skip
-      }
+export async function analyzeFolder(
+  root: string,
+  mainWindow: BrowserWindow | null = null
+): Promise<DiskNode> {
+  const node = await walk(root, 0, newWalk())
+  sendProgress(mainWindow, 'disk', root, node.children!.length, node.size)
+  return node
+}
+
+export async function fileTypesUnder(
+  root: string,
+  mainWindow: BrowserWindow | null = null
+): Promise<FileTypeInfo[]> {
+  const extMap = new Map<string, { size: number; count: number }>()
+  const state = newWalk()
+  state.onFile = (name, size) => {
+    const ext = (extname(name) || '(no extension)').toLowerCase()
+    const existing = extMap.get(ext)
+    if (existing) {
+      existing.size += size
+      existing.count += 1
+    } else {
+      extMap.set(ext, { size, count: 1 })
     }
-  } catch {
-    // Skip
   }
-  return size
+  await walk(root, 0, state)
+  sendProgress(mainWindow, 'disk-file-types', root, extMap.size, 0)
+
+  return [...extMap.entries()]
+    .map(([extension, data]) => ({ extension, totalSize: data.size, fileCount: data.count }))
+    .sort((a, b) => b.totalSize - a.totalSize)
 }
 
 // ── Exported core logic ──
@@ -223,23 +213,22 @@ function resolveRootPath(drive: string): string | null {
   return null
 }
 
-export async function analyzeDisk(drive: string): Promise<DiskNode> {
+export async function analyzeDisk(
+  drive: string,
+  mainWindow: BrowserWindow | null = null
+): Promise<DiskNode> {
   const rootPath = resolveRootPath(drive)
   if (!rootPath) return { name: '', path: '', size: 0, children: [] }
-  return analyzeDirectory(rootPath, 0, null)
+  return analyzeFolder(rootPath, mainWindow)
 }
 
-export async function getFileTypes(drive: string): Promise<FileTypeInfo[]> {
+export async function getFileTypes(
+  drive: string,
+  mainWindow: BrowserWindow | null = null
+): Promise<FileTypeInfo[]> {
   const rootPath = resolveRootPath(drive)
   if (!rootPath) return []
-  const extMap = new Map<string, { size: number; count: number }>()
-  await collectFileTypes(rootPath, 0, extMap, null)
-  const results: FileTypeInfo[] = []
-  for (const [ext, info] of extMap) {
-    results.push({ extension: ext, totalSize: info.size, fileCount: info.count })
-  }
-  results.sort((a, b) => b.totalSize - a.totalSize)
-  return results
+  return fileTypesUnder(rootPath, mainWindow)
 }
 
 // ── Disk Repair helpers (Windows SFC / DISM) ──
@@ -618,24 +607,9 @@ async function runChkdsk(drive: string, getWindow: WindowGetter): Promise<DiskRe
 export function registerDiskAnalyzerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.DISK_DRIVES, () => getDrives())
 
-  ipcMain.handle(IPC.DISK_FILE_TYPES, async (_event, drive: string): Promise<FileTypeInfo[]> => {
-    const rootPath = resolveRootPath(drive)
-    if (!rootPath) return []
-    const extMap = new Map<string, { size: number; count: number }>()
-    await collectFileTypes(rootPath, 0, extMap, getWindow())
-    const results: FileTypeInfo[] = []
-    for (const [ext, info] of extMap) {
-      results.push({ extension: ext, totalSize: info.size, fileCount: info.count })
-    }
-    results.sort((a, b) => b.totalSize - a.totalSize)
-    return results
-  })
+  ipcMain.handle(IPC.DISK_FILE_TYPES, (_event, drive: string) => getFileTypes(drive, getWindow()))
 
-  ipcMain.handle(IPC.DISK_ANALYZE, async (_event, drive: string): Promise<DiskNode> => {
-    const rootPath = resolveRootPath(drive)
-    if (!rootPath) return { name: '', path: '', size: 0, children: [] }
-    return analyzeDirectory(rootPath, 0, getWindow())
-  })
+  ipcMain.handle(IPC.DISK_ANALYZE, (_event, drive: string) => analyzeDisk(drive, getWindow()))
 
   // Disk repair
   ipcMain.handle(IPC.DISK_REPAIR_SFC, async (_event, drive: unknown): Promise<DiskRepairResult> => {

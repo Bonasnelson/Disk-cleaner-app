@@ -11,10 +11,10 @@ vi.mock('electron', () => ({
 }))
 
 const mockReaddir = vi.fn()
-const mockStat = vi.fn()
+const mockLstat = vi.fn()
 vi.mock('fs/promises', () => ({
   readdir: (...args: unknown[]) => mockReaddir(...args),
-  stat: (...args: unknown[]) => mockStat(...args)
+  lstat: (...args: unknown[]) => mockLstat(...args)
 }))
 
 const mockExecFile = vi.fn()
@@ -229,8 +229,13 @@ describe('analyzeDisk (exported)', () => {
     const content = join(game, 'Content')
     const payload = join(content, 'payload.bin')
 
-    const directory = (name: string) => ({ name, isDirectory: () => true })
-    const file = (name: string) => ({ name, isDirectory: () => false })
+    const entry = (name: string, folder: boolean) => ({
+      name,
+      isDirectory: () => folder,
+      isSymbolicLink: () => false
+    })
+    const directory = (name: string) => entry(name, true)
+    const file = (name: string) => entry(name, false)
     const entries = new Map<string, unknown[]>([
       [root, [directory('Games')]],
       [games, [directory('Publisher')]],
@@ -240,9 +245,11 @@ describe('analyzeDisk (exported)', () => {
     ])
 
     mockReaddir.mockImplementation(async (path: string) => entries.get(path) ?? [])
-    mockStat.mockImplementation(async (path: string) => ({
-      isDirectory: () => false,
-      size: path === payload ? 54_800_000_000 : 0
+    mockLstat.mockImplementation(async (path: string) => ({
+      blocks: path === payload ? 107_031_250n : 0n,
+      nlink: 1n,
+      dev: 1n,
+      ino: 1n
     }))
 
     const result = await analyzeDisk(drive)
