@@ -20,6 +20,7 @@ import {
   expandExclusions
 } from '../services/file-utils'
 import { getSettings } from '../services/settings-store'
+import { moveToRecycleBin } from '../services/recycle'
 
 let cancelled = false
 let busy = false
@@ -305,7 +306,7 @@ export function registerLargeFileFinderIpc(getWindow: WindowGetter): void {
             const fileSize = Number(s.size)
 
             if (deleteMode === 'recycle') {
-              await shell.trashItem(filePath)
+              await moveToRecycleBin(filePath)
             } else {
               await rm(filePath)
             }

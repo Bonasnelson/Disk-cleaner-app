@@ -45,6 +45,8 @@ vi.mock('electron', () => ({
   shell: { trashItem: mocks.trashItem, showItemInFolder: vi.fn() }
 }))
 vi.mock('./open-dialog', () => ({ showOpenDialog: vi.fn() }))
+const recyclable = vi.hoisted(() => vi.fn(async (_path: string) => {}))
+vi.mock('../services/recycle-limit', () => ({ assertRecyclable: recyclable }))
 vi.mock('../services/settings-store', () => ({ getSettings: () => mocks.settings }))
 
 import { registerDuplicateFinderIpc } from './duplicate-finder.ipc'
@@ -285,6 +287,15 @@ describe('duplicate finder deletion safety', () => {
   it('lists the shortest path first in each group', async () => {
     const result = await scan()
     expect(result.groups.map((g) => g.files.map((f) => f.path))).toEqual([[a, bb, ccc]])
+  })
+
+  it('keeps a duplicate the Recycle Bin cannot hold, and says why', async () => {
+    await scan()
+    recyclable.mockRejectedValueOnce(new Error('Too big for the bin.'))
+    const result = await remove([bb], 'recycle')
+    expect(result).toMatchObject({ deleted: 0, failed: 1 })
+    expect(result.errors[0].reason).toContain('Too big for the bin.')
+    expect(mocks.trashItem).not.toHaveBeenCalled()
   })
 
   it.each(['recycle', 'permanent'])('deletes verified duplicates in %s mode', async (mode) => {

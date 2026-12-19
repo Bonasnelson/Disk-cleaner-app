@@ -14,6 +14,7 @@ import type { WindowGetter } from './index'
 import { showOpenDialog } from './open-dialog'
 import { isExcluded, resolveScanRoot, expandExclusions } from '../services/file-utils'
 import { getSettings } from '../services/settings-store'
+import { moveToRecycleBin } from '../services/recycle'
 
 let cancelled = false
 
@@ -417,7 +418,7 @@ export function registerEmptyFolderCleanerIpc(getWindow: WindowGetter): void {
           }
 
           if (deleteMode === 'recycle') {
-            await shell.trashItem(folderPath)
+            await moveToRecycleBin(folderPath)
           } else {
             await rmdir(folderPath)
           }

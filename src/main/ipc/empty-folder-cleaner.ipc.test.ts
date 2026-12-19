@@ -29,6 +29,8 @@ vi.mock('fs/promises', () => ({
 }))
 vi.mock('os', () => ({ homedir: mocks.homedir }))
 vi.mock('./open-dialog', () => ({ showOpenDialog: vi.fn() }))
+const recyclable = vi.hoisted(() => vi.fn(async (_path: string) => {}))
+vi.mock('../services/recycle-limit', () => ({ assertRecyclable: recyclable }))
 vi.mock('../services/settings-store', () => ({ getSettings: () => mocks.settings }))
 import { registerEmptyFolderCleanerIpc } from './empty-folder-cleaner.ipc'
 
@@ -262,6 +264,12 @@ describe('Empty Folder Cleaner production handlers', () => {
     })
     expect(mocks.trashItem.mock.calls.map(([path]) => path)).toEqual([nested, empty])
   })
+  it('keeps a folder when the Recycle Bin would not', async () => {
+    recyclable.mockRejectedValueOnce(new Error('The bin is off.'))
+    expect(await remove([empty])).toMatchObject({ deleted: 0, failed: 1 })
+    expect(mocks.trashItem).not.toHaveBeenCalled()
+  })
+
   it('reports failures while continuing with other folders', async () => {
     mocks.trashItem.mockRejectedValueOnce(new Error('EACCES'))
     expect(await remove([empty, join(directory, 'another')])).toMatchObject({

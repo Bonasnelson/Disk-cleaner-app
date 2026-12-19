@@ -23,6 +23,7 @@ import {
   expandExclusions
 } from '../services/file-utils'
 import { getSettings } from '../services/settings-store'
+import { moveToRecycleBin } from '../services/recycle'
 
 let cancelled = false
 // Overlapping deletions could each see the other's target as the surviving copy.
@@ -695,7 +696,7 @@ export function registerDuplicateFinderIpc(getWindow: WindowGetter): void {
             }
             try {
               if (deleteMode === 'recycle') {
-                await shell.trashItem(filePath)
+                await moveToRecycleBin(filePath)
               } else {
                 await rm(filePath, { force: true })
               }

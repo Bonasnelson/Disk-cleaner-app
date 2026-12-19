@@ -23,6 +23,8 @@ vi.mock('electron', () => ({
 }))
 vi.mock('fs/promises', () => ({ readdir, lstat, rm, realpath: async (path: string) => path }))
 vi.mock('./open-dialog', () => ({ showOpenDialog: vi.fn() }))
+const recyclable = vi.hoisted(() => vi.fn(async (_path: string) => {}))
+vi.mock('../services/recycle-limit', () => ({ assertRecyclable: recyclable }))
 vi.mock('../services/settings-store', () => ({ getSettings: () => settings }))
 
 import { registerLargeFileFinderIpc } from './large-file-finder.ipc'
@@ -194,6 +196,15 @@ describe('Large File Finder scan and deletion safety', () => {
       expect(deleteFile).toHaveBeenCalledTimes(3)
     }
   )
+
+  it('keeps a file the Recycle Bin cannot hold, and says why', async () => {
+    await scan()
+    recyclable.mockRejectedValueOnce(new Error('Too big for the bin.'))
+    const result = await remove()
+    expect(result).toMatchObject({ deleted: 0, failed: 1 })
+    expect(result.errors[0].reason).toContain('Too big for the bin.')
+    expect(trashItem).not.toHaveBeenCalled()
+  })
 
   it('keeps a failed deletion available for retry', async () => {
     await scan()
