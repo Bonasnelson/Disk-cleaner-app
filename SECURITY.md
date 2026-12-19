@@ -1,39 +1,29 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-| Version | Supported |
-|---------|-----------|
-| Latest release | Yes |
-| Older versions | No |
+Tidy Drive has no published release yet. Fixes go to the `master` branch.
 
-We recommend always running the latest version of Kudu.
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+**Please do not describe the problem in a public issue.**
 
-If you discover a security vulnerability in Kudu, **please do not open a public issue.**
-
-Instead, report it privately via [GitHub Security Advisories](https://github.com/adventdevinc/kudu/security/advisories/new).
+Report it privately through [GitHub Security Advisories](https://github.com/Bonasnelson/Disk-cleaner-app/security/advisories/new). If that page is not available to you, open an issue that says only that you have a security problem to report, and wait for a private way to send the details.
 
 Please include:
 
-- A description of the vulnerability
-- Steps to reproduce
-- Potential impact
-- Suggested fix (if any)
-
-We will acknowledge your report within 48 hours and aim to release a fix as quickly as possible. You will be credited in the release notes unless you prefer otherwise.
+- what the problem is
+- the steps to reproduce it
+- what someone could do with it
+- a suggested fix, if you have one
 
 ## Scope
 
-This policy covers the Kudu desktop application and its source code. It does not cover third-party dependencies — please report those to the respective maintainers.
+This policy covers the Tidy Drive application and its source code. Report problems in third-party packages to their maintainers.
 
-## Security Design
+## How the app behaves
 
-Kudu is a system cleaner that operates with elevated permissions. We take this responsibility seriously:
-
-- **No telemetry** — Kudu does not phone home or collect any user data.
-- **No network requests** — Scans and cleaning operations are entirely local. Network access is only used for update checks and optional cloud features you explicitly enable.
-- **Open source** — Every operation is auditable. We encourage security researchers to review our code.
-- **VirusTotal scanned** — Every release binary is automatically submitted to VirusTotal and results are linked in the release notes.
-- **Signed binaries** — Windows releases are code-signed.
+- It deletes files, so a flaw that makes it delete the wrong thing counts as a security problem.
+- It starts without administrator rights and asks only when an action needs them.
+- The cloud account, telemetry and automatic updates of Kudu, the project it is based on, are switched off. Some tools, such as software and driver updates, still use the network.
+- Builds are not code-signed.
