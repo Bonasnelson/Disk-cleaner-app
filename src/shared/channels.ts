@@ -114,6 +114,14 @@ export const IPC = {
   DUPLICATES_SELECT_DIR: 'duplicates:select-dir',
   DUPLICATES_OPEN_LOCATION: 'duplicates:open-location',
 
+  // Guided Cleanup
+  GUIDED_SCAN: 'guided:scan',
+  GUIDED_CHECK: 'guided:check',
+  GUIDED_CLEAN: 'guided:clean',
+  GUIDED_CANCEL: 'guided:cancel',
+  GUIDED_PROGRESS: 'guided:progress',
+  GUIDED_OPEN_UNINSTALL: 'guided:open-uninstall',
+
   // Disk analyzer
   DISK_ANALYZE: 'disk:analyze',
   DISK_DRIVES: 'disk:drives',

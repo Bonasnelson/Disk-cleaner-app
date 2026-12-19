@@ -1,4 +1,5 @@
 import { registerDownloadsReviewIpc } from './downloads-review.ipc'
+import { registerGuidedCleanupIpc } from './guided-cleanup.ipc'
 import { registerCustomFoldersIpc } from './custom-folders.ipc'
 import { registerAppSpaceIpc } from './app-space.ipc'
 import { registerAppPrivacyIpc } from './app-privacy.ipc'
@@ -90,6 +91,7 @@ export type WindowGetter = () => BrowserWindow | null
 export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerCustomFoldersIpc(getWindow)
   registerDownloadsReviewIpc()
+  registerGuidedCleanupIpc(getWindow)
   registerAppSpaceIpc()
   registerAppPrivacyIpc()
   registerRecoveryIpc()

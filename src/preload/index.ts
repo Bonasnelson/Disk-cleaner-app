@@ -15,6 +15,13 @@ import type {
 import { contextBridge, ipcRenderer } from 'electron'
 import { IPC } from '../shared/channels'
 import type {
+  CleanupReport,
+  CleanupRequest,
+  GuidedProgress,
+  GuidedScan,
+  ItemCheck
+} from '../shared/guided-types'
+import type {
   PlatformInfo,
   ScanItem,
   ScanResult,
@@ -348,6 +355,23 @@ const api = {
   networkScan: (): Promise<NetworkItem[]> => ipcRenderer.invoke(IPC.NETWORK_SCAN),
   networkClean: (itemIds: string[]): Promise<NetworkCleanResult> =>
     ipcRenderer.invoke(IPC.NETWORK_CLEAN, itemIds),
+
+  // Guided Cleanup
+  guidedScan: (drive: string): Promise<GuidedScan | null> =>
+    ipcRenderer.invoke(IPC.GUIDED_SCAN, drive),
+  guidedCheck: (ids: string[]): Promise<ItemCheck[] | null> =>
+    ipcRenderer.invoke(IPC.GUIDED_CHECK, ids),
+  guidedClean: (request: CleanupRequest): Promise<CleanupReport> =>
+    ipcRenderer.invoke(IPC.GUIDED_CLEAN, request),
+  guidedCancel: (): Promise<void> => ipcRenderer.invoke(IPC.GUIDED_CANCEL),
+  guidedOpenUninstall: (): Promise<void> => ipcRenderer.invoke(IPC.GUIDED_OPEN_UNINSTALL),
+  onGuidedProgress: (callback: (data: GuidedProgress) => void) => {
+    const handler = (_event: Electron.IpcRendererEvent, data: GuidedProgress) => callback(data)
+    ipcRenderer.on(IPC.GUIDED_PROGRESS, handler)
+    return () => {
+      ipcRenderer.removeListener(IPC.GUIDED_PROGRESS, handler)
+    }
+  },
 
   // Disk analyzer
   diskAnalyze: (driveLetter: string): Promise<DiskNode> =>
