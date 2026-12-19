@@ -172,6 +172,12 @@ describe.skipIf(process.platform !== 'win32')('pre-delete checks', () => {
     expect(report.failures).toEqual([])
   }, 30_000)
 
+  it('is not put off by a path too long for Windows to look up', async () => {
+    await add(path.join('a'.repeat(100), 'b'.repeat(100), 'c'.repeat(60), 'deep.bin'))
+    const report = await checkItem({ path: folder }, facts({ findLocks: queryFileBlockers }))
+    expect(report.failures).toEqual([])
+  }, 30_000)
+
   it('refuses everything it could not check', async () => {
     expect(await failed({ running: null })).toEqual(['not-checked'])
     expect(await failed({ references: null })).toEqual(['not-checked'])

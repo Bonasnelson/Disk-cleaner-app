@@ -9,6 +9,8 @@ export default defineConfig({
     plugins: [externalizeDepsPlugin()],
     build: {
       rollupOptions: {
+        // Electron provides it at run time: fs without the .asar handling.
+        external: ['original-fs'],
         input: {
           index: resolve(__dirname, 'src/main/index.ts'),
           'yara-worker': resolve(__dirname, 'src/main/workers/yara-worker.ts'),

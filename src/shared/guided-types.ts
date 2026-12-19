@@ -49,3 +49,68 @@ export interface GuidedScan {
   /** Parts that could not be worked out, so nothing from them is listed. */
   unavailable: Array<GuidedCategory | 'antivirus'>
 }
+
+export type SecretKind = 'bookmarks' | 'keys' | 'saved passwords'
+
+export type CheckId =
+  | 'protected'
+  | 'link'
+  | 'in-use'
+  | 'locked'
+  | 'referenced'
+  | 'unsaved-work'
+  | 'database'
+  | 'documents'
+  | 'excluded'
+  | 'unreadable'
+  | 'not-checked'
+
+export interface CheckFailure {
+  check: CheckId
+  detail: string
+}
+
+/** The pre-delete checks on one picked row, shown before the user confirms. */
+export interface ItemCheck {
+  id: string
+  failures: CheckFailure[]
+  /** What would be lost for good; each such row is confirmed on its own. */
+  holds: SecretKind[]
+}
+
+export interface CleanupRequest {
+  ids: string[]
+  /** Rows whose saved passwords, bookmarks or keys the user agreed to lose. */
+  confirmed: string[]
+  /** Run every check and report, but delete nothing. */
+  dryRun: boolean
+}
+
+export type CleanupReason =
+  | CheckId
+  | 'not-listed'
+  | 'information-only'
+  | 'needs-confirmation'
+  | 'changed'
+  | 'needs-admin'
+  | 'could-not-delete'
+  | 'cancelled'
+
+export interface ItemOutcome {
+  id: string
+  outcome: 'removed' | 'would-remove' | 'partial' | 'skipped' | 'failed'
+  reason?: CleanupReason
+  /** The program, setting or file behind the reason. */
+  detail?: string
+  removedBytes: number
+}
+
+export interface CleanupReport {
+  dryRun: boolean
+  outcomes: ItemOutcome[]
+  /** Null when Windows would not say. */
+  freeBefore: number | null
+  freeAfter: number | null
+  /** Bytes still listed, by what it would take to free them. */
+  stillReclaimable: { notPicked: number; needsAdmin: number; inUse: number; other: number }
+}

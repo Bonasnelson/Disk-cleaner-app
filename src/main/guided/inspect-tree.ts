@@ -1,9 +1,8 @@
 import type { Stats } from 'fs'
-import { lstat, readdir } from 'fs/promises'
 import { basename, join } from 'path'
+import type { SecretKind } from '../../shared/guided-types'
 import { isExcluded } from '../services/file-utils'
-
-export type SecretKind = 'bookmarks' | 'keys' | 'saved passwords'
+import { disk } from './disk'
 
 export interface TreeReport {
   size: number
@@ -69,7 +68,7 @@ export async function inspectTree(
 
   const inspect = async (path: string, folders: string[]): Promise<void> => {
     try {
-      const info = await lstat(path)
+      const info = await disk.lstat(path)
       if (info.isSymbolicLink()) report.link ??= path
       else if (info.isDirectory()) folders.push(path)
       else addFile(path, info)
@@ -85,7 +84,7 @@ export async function inspectTree(
     const folder = queue[index]
     let names: string[]
     try {
-      names = (await readdir(folder, { withFileTypes: true })).map((entry) => entry.name)
+      names = (await disk.readdir(folder, { withFileTypes: true })).map((entry) => entry.name)
     } catch {
       report.unreadable ??= folder
       continue

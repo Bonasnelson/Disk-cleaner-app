@@ -1,27 +1,12 @@
 import { lstat } from 'fs/promises'
 import { dirname, resolve, win32 } from 'path'
+import type { CheckFailure, CheckId, SecretKind } from '../../shared/guided-types'
 import type { CleanerBlocker } from '../../shared/types'
 import { isExcluded } from '../services/file-utils'
-import { inspectTree, type SecretKind, type TreeReport } from './inspect-tree'
+import { inspectTree, type TreeReport } from './inspect-tree'
 import { isWithin, protectedReason, type ProtectedFolders } from './protected-paths'
 
-export type CheckId =
-  | 'protected'
-  | 'link'
-  | 'in-use'
-  | 'locked'
-  | 'referenced'
-  | 'unsaved-work'
-  | 'database'
-  | 'documents'
-  | 'excluded'
-  | 'unreadable'
-  | 'not-checked'
-
-export interface CheckFailure {
-  check: CheckId
-  detail: string
-}
+export type { CheckFailure, CheckId }
 
 /** Somewhere a folder path can be written down: a command line, a variable, a setting. */
 export interface Reference {
@@ -141,7 +126,12 @@ function useFailures(path: string, facts: SystemFacts): CheckFailure[] {
   })
 }
 
-async function lockFailures(files: string[], facts: SystemFacts): Promise<CheckFailure[]> {
+// Restart Manager refuses a path past Windows' old length limit and then answers for
+// none of them. Removal still finds a held file of any length before it deletes.
+const LONGEST_LOOKUP_PATH = 259
+
+async function lockFailures(candidates: string[], facts: SystemFacts): Promise<CheckFailure[]> {
+  const files = candidates.filter((file) => file.length <= LONGEST_LOOKUP_PATH)
   if (files.length === 0) return []
   try {
     const blockers = await facts.findLocks(files)
