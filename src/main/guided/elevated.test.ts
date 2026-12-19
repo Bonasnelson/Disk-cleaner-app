@@ -1,5 +1,5 @@
 import { execFile } from 'child_process'
-import { access, readdir, readFile, writeFile } from 'fs/promises'
+import { access, mkdir, readdir, readFile, rm, writeFile } from 'fs/promises'
 import { promisify } from 'util'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { GuidedItem } from '../../shared/guided-types'
@@ -151,6 +151,22 @@ describe('the elevated step', () => {
 
     expect(outcomes).toBeNull()
     expect(await readdir(tree.at('userdata'))).toEqual(['settings.json'])
+  })
+
+  it('keeps the answer when the request file cannot be removed', async () => {
+    await tree.file('one/a.bin', 10)
+    const reviewed = await row('one')
+    const found = [await row('one')]
+
+    const outcomes = await parent(async (args) => {
+      await child(found, args)
+      const { requestPath } = elevatedArguments(args)!
+      // A folder in its place: removing it as a file fails.
+      await rm(requestPath)
+      await mkdir(requestPath)
+    })([reviewed], [])
+
+    expect(outcomes).toEqual([{ id: reviewed.id, outcome: 'removed', removedBytes: 10 }])
   })
 
   it('takes no request from a file it did not name', () => {

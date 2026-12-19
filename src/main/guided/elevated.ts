@@ -59,8 +59,11 @@ export function elevateThroughWindows(options: {
     } catch {
       return null
     } finally {
-      await rm(requestPath, { force: true })
-      await rm(resultPath, { force: true })
+      // A file left behind must not cost the answer that was just read.
+      await Promise.allSettled([
+        rm(requestPath, { force: true }),
+        rm(resultPath, { force: true })
+      ])
     }
   }
 }
