@@ -1,5 +1,10 @@
 import type { TFunction } from 'i18next'
-import { ScheduleOptions, ScheduleScope } from '@/components/schedules/ScheduleOptions'
+import {
+  GuidedScheduleFields,
+  ScheduleOptions,
+  ScheduleScope
+} from '@/components/schedules/ScheduleOptions'
+import { DEFAULT_GUIDED_SCHEDULE } from '@shared/guided-types'
 import {
   scheduleDefinition,
   validateScheduleConditions,
@@ -23,6 +28,7 @@ import {
   Globe,
   AppWindow,
   Gamepad2,
+  ListChecks,
   Trash,
   Monitor,
   Download,
@@ -61,9 +67,17 @@ interface TaskDef {
   group: 'cleaner' | 'maintenance'
   /** Platform feature flag — task is hidden when this feature is false */
   requiresFeature?: 'registry' | 'drivers'
+  windowsOnly?: boolean
 }
 
 const ALL_TASKS_BASE: Array<Omit<TaskDef, 'label'> & { labelKey: string }> = [
+  {
+    type: 'guided',
+    labelKey: 'tasks.guided',
+    icon: ListChecks,
+    group: 'maintenance',
+    windowsOnly: true
+  },
   { type: 'cleaner:system', labelKey: 'tasks.system', icon: Monitor, group: 'cleaner' },
   { type: 'cleaner:browsers', labelKey: 'tasks.browsers', icon: Globe, group: 'cleaner' },
   { type: 'cleaner:apps', labelKey: 'tasks.applications', icon: AppWindow, group: 'cleaner' },
@@ -99,11 +113,16 @@ function useAllTasks(): TaskDef[] {
 
 /** Filter tasks to only those available on the current platform */
 function usePlatformTasks(): TaskDef[] {
-  const { features } = usePlatform()
+  const { features, platform } = usePlatform()
   const allTasks = useAllTasks()
   return useMemo(
-    () => allTasks.filter((task) => !task.requiresFeature || features[task.requiresFeature]),
-    [allTasks, features]
+    () =>
+      allTasks.filter(
+        (task) =>
+          (!task.windowsOnly || platform === 'win32') &&
+          (!task.requiresFeature || features[task.requiresFeature])
+      ),
+    [allTasks, features, platform]
   )
 }
 
@@ -800,6 +819,11 @@ function ScheduleDialog({
     initial.cleanerSubcategories ?? {}
   )
 
+  const [guided, setGuided] = useState(initial.guided ?? DEFAULT_GUIDED_SCHEDULE)
+  const hasGuided = tasks.includes('guided')
+  const validLimit =
+    Number.isInteger(guided.limitGB) && guided.limitGB >= 1 && guided.limitGB <= 10000
+
   const toggleTask = (type: ScheduleTaskType) => {
     setTasks((prev) => (prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]))
   }
@@ -809,7 +833,10 @@ function ScheduleDialog({
   const deselectAll = () => setTasks([])
 
   const canSave =
-    name.trim().length > 0 && tasks.length > 0 && validateScheduleConditions(conditions)
+    name.trim().length > 0 &&
+    tasks.length > 0 &&
+    validateScheduleConditions(conditions) &&
+    (!hasGuided || validLimit)
 
   const handleSubmit = () => {
     if (!canSave) return
@@ -825,6 +852,7 @@ function ScheduleDialog({
       conditions,
       missedRun,
       cleanerSubcategories: scope,
+      guided: hasGuided ? guided : undefined,
       autoApply,
       lastRunAt: (initial as ScheduleEntry).lastRunAt ?? null,
       lastRunStatus: (initial as ScheduleEntry).lastRunStatus ?? 'never',
@@ -1068,6 +1096,10 @@ function ScheduleDialog({
             </div>
           </div>
         </div>
+
+        {hasGuided && (
+          <GuidedScheduleFields value={guided} onChange={setGuided} autoApply={autoApply} />
+        )}
 
         <ScheduleOptions
           conditions={conditions}

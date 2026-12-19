@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ScheduleConditions } from '@shared/schedule-policy'
 import type { ScheduleEntry, ScheduleTaskType, ScanResult } from '@shared/types'
+import { SCHEDULABLE_CATEGORIES, type GuidedScheduleOptions } from '@shared/guided-types'
 import { useScanStore } from '@/stores/scan-store'
 import { ScanStatus } from '@shared/enums'
 
@@ -137,6 +138,57 @@ export function ScheduleOptions({
         </label>
       </fieldset>
     </details>
+  )
+}
+
+export function GuidedScheduleFields({
+  value,
+  onChange,
+  autoApply
+}: {
+  value: GuidedScheduleOptions
+  onChange: (value: GuidedScheduleOptions) => void
+  autoApply: boolean
+}) {
+  const { t } = useTranslation(['schedules', 'guidedCleanup'])
+  return (
+    <fieldset className="feature-layout mb-5 space-y-3 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-subtle)] p-4 text-[13px]">
+      <legend className="sr-only">{t('tasks.guided')}</legend>
+      <p className="font-semibold">{t('tasks.guided')}</p>
+      <label className="block">
+        {t('guided.limit')}
+        <input
+          className="feature-field mt-1 w-full"
+          type="number"
+          min={1}
+          max={10000}
+          step={1}
+          value={value.limitGB || ''}
+          onChange={(e) => onChange({ ...value, limitGB: Number(e.target.value) })}
+        />
+      </label>
+      <p>{t('guided.approve')}</p>
+      {SCHEDULABLE_CATEGORIES.map((category) => (
+        <label className="flex items-center gap-2" key={category}>
+          <input
+            type="checkbox"
+            checked={value.categories.includes(category)}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                categories: e.target.checked
+                  ? [...value.categories, category]
+                  : value.categories.filter((c) => c !== category)
+              })
+            }
+          />
+          {t(`guidedCleanup:categories.${category}`)}
+        </label>
+      ))}
+      <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+        {t(autoApply ? 'guided.deletes' : 'guided.notifyOnly')}
+      </p>
+    </fieldset>
   )
 }
 

@@ -37,6 +37,12 @@
     "customLabel": "Custom",
     "customDescription": "Start from scratch with a blank schedule"
   },
+  "guided": {
+    "limit": "Tell me when more than this many GB can be freed",
+    "approve": "May be deleted without asking, when Auto-apply is on:",
+    "deletes": "Only items rated safe in the ticked kinds are deleted. Everything else waits for you in Guided Cleanup.",
+    "notifyOnly": "Auto-apply is off, so nothing is deleted."
+  },
   "dialog": {
     "editTitle": "Edit Schedule",
     "newTitle": "New Schedule",
@@ -69,6 +75,7 @@
     "databases": "Databases",
     "registryFixes": "Registry Fixes",
     "driverUpdates": "Driver Updates",
+    "guided": "Guided Cleanup",
     "softwareUpdates": "Software Updates"
   },
   "dayNames": {

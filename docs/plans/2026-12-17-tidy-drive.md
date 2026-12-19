@@ -69,10 +69,11 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
   - Test: nothing preselected; bulk selection skips password folders; each of those is confirmed separately.
   - Verify: run the whole flow on the made-up tree, dark and light.
   - Done: flow run in the app on `scripts/made-up-guided-tree.mjs` trees, dark and light: nothing preselected, password folder left until ticked, junction target kept, held file skipped then removed by retry. Two fixes found there: a trial run counted its rows as skipped, and it cleared the picks. `npm run check`: exit 0, 249 files, 4161 passed, 3 skipped, 0 lint errors.
-- [ ] 9. Scheduled scan
+- [x] 9. Scheduled scan
   - `scheduler.ts`: guided scan task, reclaimable-size limit, approved categories, notification. No elevation.
   - Test: deletes only approved "safe" items; nothing without approval.
   - Verify: `npx vitest run`.
+  - Done: `npm run check` -> exit 0, all 249 test files passed; a schedule run on the made-up tree deleted 2 approved cache files and nothing else.
 - [ ] 10. Acceptance and Phase 3 proposal
   - `npm run check`, installer and portable build, each spec criterion checked. A scan-only run on this PC, sizes compared with an independent measurement (within 5%).
   - `docs/cloud-replacements.md`: costed options for each cloud feature. Nothing in it gets built without approval.
