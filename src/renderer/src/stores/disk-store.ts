@@ -4,7 +4,8 @@ import type {
   DriveInfo,
   FileTypeInfo,
   DiskRepairProgress,
-  DiskRepairResult
+  DiskRepairResult,
+  DiskTrashResult
 } from '@shared/types'
 
 interface DiskState {
@@ -13,6 +14,7 @@ interface DiskState {
   loadDrives: () => Promise<void>
   analyze: () => Promise<void>
   openFolder: (node: DiskNode) => Promise<void>
+  trash: (node: DiskNode) => Promise<DiskTrashResult>
   scanFileTypes: () => Promise<void>
   selectedDrive: string
   data: DiskNode | null
@@ -45,6 +47,23 @@ interface DiskState {
   setDismResult: (result: DiskRepairResult | null) => void
   setChkdskResult: (result: DiskRepairResult | null) => void
   reset: () => void
+}
+
+const isUnder = (path: string, folder: string): boolean =>
+  path.startsWith(folder.endsWith('\\') ? folder : folder + '\\')
+
+/** A folder as it is once `removed` has left it or something under it. */
+function without(folder: DiskNode, removed: DiskNode): DiskNode {
+  if (!isUnder(removed.path, folder.path)) return folder
+  return {
+    ...folder,
+    size: folder.size - removed.size,
+    children: folder.children
+      ?.filter((child) => child.path !== removed.path)
+      .map((child) =>
+        isUnder(removed.path, child.path) ? { ...child, size: child.size - removed.size } : child
+      )
+  }
 }
 
 export const useDiskStore = create<DiskState>((set, get) => ({
@@ -81,6 +100,16 @@ export const useDiskStore = create<DiskState>((set, get) => ({
     // Another click or a new analysis may have changed the view while this was listed.
     if (get().breadcrumb.at(-1) !== from) return
     set((s) => ({ breadcrumb: [...s.breadcrumb, { ...node, children: items, rest }] }))
+  },
+  trash: async (node) => {
+    const result = await window.kudu.diskTrash(node.path)
+    if (result.ok) {
+      set((s) => ({
+        breadcrumb: s.breadcrumb.map((folder) => without(folder, node)),
+        fileTypes: []
+      }))
+    }
+    return result
   },
   scanFileTypes: async () => {
     if (get().analyzing || get().fileTypesLoading || get().drivesLoading) return

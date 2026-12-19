@@ -108,6 +108,38 @@ describe('disk request lifecycle', () => {
     expect(useDiskStore.getState().breadcrumb[1].children).toEqual([save])
   })
 
+  it('takes a removed item out of the open view and the sizes above it', async () => {
+    const save: DiskNode = { name: 'save.bin', path: 'C:\\Games\\save.bin', size: 8, isFile: true }
+    const games: DiskNode = { name: 'Games', path: 'C:\\Games', size: 8, children: [] }
+    // A folder whose name only begins like the one above it keeps its size.
+    const other: DiskNode = { name: 'Game', path: 'C:\\Game', size: 3, children: [] }
+    const root: DiskNode = { name: 'C:\\', path: 'C:\\', size: 11, children: [games, other] }
+    const diskTrash = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, reason: 'locked' })
+      .mockResolvedValue({ ok: true })
+    vi.stubGlobal('window', { kudu: { diskTrash } })
+    useDiskStore.setState({
+      data: root,
+      breadcrumb: [root, { ...games, children: [save] }],
+      fileTypes: [{ extension: '.bin', totalSize: 8, fileCount: 1 }]
+    })
+
+    expect(await useDiskStore.getState().trash(save)).toEqual({ ok: false, reason: 'locked' })
+    expect(useDiskStore.getState().breadcrumb[1].children).toEqual([save])
+
+    expect(await useDiskStore.getState().trash(save)).toEqual({ ok: true })
+    const [top, open] = useDiskStore.getState().breadcrumb
+    expect([open.size, open.children]).toEqual([0, []])
+    expect(top.size).toBe(3)
+    expect(top.children?.map((n) => [n.name, n.size])).toEqual([
+      ['Games', 0],
+      ['Game', 3]
+    ])
+    // The file types counted the removed file, so they are read again.
+    expect(useDiskStore.getState().fileTypes).toEqual([])
+  })
+
   it.each(['analyze', 'scanFileTypes'] as const)(
     '%s exits on rejection and can run again',
     async (action) => {

@@ -1,10 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HardDrive, ArrowUp, Folder, File, RefreshCw, FileType2 } from 'lucide-react'
+import {
+  HardDrive,
+  ArrowUp,
+  Folder,
+  File,
+  RefreshCw,
+  FileType2,
+  FolderOpen,
+  Trash2,
+  Settings
+} from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { ErrorAlert } from '@/components/shared/ErrorAlert'
+import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { DiskActivity } from '@/components/shared/DiskActivity'
 import { cn, formatBytes } from '@/lib/utils'
 import { useDiskStore } from '@/stores/disk-store'
@@ -161,6 +172,8 @@ export function DiskAnalyzerPage() {
   const fileTypesLoading = useDiskStore((s) => s.fileTypesLoading)
   const store = useDiskStore()
   const [viewMode, setViewMode] = useState<ViewMode>('folders')
+  const [toRemove, setToRemove] = useState<DiskNode | null>(null)
+  const [removing, setRemoving] = useState<DiskNode | null>(null)
 
   useEffect(() => {
     if (drives.length === 0) {
@@ -233,6 +246,32 @@ export function DiskAnalyzerPage() {
     })
   }
 
+  const handleRemove = async () => {
+    const node = toRemove
+    setToRemove(null)
+    if (!node || removing) return
+    setRemoving(node)
+    store.setError(null)
+    try {
+      const result = await store.trash(node)
+      if (result.ok) {
+        toast.success(t('movedToBin', { name: node.name }), { description: t('binSpaceNote') })
+        return
+      }
+      const reason = t(
+        [`trashReasons.${result.reason}`, `guidedCleanup:reasons.${result.reason}`],
+        ''
+      )
+      const why = result.detail ? `${reason} (${result.detail})` : reason
+      store.setError(`${t('notRemoved', { name: node.name })} ${why}`)
+    } catch (err) {
+      console.error('Could not move to the Recycle Bin:', err)
+      store.setError(`${t('notRemoved', { name: node.name })} ${t('trashReasons.failed')}`)
+    } finally {
+      setRemoving(null)
+    }
+  }
+
   return (
     <div className="animate-fade-in">
       <PageHeader
@@ -240,6 +279,20 @@ export function DiskAnalyzerPage() {
         description={t('pageDescription')}
         action={
           <div className="flex items-center gap-2.5">
+            {isWin && (
+              <button
+                type="button"
+                onClick={() => void window.kudu.diskOpenStorageSettings()}
+                className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium"
+                style={{
+                  border: '1px solid var(--border-medium)',
+                  color: 'var(--text-secondary)'
+                }}
+              >
+                <Settings className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                {t('storageSettingsButton')}
+              </button>
+            )}
             <select
               disabled={drivesLoading || analyzing || fileTypesLoading}
               aria-label={t('emptyStateDescription')}
@@ -312,6 +365,21 @@ export function DiskAnalyzerPage() {
           className="mb-5"
         />
       )}
+
+      {removing && (
+        <DiskActivity label={t('movingToBin', { name: removing.name })} className="mb-5" />
+      )}
+
+      <ConfirmDialog
+        open={!!toRemove}
+        onConfirm={() => void handleRemove()}
+        onCancel={() => setToRemove(null)}
+        title={t('confirmTrashTitle', { name: toRemove?.name })}
+        description={t('confirmTrashDescription', { size: formatBytes(toRemove?.size ?? 0) })}
+        details={toRemove?.path}
+        confirmLabel={t('moveToBin')}
+        variant="warning"
+      />
 
       {/* View mode toggle */}
       <div
@@ -449,6 +517,7 @@ export function DiskAnalyzerPage() {
                     <div className="flex-1">{t('folderTableHeaderName')}</div>
                     <div className="w-28 text-right">{t('folderTableHeaderSize')}</div>
                     <div className="w-44">{t('folderTableHeaderUsage')}</div>
+                    {isWin && <div className="w-16" />}
                   </div>
                   <div>
                     {[...currentNode.children]
@@ -457,53 +526,83 @@ export function DiskAnalyzerPage() {
                         const percent =
                           currentNode.size > 0 ? (child.size / currentNode.size) * 100 : 0
                         return (
-                          <button
+                          <div
                             key={child.path}
-                            onClick={() => drillDown(child)}
-                            className="flex w-full items-center gap-4 px-5 py-3 text-left transition-colors hover:bg-white/2"
+                            className="flex items-center transition-colors hover:bg-white/2"
                             style={{ borderBottom: '1px solid var(--bg-subtle)' }}
                           >
-                            <div className="flex flex-1 items-center gap-2.5 min-w-0">
-                              {!child.isFile ? (
-                                <Folder
-                                  className="h-4 w-4 shrink-0 text-amber-500"
-                                  strokeWidth={1.8}
-                                />
-                              ) : (
-                                <File
-                                  className="h-4 w-4 shrink-0"
-                                  style={{ color: 'var(--text-muted)' }}
-                                  strokeWidth={1.8}
-                                />
-                              )}
-                              <span className="truncate text-[13px] text-zinc-300">
-                                {child.name}
-                              </span>
-                            </div>
-                            <span
-                              className="w-28 text-right font-mono text-[12px]"
-                              style={{ color: 'var(--text-secondary)' }}
+                            <button
+                              type="button"
+                              onClick={() => drillDown(child)}
+                              className="flex min-w-0 flex-1 items-center gap-4 px-5 py-3 text-left"
                             >
-                              {formatBytes(child.size)}
-                            </span>
-                            <div className="w-44 flex items-center gap-2.5">
-                              <div
-                                className="flex-1 h-[5px] rounded-full"
-                                style={{ background: 'var(--bg-subtle-2)' }}
-                              >
-                                <div
-                                  className="h-full rounded-full"
-                                  style={{ width: `${percent}%`, background: 'var(--accent)' }}
-                                />
+                              <div className="flex flex-1 items-center gap-2.5 min-w-0">
+                                {!child.isFile ? (
+                                  <Folder
+                                    className="h-4 w-4 shrink-0 text-amber-500"
+                                    strokeWidth={1.8}
+                                  />
+                                ) : (
+                                  <File
+                                    className="h-4 w-4 shrink-0"
+                                    style={{ color: 'var(--text-muted)' }}
+                                    strokeWidth={1.8}
+                                  />
+                                )}
+                                <span className="truncate text-[13px] text-zinc-300">
+                                  {child.name}
+                                </span>
                               </div>
                               <span
-                                className="w-10 text-right font-mono text-[11px]"
-                                style={{ color: 'var(--text-muted)' }}
+                                className="w-28 text-right font-mono text-[12px]"
+                                style={{ color: 'var(--text-secondary)' }}
                               >
-                                {percent.toFixed(0)}%
+                                {formatBytes(child.size)}
                               </span>
-                            </div>
-                          </button>
+                              <div className="w-44 flex items-center gap-2.5">
+                                <div
+                                  className="flex-1 h-[5px] rounded-full"
+                                  style={{ background: 'var(--bg-subtle-2)' }}
+                                >
+                                  <div
+                                    className="h-full rounded-full"
+                                    style={{ width: `${percent}%`, background: 'var(--accent)' }}
+                                  />
+                                </div>
+                                <span
+                                  className="w-10 text-right font-mono text-[11px]"
+                                  style={{ color: 'var(--text-muted)' }}
+                                >
+                                  {percent.toFixed(0)}%
+                                </span>
+                              </div>
+                            </button>
+                            {isWin && (
+                              <div className="flex w-16 shrink-0 items-center gap-1 mr-5">
+                                <button
+                                  type="button"
+                                  onClick={() => void window.kudu.diskOpen(child.path)}
+                                  className="rounded-md p-1.5 hover:bg-white/5"
+                                  style={{ color: 'var(--text-muted)' }}
+                                  aria-label={t('showInExplorerLabel', { name: child.name })}
+                                  title={t('showInExplorer')}
+                                >
+                                  <FolderOpen className="h-4 w-4" strokeWidth={1.8} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setToRemove(child)}
+                                  disabled={!!removing}
+                                  className="rounded-md p-1.5 hover:bg-white/5 disabled:opacity-40"
+                                  style={{ color: 'var(--text-muted)' }}
+                                  aria-label={t('moveToBinLabel', { name: child.name })}
+                                  title={t('moveToBin')}
+                                >
+                                  <Trash2 className="h-4 w-4" strokeWidth={1.8} />
+                                </button>
+                              </div>
+                            )}
+                          </div>
                         )
                       })}
                     {!!currentNode.rest?.count && (
@@ -518,13 +617,11 @@ export function DiskAnalyzerPage() {
                           {formatBytes(currentNode.rest.size)}
                         </span>
                         <span className="w-44" />
+                        {isWin && <span className="w-16" />}
                       </div>
                     )}
                     {currentNode.children.length === 0 && (
-                      <p
-                        className="px-5 py-4 text-[13px]"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
+                      <p className="px-5 py-4 text-[13px]" style={{ color: 'var(--text-muted)' }}>
                         {t('folderEmpty')}
                       </p>
                     )}
