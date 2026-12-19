@@ -1,3 +1,5 @@
+import type { ScheduleWaitingReason } from './schedule-policy'
+
 export type GuidedCategory =
   | 'updates'
   | 'developer'
@@ -122,3 +124,28 @@ export interface CleanupReport {
   /** Bytes still listed, by what it would take to free them. */
   stillReclaimable: { notPicked: number; needsAdmin: number; inUse: number; other: number }
 }
+
+/** The kinds with rows rated safe, so the only ones a schedule may be allowed to delete. */
+export const SCHEDULABLE_CATEGORIES: GuidedCategory[] = ['caches', 'developer', 'updates']
+
+export interface GuidedScheduleOptions {
+  /** Tell the user when more than this can still be freed. */
+  limitGB: number
+  /** The kinds the user agreed may be deleted while nobody is watching. */
+  categories: GuidedCategory[]
+}
+
+export const DEFAULT_GUIDED_SCHEDULE: GuidedScheduleOptions = { limitGB: 5, categories: [] }
+
+export interface ScheduledCleanup {
+  /** Rows that could be freed, and their size. */
+  found: number
+  size: number
+  /** Rows approved for deletion, and how many of them went. */
+  picked: number
+  removed: number
+  freedBytes: number
+}
+
+export type GuidedScheduleStep =
+  { allowed: false; reason: ScheduleWaitingReason } | ({ allowed: true } & ScheduledCleanup)

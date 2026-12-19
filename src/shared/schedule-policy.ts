@@ -177,6 +177,7 @@ export function scheduleDefinition(entry: ScheduleEntry): string {
     entry.autoApply,
     entry.conditions,
     entry.cleanerSubcategories,
+    entry.guided,
     entry.frequency,
     entry.day,
     entry.hour,

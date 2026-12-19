@@ -791,6 +791,7 @@ export type ScheduleTaskType =
   | 'drivers'
   | 'software-update'
   | 'cve-scan'
+  | 'guided'
 
 export type ScheduleRunStatus = 'success' | 'partial' | 'failed' | 'never' | 'skipped'
 
@@ -809,6 +810,8 @@ export interface ScheduleEntry {
   hour: number
   /** Minute of the hour (0-59). Defaults to 0 for backward compatibility. */
   minute?: number
+  /** Settings for the 'guided' task. */
+  guided?: import('./guided-types').GuidedScheduleOptions
   tasks: ScheduleTaskType[]
   autoApply: boolean
   lastRunAt: string | null

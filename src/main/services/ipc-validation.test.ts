@@ -319,6 +319,44 @@ describe('validateSettingsPartial', () => {
     expect(validateSettingsPartial(valid)).toEqual(valid)
   })
 
+  describe('a scheduled Guided Cleanup', () => {
+    const withGuided = (guided: unknown) => ({
+      schedules: [
+        {
+          id: 'x',
+          name: 'X',
+          enabled: true,
+          frequency: 'daily',
+          day: 0,
+          hour: 9,
+          tasks: ['guided'],
+          guided,
+          autoApply: true,
+          lastRunAt: null,
+          lastRunStatus: 'never',
+          createdAt: '2025-01-01T00:00:00Z'
+        }
+      ]
+    })
+
+    it('accepts a limit and the kinds that may be deleted', () => {
+      const input = withGuided({ limitGB: 5, categories: ['caches', 'developer', 'updates'] })
+      expect(validateSettingsPartial(input)).toEqual(input)
+    })
+
+    it.each([
+      ['a kind that is never safe', { limitGB: 5, categories: ['leftovers'] }],
+      ['an unknown kind', { limitGB: 5, categories: ['everything'] }],
+      ['no list of kinds', { limitGB: 5 }],
+      ['a limit of zero', { limitGB: 0, categories: [] }],
+      ['a fraction', { limitGB: 1.5, categories: [] }],
+      ['a huge limit', { limitGB: 100000, categories: [] }],
+      ['no settings at all', null]
+    ])('rejects %s', (_name, guided) => {
+      expect(validateSettingsPartial(withGuided(guided))).toBeNull()
+    })
+  })
+
   it('rejects schedules with invalid task types', () => {
     expect(
       validateSettingsPartial({

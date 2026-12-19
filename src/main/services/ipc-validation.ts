@@ -1,3 +1,4 @@
+import { SCHEDULABLE_CATEGORIES } from '../../shared/guided-types'
 import { validateScheduleConditions } from '../../shared/schedule-policy'
 /**
  * Runtime validation helpers for IPC inputs from the renderer process.
@@ -8,6 +9,19 @@ import { app } from 'electron'
 import { isAbsolute } from 'path'
 import type { ScanHistoryEntry } from '../../shared/types'
 import type { DeletionQuery } from './deletion-log-store'
+
+/** A scheduled run deletes unwatched, so only kinds that can be rated safe are accepted. */
+function validGuidedSchedule(value: unknown): boolean {
+  const guided = value as { limitGB?: unknown; categories?: unknown } | null
+  return (
+    !!guided &&
+    Number.isInteger(guided.limitGB) &&
+    Number(guided.limitGB) >= 1 &&
+    Number(guided.limitGB) <= 10000 &&
+    Array.isArray(guided.categories) &&
+    guided.categories.every((category) => SCHEDULABLE_CATEGORIES.includes(category))
+  )
+}
 
 /** Validate that a partial settings object only contains expected keys and safe values */
 export function validateSettingsPartial(input: unknown): Record<string, unknown> | null {
@@ -178,7 +192,8 @@ export function validateSettingsPartial(input: unknown): Record<string, unknown>
       'registry',
       'drivers',
       'software-update',
-      'cve-scan'
+      'cve-scan',
+      'guided'
     ])
     const validFrequencies = new Set(['daily', 'weekly', 'monthly'])
     const validStatuses = new Set(['success', 'partial', 'failed', 'never', 'skipped'])
@@ -233,6 +248,7 @@ export function validateSettingsPartial(input: unknown): Record<string, unknown>
             return null
         }
       }
+      if (e.guided !== undefined && !validGuidedSchedule(e.guided)) return null
       if (typeof e.autoApply !== 'boolean') return null
       if (e.lastRunAt !== null && (typeof e.lastRunAt !== 'string' || e.lastRunAt.length > 50))
         return null

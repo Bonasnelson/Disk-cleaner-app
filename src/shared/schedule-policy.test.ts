@@ -4,6 +4,7 @@ import {
   nextScheduleOccurrence,
   scheduleWaitingReason,
   validateScheduleConditions,
+  scheduleDefinition,
   type ScheduleEnvironment
 } from './schedule-policy'
 import type { ScheduleEntry } from './types'
@@ -69,6 +70,15 @@ describe('schedule timing', () => {
     expect(next.getHours()).toBe(9)
   })
 })
+describe('schedule definition', () => {
+  // A changed definition is what stops a queued run from acting on an older approval.
+  it('changes when what may be deleted changes', () => {
+    const before: ScheduleEntry = { ...entry, guided: { limitGB: 5, categories: [] } }
+    const after: ScheduleEntry = { ...entry, guided: { limitGB: 5, categories: ['caches'] } }
+    expect(scheduleDefinition(after)).not.toBe(scheduleDefinition(before))
+  })
+})
+
 describe('schedule conditions', () => {
   it('waits for idle, AC power, Game Mode, and low space independently', () => {
     const now = new Date('2026-09-13T12:00:00')
