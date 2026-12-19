@@ -1,7 +1,8 @@
-import type { Stats } from 'fs'
+import type { Dirent, Stats } from 'fs'
 import { basename, join } from 'path'
 import type { SecretKind } from '../../shared/guided-types'
 import { isExcluded } from '../services/file-utils'
+import { isLink } from '../services/links'
 import { disk } from './disk'
 
 export interface TreeReport {
@@ -66,10 +67,11 @@ export async function inspectTree(
     if (bucket.length < MAX_LOCK_CANDIDATES) bucket.push(path)
   }
 
-  const inspect = async (path: string, folders: string[]): Promise<void> => {
+  /** `linked` is what the folder's listing says, which lstat alone can miss. */
+  const inspect = async (path: string, folders: string[], linked: boolean): Promise<void> => {
     try {
       const info = await disk.lstat(path)
-      if (info.isSymbolicLink()) report.link ??= path
+      if (linked || info.isSymbolicLink()) report.link ??= path
       else if (info.isDirectory()) folders.push(path)
       else addFile(path, info)
     } catch {
@@ -78,21 +80,27 @@ export async function inspectTree(
   }
 
   const queue: string[] = []
-  await inspect(root, queue)
+  try {
+    await inspect(root, queue, await isLink(root))
+  } catch {
+    report.unreadable = root
+  }
   for (let index = 0; index < queue.length; index++) {
     options.signal?.throwIfAborted()
     const folder = queue[index]
-    let names: string[]
+    let entries: Dirent[]
     try {
-      names = (await disk.readdir(folder, { withFileTypes: true })).map((entry) => entry.name)
+      entries = await disk.readdir(folder, { withFileTypes: true })
     } catch {
       report.unreadable ??= folder
       continue
     }
-    for (let start = 0; start < names.length; start += BATCH) {
+    for (let start = 0; start < entries.length; start += BATCH) {
       const found: string[] = []
       await Promise.all(
-        names.slice(start, start + BATCH).map((name) => inspect(join(folder, name), found))
+        entries
+          .slice(start, start + BATCH)
+          .map((entry) => inspect(join(folder, entry.name), found, entry.isSymbolicLink()))
       )
       for (const child of found) {
         if (UNSAVED_FOLDER.test(basename(child))) report.unsaved ??= child

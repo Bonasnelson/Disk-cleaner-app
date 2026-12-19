@@ -1,8 +1,8 @@
-import { lstat } from 'fs/promises'
-import { dirname, resolve, win32 } from 'path'
+import { resolve, win32 } from 'path'
 import type { CheckFailure, CheckId, SecretKind } from '../../shared/guided-types'
 import type { CleanerBlocker } from '../../shared/types'
 import { isExcluded } from '../services/file-utils'
+import { linkAtOrAbove } from '../services/links'
 import { inspectTree, type TreeReport } from './inspect-tree'
 import { isWithin, protectedReason, type ProtectedFolders } from './protected-paths'
 
@@ -69,15 +69,12 @@ function refused(failure: CheckFailure): ItemReport {
 
 /** A junction or symlink at the item or above it would lead the delete elsewhere. */
 async function linkOnTheWay(path: string): Promise<CheckFailure | null> {
-  for (let current = path; dirname(current) !== current; current = dirname(current)) {
-    try {
-      if ((await lstat(current)).isSymbolicLink())
-        return { check: 'link', detail: `${current} is a link to another place` }
-    } catch {
-      return { check: 'not-checked', detail: `${current} could not be read` }
-    }
+  try {
+    const link = await linkAtOrAbove(path)
+    return link ? { check: 'link', detail: `${link} is a link to another place` } : null
+  } catch {
+    return { check: 'not-checked', detail: `${path} could not be read` }
   }
-  return null
 }
 
 function contentFailures(

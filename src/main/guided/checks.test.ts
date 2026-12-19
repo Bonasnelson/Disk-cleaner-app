@@ -17,7 +17,11 @@ vi.mock('fs/promises', async (importOriginal) => {
 })
 
 import { queryFileBlockers } from '../services/cleaner-blockers'
+import { LINK_FORMS, makeJunction, removeMadeUp } from '../services/made-up-links'
 import { checkItem, type SystemFacts } from './checks'
+
+// Making a junction starts Windows tools, which can be slow when the whole suite runs.
+vi.setConfig({ testTimeout: 30_000 })
 
 // Every test works on made-up files in its own temporary folder.
 describe.skipIf(process.platform !== 'win32')('pre-delete checks', () => {
@@ -34,7 +38,7 @@ describe.skipIf(process.platform !== 'win32')('pre-delete checks', () => {
 
   afterEach(async () => {
     denied.folder = ''
-    await rm(root, { recursive: true, force: true })
+    removeMadeUp(root)
   })
 
   const facts = (over: Partial<SystemFacts> = {}): SystemFacts => ({
@@ -86,6 +90,23 @@ describe.skipIf(process.platform !== 'win32')('pre-delete checks', () => {
     await symlink(folder, alias, 'junction')
     expect(await failed({}, { path: alias })).toEqual(['link'])
     expect(await failed({}, { path: path.join(alias, 'deep') })).toEqual(['link'])
+  })
+
+  it.each(LINK_FORMS)('sees a %s junction inside, as and above the item', async (form) => {
+    const target = path.join(root, 'Documents')
+    await mkdir(path.join(target, 'sub'), { recursive: true })
+    await writeFile(path.join(target, 'sub', 'keep.txt'), 'keep')
+
+    makeJunction(target, path.join(folder, 'deep', 'alias'), form)
+    const inside = await checkItem({ path: folder }, facts())
+    expect(inside.failures.map((f) => f.check)).toEqual(['link'])
+    expect(inside.size).toBe(150)
+
+    const alias = path.join(root, 'alias')
+    makeJunction(folder, alias, form)
+    expect(await failed({}, { path: alias })).toEqual(['link'])
+    expect(await failed({}, { path: path.join(alias, 'deep') })).toEqual(['link'])
+    expect(await readdir(path.join(target, 'sub'))).toEqual(['keep.txt'])
   })
 
   it('refuses a protected folder', async () => {
