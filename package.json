@@ -30,7 +30,6 @@
     "catalog": "node scripts/generate-catalog.js",
     "translate": "node scripts/translate.js",
     "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s",
-    "release": "node scripts/release.js",
     "postinstall": "patch-package --error-on-fail && install-electron && electron-rebuild -w better-sqlite3",
     "dev:ui": "vite --config ui-preview.config.ts"
   },

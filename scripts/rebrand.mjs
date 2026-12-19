@@ -45,7 +45,6 @@ const files = args.length
       'electron-builder.yml',
       'electron-builder.arm64.yml',
       'scripts/build-portable-zip.js',
-      'scripts/release-artifacts.js',
       'scripts/package-smoke-test.js',
       'scripts/cli-smoke-test.sh',
       'scripts/deb-postinstall.sh'
