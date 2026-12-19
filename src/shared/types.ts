@@ -299,6 +299,9 @@ export interface DiskListing {
   rest: { count: number; size: number }
 }
 
+/** Why Windows' Recycle Bin cannot be trusted to keep an item. */
+export type RecycleRefusal = 'too-big' | 'bin-off' | 'no-bin' | 'unchecked' | 'link'
+
 export interface DriveInfo {
   letter: string
   label: string
