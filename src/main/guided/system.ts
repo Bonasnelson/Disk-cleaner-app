@@ -139,6 +139,7 @@ export function cleanupDepsForThisPc(
     freeSpace: () => freeSpace(drive),
     signal: options.signal,
     onProgress: options.onProgress,
+    onError: logError,
     // A made-up tree is the user's own, so it never needs the Windows prompt.
     elevate:
       pretend || isAdmin()
@@ -158,7 +159,12 @@ export async function runGuidedElevated(args: ElevatedArguments): Promise<void> 
     await runElevatedStep(args, {
       scan: async (drive) => (await scanThisPc(drive, { env })).items,
       // The app that asked measures the space.
-      cleanup: { facts: () => factsForThisPc(env), recycleBin, freeSpace: async () => null }
+      cleanup: {
+        facts: () => factsForThisPc(env),
+        recycleBin,
+        freeSpace: async () => null,
+        onError: logError
+      }
     })
     app.exit(0)
   } catch (error) {
