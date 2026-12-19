@@ -74,10 +74,11 @@ export async function scanThisPc(
     env?: NodeJS.ProcessEnv
     signal?: AbortSignal
     onProgress?: (path: string) => void
+    skipUnusedPrograms?: boolean
   } = {}
 ): Promise<GuidedScan> {
   const pretend = madeUp()
-  const { env = pretend?.env ?? process.env, signal, onProgress } = options
+  const { env = pretend?.env ?? process.env, signal, onProgress, skipUnusedPrograms } = options
   const facts = await collectSystemFacts(env)
   const scan = await scanDrive({
     env,
@@ -94,7 +95,8 @@ export async function scanThisPc(
     ownFolders: [app.getPath('userData')],
     now: Date.now(),
     signal,
-    onProgress
+    onProgress,
+    skipUnusedPrograms
   })
   return pretend ? { ...scan, items: insideOnly(scan.items, pretend.folder) } : scan
 }
@@ -157,7 +159,7 @@ export async function runGuidedElevated(args: ElevatedArguments): Promise<void> 
     if (!isAdmin()) throw new Error('The administrator step was started without those rights')
     const env = await machineEnvironment(process.env, powerShell)
     await runElevatedStep(args, {
-      scan: async (drive) => (await scanThisPc(drive, { env })).items,
+      scan: async (drive) => (await scanThisPc(drive, { env, skipUnusedPrograms: true })).items,
       // The app that asked measures the space.
       cleanup: {
         facts: () => factsForThisPc(env),

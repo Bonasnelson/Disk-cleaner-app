@@ -56,6 +56,30 @@ describe.skipIf(process.platform !== 'win32')('scan of one drive', () => {
     await tree.remove()
   })
 
+  it('can leave out the large programs and still use the program list', async () => {
+    const installedPrograms = async () => [
+      {
+        id: 'b',
+        displayName: 'Big Studio',
+        estimatedSize: 2 * 1024 ** 3,
+        installDate: '20200101',
+        installLocation: '',
+        displayIcon: '',
+        displayVersion: ''
+      } as InstalledProgram
+    ]
+    const kinds = async (skipUnusedPrograms: boolean) => {
+      const scan = await scanDrive({ ...options, installedPrograms, skipUnusedPrograms })
+      expect(scan.unavailable).toEqual([])
+      return scan.items.map((item) => item.kind)
+    }
+
+    const all = await kinds(false)
+
+    expect(all).toContain('unused-program')
+    expect(await kinds(true)).toEqual(all.filter((kind) => kind !== 'unused-program'))
+  })
+
   it('brings the parts together, each folder listed once', async () => {
     const scan = await scanDrive(options)
 

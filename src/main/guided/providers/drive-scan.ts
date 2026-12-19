@@ -18,6 +18,8 @@ export interface DriveScanOptions extends ScanOptions {
   antivirus: () => Promise<Array<{ name: string; realTimeProtection: boolean }>>
   ownFolders: string[]
   now: number
+  /** The administrator step deletes nothing from the large programs, so skips them. */
+  skipUnusedPrograms?: boolean
 }
 
 export async function scanDrive(options: DriveScanOptions): Promise<GuidedScan> {
@@ -65,10 +67,11 @@ export async function scanDrive(options: DriveScanOptions): Promise<GuidedScan> 
     items.push(...runtimes.filter((runtime) => !listed(items, runtime)))
   } else unavailable.push('runtimes')
 
-  if (programs) {
+  if (!programs) unavailable.push('programs')
+  else if (!options.skipUnusedPrograms) {
     const { now } = options
     items.push(...(await unusedPrograms({ programs, env, drive, now, signal, onProgress })))
-  } else unavailable.push('programs')
+  }
 
   const warnings: GuidedWarning[] = []
   const bypass = await licenceBypassWarning({
