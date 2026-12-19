@@ -25,6 +25,8 @@ export interface GuidedItem {
   kind: string
   risk: GuidedRisk
   size: number
+  /** The size is the figure Windows records, not a measurement. */
+  sizeEstimated?: boolean
   lastChanged: number
   needsAdmin: boolean
   /** Database files inside are rebuilt by their program, so they do not block deletion. */

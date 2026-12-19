@@ -126,6 +126,11 @@ export function GuidedCleanupPage() {
             </span>
             <span className="ml-auto text-sm font-semibold tabular-nums" style={primary}>
               {formatBytes(item.size)}
+              {item.sizeEstimated && (
+                <span className="ml-1 text-[11px] font-normal" style={muted}>
+                  {t('windowsEstimate')}
+                </span>
+              )}
             </span>
           </div>
           <p className="mt-1 text-xs leading-relaxed" style={secondary}>

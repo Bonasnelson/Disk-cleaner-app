@@ -26,6 +26,7 @@
   "needsAdmin": "Needs your permission as administrator",
   "effectLabel": "If you delete it",
   "openUninstall": "Open Windows uninstall",
+  "windowsEstimate": "Windows estimate",
   "categories": {
     "updates": "Downloaded updates",
     "developer": "Developer downloads",
