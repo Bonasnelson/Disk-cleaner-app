@@ -20,6 +20,8 @@
   "folderTableHeaderSize": "Size",
   "folderTableHeaderUsage": "Usage",
   "otherItems": "{{count}} other items",
+  "folderEmpty": "Nothing to list in this folder.",
+  "failedToOpenFolder": "Could not open {{name}}.",
   "scanningFileTypesWindows": "Scanning file types on {{drive}}:\\...",
   "scanningFileTypesOther": "Scanning file types on {{drive}}...",
   "fileTypesEmptyTitle": "No file type data",

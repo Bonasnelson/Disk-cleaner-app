@@ -120,20 +120,22 @@ function layoutTreemap(
   items: { name: string; size: number; fill: string }[],
   width: number,
   height: number,
-  otherLabel?: (count: number) => string
+  otherLabel?: (count: number) => string,
+  rest: { count: number; size: number } = { count: 0, size: 0 }
 ): TreemapRect[] {
-  if (!items.length || width <= 0 || height <= 0) return []
-  const total = items.reduce((s, i) => s + i.size, 0)
+  if ((!items.length && !rest.count) || width <= 0 || height <= 0) return []
+  const total = items.reduce((s, i) => s + i.size, 0) + rest.size
   if (total <= 0) return []
   // Group tiny items (<1.5% each) into "Other"
   const threshold = total * 0.015
   const big = items.filter((i) => i.size >= threshold)
   const small = items.filter((i) => i.size < threshold)
   const grouped = [...big]
-  if (small.length > 0) {
-    const otherSize = small.reduce((s, i) => s + i.size, 0)
+  const others = small.length + rest.count
+  if (others > 0) {
+    const otherSize = small.reduce((s, i) => s + i.size, 0) + rest.size
     grouped.push({
-      name: otherLabel ? otherLabel(small.length) : `${small.length} other items`,
+      name: otherLabel ? otherLabel(others) : `${others} other items`,
       size: otherSize,
       fill: 'var(--text-muted)'
     })
@@ -224,7 +226,11 @@ export function DiskAnalyzerPage() {
   )
 
   const drillDown = (node: DiskNode) => {
-    if (node.children?.length) store.pushBreadcrumb(node)
+    if (node.isFile) return
+    store.openFolder(node).catch((err) => {
+      console.error('Could not open folder:', err)
+      store.setError(t('failedToOpenFolder', { name: node.name }))
+    })
   }
 
   return (
@@ -390,8 +396,12 @@ export function DiskAnalyzerPage() {
                   }}
                 >
                   <div className="relative h-[280px] w-full">
-                    {layoutTreemap(treemapData, 100, 100, (count) =>
-                      t('otherItems', { count })
+                    {layoutTreemap(
+                      treemapData,
+                      100,
+                      100,
+                      (count) => t('otherItems', { count }),
+                      currentNode.rest
                     ).map((rect) => (
                       <div
                         key={rect.name}
@@ -454,7 +464,7 @@ export function DiskAnalyzerPage() {
                             style={{ borderBottom: '1px solid var(--bg-subtle)' }}
                           >
                             <div className="flex flex-1 items-center gap-2.5 min-w-0">
-                              {child.children ? (
+                              {!child.isFile ? (
                                 <Folder
                                   className="h-4 w-4 shrink-0 text-amber-500"
                                   strokeWidth={1.8}
@@ -496,6 +506,28 @@ export function DiskAnalyzerPage() {
                           </button>
                         )
                       })}
+                    {!!currentNode.rest?.count && (
+                      <div
+                        className="flex w-full items-center gap-4 px-5 py-3"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        <span className="flex-1 text-[13px]">
+                          {t('otherItems', { count: currentNode.rest.count })}
+                        </span>
+                        <span className="w-28 text-right font-mono text-[12px]">
+                          {formatBytes(currentNode.rest.size)}
+                        </span>
+                        <span className="w-44" />
+                      </div>
+                    )}
+                    {currentNode.children.length === 0 && (
+                      <p
+                        className="px-5 py-4 text-[13px]"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {t('folderEmpty')}
+                      </p>
+                    )}
                   </div>
                 </div>
               )}

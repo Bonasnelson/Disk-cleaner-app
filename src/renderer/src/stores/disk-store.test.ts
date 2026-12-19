@@ -49,7 +49,9 @@ describe('disk request lifecycle', () => {
     const request = deferred<DiskNode>()
     const diskAnalyze = vi.fn(() => request.promise)
     const diskFileTypes = vi.fn()
-    vi.stubGlobal('window', { kudu: { diskAnalyze, diskFileTypes } })
+    const rest = { count: 0, size: 0 }
+    const diskChildren = vi.fn(async () => ({ items: [], rest }))
+    vi.stubGlobal('window', { kudu: { diskAnalyze, diskFileTypes, diskChildren } })
     useDiskStore.setState({
       data: tree,
       breadcrumb: [tree],
@@ -73,10 +75,37 @@ describe('disk request lifecycle', () => {
     expect(useDiskStore.getState()).toMatchObject({
       analyzing: false,
       data: tree,
-      breadcrumb: [tree]
+      breadcrumb: [{ ...tree, rest }]
     })
     useDiskStore.getState().setSelectedDrive('D')
     expect(useDiskStore.getState()).toMatchObject({ data: null, breadcrumb: [], fileTypes: [] })
+  })
+
+  it('opens a folder with its files and keeps the view if it moved on meanwhile', async () => {
+    const root: DiskNode = { name: 'C:', path: 'C:', size: 12, children: [] }
+    const games: DiskNode = { name: 'Games', path: 'C:/Games', size: 8, children: [] }
+    const video: DiskNode = { name: 'a.iso', path: 'C:/a.iso', size: 4, isFile: true }
+    const save: DiskNode = { name: 'save.bin', path: 'C:/Games/save.bin', size: 8, isFile: true }
+    const rest = { count: 2, size: 1 }
+    const diskChildren = vi.fn(async (path: string) =>
+      path === 'C:'
+        ? { items: [games, video], rest }
+        : { items: [save], rest: { count: 0, size: 0 } }
+    )
+    vi.stubGlobal('window', { kudu: { diskAnalyze: async () => root, diskChildren } })
+
+    await useDiskStore.getState().analyze()
+    expect(useDiskStore.getState().breadcrumb).toEqual([
+      { ...root, children: [games, video], rest }
+    ])
+
+    // Two clicks before the first answer arrives open the folder once.
+    await Promise.all([
+      useDiskStore.getState().openFolder(games),
+      useDiskStore.getState().openFolder(games)
+    ])
+    expect(useDiskStore.getState().breadcrumb.map((n) => n.path)).toEqual(['C:', 'C:/Games'])
+    expect(useDiskStore.getState().breadcrumb[1].children).toEqual([save])
   })
 
   it.each(['analyze', 'scanFileTypes'] as const)(
@@ -86,7 +115,10 @@ describe('disk request lifecycle', () => {
         .fn()
         .mockRejectedValueOnce(new Error('cancelled'))
         .mockResolvedValue(action === 'analyze' ? tree : [])
-      vi.stubGlobal('window', { kudu: { diskAnalyze: request, diskFileTypes: request } })
+      const diskChildren = async () => ({ items: [], rest: { count: 0, size: 0 } })
+      vi.stubGlobal('window', {
+        kudu: { diskAnalyze: request, diskFileTypes: request, diskChildren }
+      })
       await expect(useDiskStore.getState()[action]()).rejects.toThrow('cancelled')
       expect(useDiskStore.getState()).toMatchObject({
         analyzing: false,

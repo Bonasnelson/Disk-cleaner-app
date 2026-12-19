@@ -404,6 +404,15 @@ const reads: Record<string, (...args: any[]) => unknown> = {
     unsignedCount: 0,
     broadScopeCount: 0
   }),
+  diskChildren: () => ({
+    items: ['Users', 'Windows', 'Program Files', 'Other'].map((name, i) => ({
+      name,
+      path: 'C:\\' + name,
+      size: [124, 92, 78, 34][i] * GB,
+      children: []
+    })),
+    rest: { count: 0, size: 0 }
+  }),
   diskAnalyze: () => ({
     name: 'C:',
     path: 'C:',

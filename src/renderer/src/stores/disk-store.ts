@@ -12,6 +12,7 @@ interface DiskState {
   drivesLoading: boolean
   loadDrives: () => Promise<void>
   analyze: () => Promise<void>
+  openFolder: (node: DiskNode) => Promise<void>
   scanFileTypes: () => Promise<void>
   selectedDrive: string
   data: DiskNode | null
@@ -67,10 +68,19 @@ export const useDiskStore = create<DiskState>((set, get) => ({
     set({ analyzing: true, data: null, breadcrumb: [], error: null, fileTypes: [] })
     try {
       const data = await window.kudu.diskAnalyze(get().selectedDrive)
-      set({ data, breadcrumb: [data] })
+      // The tree holds folders only; the listing adds the files directly in the drive.
+      const { items, rest } = await window.kudu.diskChildren(data.path)
+      set({ data, breadcrumb: [{ ...data, children: items, rest }] })
     } finally {
       set({ analyzing: false })
     }
+  },
+  openFolder: async (node) => {
+    const from = get().breadcrumb.at(-1)
+    const { items, rest } = await window.kudu.diskChildren(node.path)
+    // Another click or a new analysis may have changed the view while this was listed.
+    if (get().breadcrumb.at(-1) !== from) return
+    set((s) => ({ breadcrumb: [...s.breadcrumb, { ...node, children: items, rest }] }))
   },
   scanFileTypes: async () => {
     if (get().analyzing || get().fileTypesLoading || get().drivesLoading) return
