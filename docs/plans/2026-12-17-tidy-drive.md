@@ -56,12 +56,13 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
   - Test: synthetic program lists and session files.
   - Verify: `npx vitest run src/main/guided`.
   - Done: `scanDrive` in `guided/providers/drive-scan.ts`. Removed programs use the strict list `readInstalledPrograms`, so a partial inventory hides them. My thresholds: leftovers untouched 30 days; large programs 1 GiB and 180 days; a session changed in the last hour is "keep". Task 7 must check and delete each path in `also` too. Gemini and Cursor sessions are not covered. A read-only scan of this PC (C: 9 s, D: 4 s) led to two fixes: repeated antivirus names, and Windows and licensing folders listed as leftovers. `npm run check`: exit 0, 241 files, 4080 passed, 3 skipped, 0 lint errors.
-- [ ] 7. Delete, elevated step, dry run and report
+- [x] 7. Delete, elevated step, dry run and report
   - Delete only reviewed IDs; re-run all checks immediately before; never follow links; never secure-overwrite (so not `safeDelete` as is). Record with cleanup receipts.
   - Elevated step: the app's own executable run once as administrator. It accepts only paths inside known admin locations and re-checks each one.
   - Locked file: name the app to close and offer retry.
   - Test: only picked items go; junction target survives; locked, changed or outside paths are refused; dry run deletes nothing.
   - Verify: `npx vitest run src/main/guided`.
+  - Done: `guided/cleanup.ts`, `remove-tree.ts`, `elevated.ts`, `receipt.ts`, `system.ts`. The elevated copy takes row ids, never paths, and deletes only rows its own scan marks as administrator. Retry and naming the app on screen are part of task 8. The administrator step has not been tried through a real Windows prompt. A read-only run on this PC led to two fixes: paths too long for Windows to look up, and slow checks. `npm run check`: exit 0, 245 files, 4114 passed, 3 skipped, 0 lint errors.
 - [ ] 8. Guided Cleanup page
   - `ipc/guided-cleanup.ipc.ts`, `channels.ts`, preload, `GuidedCleanupPage.tsx`, store, first item under Clean up, steps Scan / Review / Clean, existing components. New text in English; other languages fall back to it.
   - A development-only setting points the scan at a made-up folder tree (ignored in packaged builds).

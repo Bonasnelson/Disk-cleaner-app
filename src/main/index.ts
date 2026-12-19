@@ -10,6 +10,8 @@ import { killAllChildren } from './services/exec-utf8'
 import { IPC } from '../shared/channels'
 import { t } from './i18n'
 import { registerCleanerIpc } from './ipc'
+import { elevatedArguments } from './guided/elevated'
+import { runGuidedElevated } from './guided/system'
 import { getSettings } from './services/settings-store'
 import {
   loadWindowState,
@@ -122,7 +124,11 @@ if (isRoot) {
 // ─── CLI / Daemon mode ───────────────────────────────────────
 // If --cli is passed, run headless and exit — no GUI, no tray.
 // If --daemon is passed, run headless cloud agent and stay alive.
-if (process.argv.includes('--cli')) {
+// Guided Cleanup starts a copy as administrator for one step, then it quits.
+const elevatedStep = elevatedArguments(process.argv)
+if (elevatedStep) {
+  app.whenReady().then(() => runGuidedElevated(elevatedStep))
+} else if (process.argv.includes('--cli')) {
   app.whenReady().then(() => runCli())
 } else if (process.argv.includes('--daemon')) {
   app.whenReady().then(() => runDaemon())
