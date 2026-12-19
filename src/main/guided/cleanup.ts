@@ -209,7 +209,7 @@ function stillReclaimable(
     if (item.risk === 'keep') continue
     const outcome = outcomes.find((entry) => entry.id === item.id)
     if (!outcome) totals.notPicked += item.size
-    else if (outcome.outcome !== 'removed') {
+    else if (outcome.outcome !== 'removed' && outcome.outcome !== 'would-remove') {
       const rest = Math.max(0, item.size - outcome.removedBytes)
       if (outcome.reason === 'needs-admin') totals.needsAdmin += rest
       else if (outcome.reason === 'in-use' || outcome.reason === 'locked') totals.inUse += rest

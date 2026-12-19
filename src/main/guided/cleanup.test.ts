@@ -108,6 +108,8 @@ describe.skipIf(process.platform !== 'win32')('cleaning up what was picked', () 
     expect(brief(report.outcomes)).toEqual(['would-remove 0', 'would-remove 0'])
     expect(await exists('one/a.bin')).toBe(true)
     expect(emptied).toEqual([])
+    // A row that would go is not one that was skipped.
+    expect(report.stillReclaimable).toEqual({ notPicked: 0, needsAdmin: 0, inUse: 0, other: 0 })
   })
 
   it('refuses an id that was not in the reviewed list and a row that is information only', async () => {
