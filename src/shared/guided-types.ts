@@ -105,6 +105,14 @@ export interface ItemOutcome {
   removedBytes: number
 }
 
+export interface GuidedProgress {
+  stage: 'scan' | 'clean'
+  /** The folder being looked at. */
+  path?: string
+  done?: number
+  total?: number
+}
+
 export interface CleanupReport {
   dryRun: boolean
   outcomes: ItemOutcome[]
