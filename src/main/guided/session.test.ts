@@ -208,4 +208,83 @@ describe.skipIf(process.platform !== 'win32')('a guided clean-up from scan to re
     expect(await guided.check([rows[0].id])).toEqual([{ id: rows[0].id, failures: [], holds: [] }])
     expect(await exists('one')).toBe(true)
   })
+
+  describe('a run nobody is watching', () => {
+    const add = async (name: string, over: Partial<GuidedItem>, file = 'a.bin'): Promise<void> => {
+      await tree.file(`${name}/${file}`, 10)
+      const item = await measureItem([tree.at(name)], {
+        name,
+        category: 'caches',
+        kind: 'test-cache',
+        risk: 'safe'
+      })
+      rows.push({ ...(item as GuidedItem), ...over })
+    }
+    const yes = async (): Promise<boolean> => true
+
+    it('deletes only approved kinds rated safe that need no administrator', async () => {
+      await add('unapproved', { category: 'developer' })
+      await add('look-first', { risk: 'check' })
+      await add('kept', { risk: 'keep' })
+      await add('admin', { needsAdmin: true })
+      await add('passwords', {}, 'Login Data')
+
+      const run = await session().scheduled('C', ['caches'], yes)
+
+      expect(await exists('one')).toBe(false)
+      expect(await exists('two')).toBe(false)
+      for (const name of ['unapproved', 'look-first', 'kept', 'admin', 'passwords']) {
+        expect(await exists(name), name).toBe(true)
+      }
+      // Six rows can be freed (everything but the kept one), 10 bytes each.
+      expect(run).toEqual({ found: 6, size: 60, picked: 3, removed: 2, freedBytes: 20 })
+      expect(recorded).toHaveLength(1)
+    })
+
+    it('deletes nothing when nothing is approved', async () => {
+      const run = await session().scheduled('C', [], yes)
+
+      expect(await exists('one')).toBe(true)
+      expect(await exists('two')).toBe(true)
+      expect(run).toEqual({ found: 2, size: 20, picked: 0, removed: 0, freedBytes: 0 })
+      expect(recorded).toEqual([])
+    })
+
+    it('deletes nothing once the schedule may no longer run', async () => {
+      const run = await session().scheduled('C', ['caches'], async () => false)
+
+      expect(await exists('one')).toBe(true)
+      expect(run.removed).toBe(0)
+    })
+
+    it('leaves the reviewed list on screen without the rows it removed', async () => {
+      await add('look-first', { risk: 'check' })
+      const guided = session()
+      await guided.scan('C', quiet)
+      await guided.scheduled('C', ['caches'], yes)
+      const report = await guided.clean(request([rows[0].id, rows[2].id], { dryRun: true }), quiet)
+
+      expect(report.outcomes.map((o) => o.reason ?? o.outcome)).toEqual([
+        'not-listed',
+        'would-remove'
+      ])
+    })
+
+    it('says it is busy while another step is working', async () => {
+      let release = (): void => {}
+      const guided = session({
+        scan: () =>
+          new Promise((resolve) => {
+            release = () => resolve({ items: [], warnings: [], unavailable: [] })
+          })
+      })
+      expect(guided.isBusy()).toBe(false)
+      const scanning = guided.scan('C', quiet)
+
+      expect(guided.isBusy()).toBe(true)
+      await expect(guided.scheduled('C', ['caches'], yes)).rejects.toThrow('already working')
+      release()
+      await scanning
+    })
+  })
 })

@@ -1,10 +1,12 @@
 import type {
   CleanupReport,
   CleanupRequest,
+  GuidedCategory,
   GuidedItem,
   GuidedProgress,
   GuidedScan,
-  ItemCheck
+  ItemCheck,
+  ScheduledCleanup
 } from '../../shared/guided-types'
 import type { SystemFacts } from './checks'
 import { checkSelection, cleanUp, type CleanupDeps } from './cleanup'
@@ -68,7 +70,65 @@ export function createGuidedSession(
     return scanned
   }
 
+  /** Records a finished clean-up and takes what has gone off the reviewed list. */
+  const settle = async (items: GuidedItem[], result: CleanupReport): Promise<void> => {
+    try {
+      await pc.record(items, result)
+    } catch (error) {
+      onError('Guided Cleanup could not be added to the history:', error)
+    }
+    // What has gone, wholly or in part, is no longer what was reviewed.
+    const gone = new Set(
+      result.outcomes
+        .filter((o) => o.outcome === 'removed' || o.outcome === 'partial')
+        .map((o) => o.id)
+    )
+    if (scanned) scanned.items = scanned.items.filter((item) => !gone.has(item.id))
+  }
+
   return {
+    isBusy: (): boolean => running !== null,
+
+    /**
+     * A run nobody is watching. It deletes only rows of approved kinds that are rated safe
+     * and need no administrator, and agrees to no loss of passwords, bookmarks or keys.
+     */
+    async scheduled(
+      drive: string,
+      approved: GuidedCategory[],
+      mayDelete: () => Promise<boolean>
+    ): Promise<ScheduledCleanup> {
+      return alone(async (signal) => {
+        const quiet = (): void => {}
+        const { items } = await pc.scan(drive, { signal, onProgress: quiet })
+        const listed = items.filter((item) => item.risk !== 'keep')
+        const picked = listed
+          .filter((item) => approved.includes(item.category))
+          .filter((item) => item.risk === 'safe' && !item.needsAdmin)
+          .map((item) => item.id)
+        const run: ScheduledCleanup = {
+          found: listed.length,
+          size: listed.reduce((sum, item) => sum + item.size, 0),
+          picked: picked.length,
+          removed: 0,
+          freedBytes: 0
+        }
+        if (picked.length === 0 || !(await mayDelete())) return run
+
+        const result = await cleanUp(
+          items,
+          { ids: picked, confirmed: [], dryRun: false },
+          { ...pc.cleanupDeps(drive, { signal, onProgress: quiet }), elevate: null }
+        )
+        await settle(items, result)
+        for (const { outcome, removedBytes } of result.outcomes) {
+          if (outcome === 'removed') run.removed++
+          run.freedBytes += removedBytes
+        }
+        return run
+      })
+    },
+
     /** Null when the scan was cancelled. */
     async scan(drive: unknown, report: Report): Promise<GuidedScan | null> {
       if (typeof drive !== 'string' || !/^[a-z]$/i.test(drive)) {
@@ -113,18 +173,7 @@ export function createGuidedSession(
             onProgress: (_id, done) => report({ stage: 'clean', done, total })
           })
         )
-        try {
-          await pc.record(list.items, result)
-        } catch (error) {
-          onError('Guided Cleanup could not be added to the history:', error)
-        }
-        // What has gone, wholly or in part, is no longer what was reviewed.
-        const gone = new Set(
-          result.outcomes
-            .filter((o) => o.outcome === 'removed' || o.outcome === 'partial')
-            .map((o) => o.id)
-        )
-        list.items = list.items.filter((item) => !gone.has(item.id))
+        await settle(list.items, result)
         return result
       })
     },
