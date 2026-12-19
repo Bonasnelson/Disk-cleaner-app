@@ -221,6 +221,46 @@
       "what": "Temporary files from AI coding sessions.",
       "effect": "Running sessions could lose working files. Finished ones are not affected."
     },
+    "ai-vscode": {
+      "what": "A saved VS Code chat conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-cline": {
+      "what": "A saved Cline conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-roo": {
+      "what": "A saved Roo Code conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-kilo": {
+      "what": "A saved Kilo Code conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-continue": {
+      "what": "A saved Continue conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-gemini": {
+      "what": "A saved Gemini CLI conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-windsurf": {
+      "what": "A saved Windsurf conversation.",
+      "effect": "You can no longer reopen or continue this conversation."
+    },
+    "ai-cursor": {
+      "what": "The file where Cursor keeps all its chats together.",
+      "effect": "It is shown for its size only. Tidy Drive does not delete it."
+    },
+    "ai-ollama": {
+      "what": "The file where the Ollama app keeps all its chats together.",
+      "effect": "It is shown for its size only. Tidy Drive does not delete it."
+    },
+    "ai-opencode": {
+      "what": "The file where opencode keeps all its chats together.",
+      "effect": "It is shown for its size only. Tidy Drive does not delete it."
+    },
     "unused-program": {
       "what": "A large program that has not changed for more than six months. Its size is the figure Windows reports.",
       "effect": "Remove it with Windows uninstall. This app never deletes program folders."

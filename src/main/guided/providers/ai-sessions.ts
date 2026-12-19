@@ -2,6 +2,7 @@ import { readFile } from 'fs/promises'
 import { basename, join } from 'path'
 import type { GuidedItem } from '../../../shared/guided-types'
 import {
+  editorSessions,
   ends,
   folders,
   list,
@@ -32,6 +33,7 @@ export async function aiSessions(
     ...(await claude(options.env.CLAUDE_CONFIG_DIR || join(home, '.claude'), temporary)),
     ...(await codex(options.env.CODEX_HOME || join(home, '.codex'))),
     ...(await copilot(options.env.COPILOT_HOME || join(home, '.copilot'))),
+    ...(await editorSessions(options.env)),
     // Whatever the saved sessions did not claim.
     ...[...temporary].map(([id, paths]): Session => ({
       kind: 'ai-temp',
@@ -46,11 +48,12 @@ export async function aiSessions(
     if (!onDrive(session.paths[0], options.drive)) continue
     const item = await measureItem(
       session.paths,
-      { name: session.name, category: 'ai-sessions', kind: session.kind, risk: 'check' },
+      { name: session.name ?? '', category: 'ai-sessions', kind: session.kind, risk: 'check' },
       options.signal
     )
     if (!item) continue
-    if (options.now - item.lastChanged < IN_USE_FOR) item.risk = 'keep'
+    item.name ||= localDate(item.lastChanged)
+    if (session.keep || options.now - item.lastChanged < IN_USE_FOR) item.risk = 'keep'
     items.push(item)
   }
   const projects = sessions.flatMap((session) => (session.project ? [session.project] : []))
@@ -171,4 +174,11 @@ function firstPrompt(head: string): string | undefined {
     if (typeof text === 'string' && text.trim() && !text.startsWith('<')) return text
   }
   return undefined
+}
+
+/** A date as YYYY-MM-DD, for a chat with nothing else to call it. */
+function localDate(time: number): string {
+  const day = new Date(time)
+  const two = (part: number): string => String(part).padStart(2, '0')
+  return `${day.getFullYear()}-${two(day.getMonth() + 1)}-${two(day.getDate())}`
 }

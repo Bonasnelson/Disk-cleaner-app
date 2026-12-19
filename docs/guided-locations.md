@@ -22,11 +22,20 @@ Checked on 2026-12-17. The folders are listed in `src/main/guided/providers/loca
 | Claude Code sessions | `~\.claude\projects\<project>\<id>.jsonl` and the `<id>` folder, `%TEMP%\claude\<project>\<id>`; `CLAUDE_CONFIG_DIR` | [Claude Code: the .claude directory](https://code.claude.com/docs/en/claude-directory) | official; temp folders from looking at one PC |
 | Codex sessions | `~\.codex\sessions\YYYY\MM\DD\rollout-*.jsonl`, `archived_sessions`; `CODEX_HOME` | [third-party crate](https://docs.rs/crate/toolpath-codex), [openai/codex#2288](https://github.com/openai/codex/issues/2288) | unconfirmed |
 | Copilot CLI sessions | `~\.copilot\session-state\<id>`; `COPILOT_HOME` | [Copilot CLI: config directory](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference) | official |
+| VS Code chat | `%APPDATA%\Code` and `Code - Insiders`: `User\workspaceStorage\<id>\chatSessions`, `User\globalStorage\emptyWindowChatSessions` | [VS Code: chat sessions](https://code.visualstudio.com/docs/chat/chat-sessions) does not give the folders; they come from third-party tools | unconfirmed, rated "check first" |
+| Cline tasks | `%APPDATA%\<editor>\User\globalStorage\saoudrizwan.claude-dev\tasks\<id>` | [Cline: task history](https://docs.cline.bot/troubleshooting/task-history-recovery) | official |
+| Roo Code and Kilo Code tasks | the same under `rooveterinaryinc.roo-cline`, `kilocode.kilo-code` | [third-party reader](https://glama.ai/mcp/servers/@vltansky/cursor-conversations-mcp/blob/e15492520e0e7518a8cac8a884453ce2528d9b4e/src/database/cline-reader.ts) | unconfirmed |
+| Continue chats | `~\.continue\sessions\<id>.json`, not the `sessions.json` index; `CONTINUE_GLOBAL_DIR` | [Continue source: paths.ts](https://github.com/continuedev/continue/blob/main/core/util/paths.ts) | official |
+| Gemini CLI chats | `~\.gemini\tmp\<project>\chats` | [Gemini CLI: session management](https://geminicli.com/docs/cli/session-management/) | official |
+| Windsurf conversations | `~\.codeium\windsurf\cascade\*.pb` | [Windsurf troubleshooting](https://docs.windsurf.com/troubleshooting/) | official, contents unreadable |
+| Cursor chat database | `%APPDATA%\Cursor\User\globalStorage\state.vscdb` | Cursor forum reports, for example [this one](https://forum.cursor.com/t/chat-history-folder/7653) | unconfirmed, information only |
+| Ollama app chat database | `%LOCALAPPDATA%\Ollama\db.sqlite` | [Ollama source: app_state.go](https://github.com/ollama/ollama/blob/main/internal/onboarding/app_state.go) | official, information only |
+| opencode database | `~\.local\share\opencode\opencode.db` | [opencode: troubleshooting](https://opencode.ai/docs/troubleshooting) gives the folder | partly official, information only |
 | Installed Python | PEP 514 registry keys | [PEP 514](https://peps.python.org/pep-0514/) | official |
 | Installed Java | `JAVA_HOME`, install folders, `~\.jdks`, vendor folders in Program Files; version from the `release` file | common practice | unconfirmed |
 | Installed Node.js | `Program Files\nodejs`, nvm, fnm, Volta folders | common practice | unconfirmed |
 
-AI session sources are those of the sessions listed here; Gemini and Cursor sessions are not covered.
+AI chats are those of the tools listed here; tools not listed are not guessed. Cursor, the Ollama app and opencode keep every chat in one database, so only its size is shown.
 Runtimes are information only. Projects "using" one are the folders VS Code and Cursor have opened.
 
 Every row still has to pass the pre-delete checks, whatever its source.
