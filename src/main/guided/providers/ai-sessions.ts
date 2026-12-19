@@ -1,6 +1,14 @@
-import { open, readdir, readFile, stat } from 'fs/promises'
+import { readFile } from 'fs/promises'
 import { basename, join } from 'path'
 import type { GuidedItem } from '../../../shared/guided-types'
+import {
+  ends,
+  folders,
+  list,
+  quoted,
+  shorten,
+  type Session
+} from './editor-sessions'
 import { measureItem, onDrive } from './measure'
 
 export interface SessionOptions {
@@ -10,19 +18,9 @@ export interface SessionOptions {
   signal?: AbortSignal
 }
 
-interface Session {
-  kind: 'ai-claude' | 'ai-codex' | 'ai-copilot' | 'ai-temp'
-  /** The first path names the row; the rest go with it. */
-  paths: string[]
-  name: string
-  project?: string
-}
-
 const ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 // A session still being written is in use even when no file of it is held open.
 const IN_USE_FOR = 60 * 60 * 1000
-const CHUNK = 64 * 1024
-const NAME_LENGTH = 60
 
 /** Saved sessions and temporary folders of AI coding tools, and the projects they name. */
 export async function aiSessions(
@@ -57,20 +55,6 @@ export async function aiSessions(
   }
   const projects = sessions.flatMap((session) => (session.project ? [session.project] : []))
   return { items, projects: [...new Set(projects)] }
-}
-
-async function list(folder: string) {
-  try {
-    return await readdir(folder, { withFileTypes: true })
-  } catch {
-    return []
-  }
-}
-
-async function folders(folder: string): Promise<string[]> {
-  return (await list(folder))
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => join(folder, entry.name))
 }
 
 /** Per-session folders under the temp folder, by session id. */
@@ -168,33 +152,9 @@ async function copilot(base: string): Promise<Session[]> {
   return sessions
 }
 
-/** The start and end of a transcript, which can be many megabytes long. */
-async function ends(path: string): Promise<{ head: string; tail: string }> {
-  try {
-    const { size } = await stat(path)
-    const file = await open(path, 'r')
-    try {
-      const chunk = async (position: number): Promise<string> => {
-        const buffer = Buffer.alloc(CHUNK)
-        const { bytesRead } = await file.read(buffer, 0, CHUNK, position)
-        return buffer.toString('utf-8', 0, bytesRead)
-      }
-      const head = await chunk(0)
-      return { head, tail: size > CHUNK ? await chunk(size - CHUNK) : head }
-    } finally {
-      await file.close()
-    }
-  } catch {
-    return { head: '', tail: '' }
-  }
-}
-
-/** The last `"key":"value"` in the text; a regex copes with lines cut off by the chunk. */
-function lastValue(text: string, key: string): string | undefined {
-  const matches = [...text.matchAll(new RegExp(`"${key}":("(?:[^"\\\\]|\\\\.)*")`, 'g'))]
-  const last = matches.at(-1)?.[1]
-  return last ? (JSON.parse(last) as string) || undefined : undefined
-}
+/** The last `"key":"value"` in the text. */
+const lastValue = (text: string, key: string): string | undefined =>
+  quoted(text, `"${key}":`).at(-1)
 
 function firstPrompt(head: string): string | undefined {
   for (const line of head.split('\n')) {
@@ -211,9 +171,4 @@ function firstPrompt(head: string): string | undefined {
     if (typeof text === 'string' && text.trim() && !text.startsWith('<')) return text
   }
   return undefined
-}
-
-function shorten(name: string): string {
-  const line = name.replace(/\s+/g, ' ').trim()
-  return line.length > NAME_LENGTH ? `${line.slice(0, NAME_LENGTH - 1)}…` : line
 }
