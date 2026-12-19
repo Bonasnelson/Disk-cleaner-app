@@ -11,7 +11,9 @@ const mocks = vi.hoisted(() => ({
   working: false,
   workDone: 0,
   fsSize: vi.fn(),
-  patch: vi.fn()
+  patch: vi.fn(),
+  notify: false,
+  notifications: [] as string[]
 }))
 // Home and its volume must agree with path.parse on the host platform.
 const home = process.platform === 'win32' ? 'C:\\Users\\test' : '/home/test'
@@ -22,7 +24,11 @@ const siblingMount = process.platform === 'win32' ? 'C:\\Users\\testing' : '/hom
 vi.mock('electron', () => ({
   app: { getPath: () => home },
   BrowserWindow: class {},
-  Notification: { isSupported: () => false },
+  Notification: class {
+    static isSupported = () => mocks.notify
+    constructor(private options: { body: string }) {}
+    show = () => mocks.notifications.push(this.options.body)
+  },
   powerMonitor: { getSystemIdleTime: () => mocks.idle, isOnBatteryPower: () => mocks.battery }
 }))
 vi.mock('./settings-store', () => ({
@@ -34,7 +40,8 @@ vi.mock('./settings-store', () => ({
 vi.mock('./logger', () => ({ logInfo: vi.fn() }))
 vi.mock('./main-work', () => ({
   hasMainWorkInFlight: () => mocks.working,
-  mainWorkGeneration: () => mocks.workDone
+  mainWorkGeneration: () => mocks.workDone,
+  trackMainWork: (work: Promise<unknown>) => work
 }))
 vi.mock('../ipc/game-mode.ipc', () => ({
   getGameModeStatus: () => ({ active: false, pendingRestore: false })
@@ -47,7 +54,8 @@ import {
   acknowledgeScheduleRun,
   completeScheduleRun,
   getScheduleRuntime,
-  runScheduleNow
+  runScheduleNow,
+  runGuidedScheduleStep
 } from './scheduler'
 function makeWindow() {
   const webContents = Object.assign(new EventEmitter(), {
@@ -87,6 +95,8 @@ beforeEach(() => {
   mocks.fsSize.mockReset().mockImplementation(async () => mocks.disks)
   mocks.disks = [{ mount, size: 100, available: 10 }]
   mocks.send.mockReset()
+  mocks.notify = false
+  mocks.notifications = []
   mocks.patch.mockReset().mockImplementation((id, patch) => {
     const target = mocks.entries.find((e) => e.id === id)
     if (target) Object.assign(target, patch)
@@ -516,4 +526,96 @@ it('restores the occurrence when the window is lost while the claim persists', a
   startScheduler(() => replacement as any)
   await vi.advanceTimersByTimeAsync(5000)
   expect(mocks.send).toHaveBeenCalledTimes(1)
+})
+
+const GIB = 1024 ** 3
+/** A scheduled Guided Cleanup that has been triggered and started by the window. */
+async function startGuidedRun(over: Partial<ScheduleEntry> = {}) {
+  mocks.entries = [
+    {
+      ...structuredClone(entry),
+      tasks: ['guided'],
+      guided: { limitGB: 5, categories: ['caches'] },
+      ...over
+    }
+  ]
+  await runScheduleNow(() => window as any, 'one')
+  await authorizeScheduleStep('one', payload().runId)
+  return payload().runId as string
+}
+function makeRunner(size = 0, freedBytes = 0, busy = false) {
+  const approved: string[][] = []
+  const allowed: boolean[] = []
+  return {
+    approved,
+    allowed,
+    isBusy: () => busy,
+    scheduled: vi.fn(async (_drive, categories, mayDelete) => {
+      approved.push(categories)
+      allowed.push(await mayDelete())
+      return { found: 1, size, picked: 0, removed: 0, freedBytes }
+    })
+  }
+}
+it('runs a guided step with the categories approved in the saved schedule', async () => {
+  const runId = await startGuidedRun()
+  const runner = makeRunner()
+  const step = await runGuidedScheduleStep('one', runId, runner)
+  expect(step).toEqual({ allowed: true, found: 1, size: 0, picked: 0, removed: 0, freedBytes: 0 })
+  expect(runner.approved).toEqual([['caches']])
+  expect(runner.allowed).toEqual([true])
+})
+it('approves nothing while auto-apply is off', async () => {
+  const runId = await startGuidedRun({ autoApply: false })
+  const runner = makeRunner()
+  await runGuidedScheduleStep('one', runId, runner)
+  expect(runner.approved).toEqual([[]])
+})
+it('refuses a guided step that no active run asked for', async () => {
+  await startGuidedRun()
+  const runner = makeRunner()
+  const step = await runGuidedScheduleStep('one', 'made-up', runner)
+  expect(step).toEqual({ allowed: false, reason: 'unavailable' })
+  expect(runner.scheduled).not.toHaveBeenCalled()
+})
+it('refuses a guided step for a schedule that does not include it', async () => {
+  const runId = await startGuidedRun({ tasks: ['cleaner:system'] })
+  const runner = makeRunner()
+  const step = await runGuidedScheduleStep('one', runId, runner)
+  expect(step).toEqual({ allowed: false, reason: 'changed' })
+  expect(runner.scheduled).not.toHaveBeenCalled()
+})
+it('waits while Guided Cleanup is in use on screen', async () => {
+  const runId = await startGuidedRun()
+  const runner = makeRunner(0, 0, true)
+  const step = await runGuidedScheduleStep('one', runId, runner)
+  expect(step).toEqual({ allowed: false, reason: 'busy' })
+  expect(runner.scheduled).not.toHaveBeenCalled()
+})
+it('stops a deletion when conditions change during the scan', async () => {
+  const runId = await startGuidedRun()
+  const runner = makeRunner()
+  runner.scheduled.mockImplementationOnce(async (_drive, _categories, mayDelete) => {
+    mocks.battery = true
+    runner.allowed.push(await mayDelete())
+    return { found: 0, size: 0, picked: 0, removed: 0, freedBytes: 0 }
+  })
+  await runGuidedScheduleStep('one', runId, runner)
+  expect(runner.allowed).toEqual([false])
+})
+it('says so when more than the limit can still be freed after cleaning', async () => {
+  mocks.notify = true
+  const runId = await startGuidedRun()
+  mocks.notifications = []
+  await runGuidedScheduleStep('one', runId, makeRunner(8 * GIB, GIB))
+  expect(mocks.notifications).toEqual([
+    '7.0 GB can be freed. Open Guided Cleanup to choose what goes.'
+  ])
+})
+it('stays quiet when what is left is under the limit', async () => {
+  mocks.notify = true
+  const runId = await startGuidedRun()
+  mocks.notifications = []
+  await runGuidedScheduleStep('one', runId, makeRunner(8 * GIB, 4 * GIB))
+  expect(mocks.notifications).toEqual([])
 })

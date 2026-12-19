@@ -48,7 +48,8 @@ const api = {
   registryScan: vi.fn(),
   registryFix: vi.fn(),
   recycleBinScan: vi.fn(),
-  cveFetch: vi.fn()
+  cveFetch: vi.fn(),
+  scheduleGuided: vi.fn()
 }
 beforeEach(() => {
   vi.clearAllMocks()
@@ -288,3 +289,34 @@ it.each(['success', 'condition', 'ipc'])(
     )
   }
 )
+
+it('runs Guided Cleanup and records what it found and removed', async () => {
+  api.scheduleGuided.mockResolvedValue({
+    allowed: true,
+    found: 4,
+    size: 400,
+    picked: 3,
+    removed: 2,
+    freedBytes: 150
+  })
+  await runSchedule({ ...payload, tasks: ['guided'] })
+  expect(api.scheduleGuided).toHaveBeenCalledWith('one', 'run-token')
+  expect(mocks.history).toHaveBeenCalledWith(
+    expect.objectContaining({
+      totalItemsFound: 4,
+      totalItemsCleaned: 2,
+      totalSpaceFound: 400,
+      totalSpaceSaved: 150,
+      categories: [
+        { name: 'Guided Cleanup', itemsFound: 4, itemsCleaned: 2, spaceFound: 400, spaceSaved: 150 }
+      ]
+    })
+  )
+  // One approved row stayed, so the run is not reported as a complete success.
+  expect(api.scheduleRunComplete).toHaveBeenCalledWith('one', 'partial', 'run-token')
+})
+it('defers Guided Cleanup when the main process refuses it', async () => {
+  api.scheduleGuided.mockResolvedValue({ allowed: false, reason: 'busy' })
+  await runSchedule({ ...payload, tasks: ['guided'] })
+  expect(api.scheduleRunComplete).toHaveBeenCalledWith('one', 'deferred', 'run-token')
+})

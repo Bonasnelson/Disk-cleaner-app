@@ -5,6 +5,7 @@ import { recordCleanup } from '../guided/receipt'
 import { createGuidedSession } from '../guided/session'
 import { cleanupDepsForThisPc, factsForThisPc, scanThisPc } from '../guided/system'
 import { logError } from '../services/logger'
+import { runGuidedScheduleStep } from '../services/scheduler'
 import type { WindowGetter } from './index'
 
 export function registerGuidedCleanupIpc(getWindow: WindowGetter): void {
@@ -25,6 +26,10 @@ export function registerGuidedCleanupIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.GUIDED_CHECK, (_event, ids) => session.check(ids))
   ipcMain.handle(IPC.GUIDED_CLEAN, (_event, request) => session.clean(request, report))
   ipcMain.handle(IPC.GUIDED_CANCEL, () => session.cancel())
+  // The same session, so a scheduled run and the page can never delete at once.
+  ipcMain.handle(IPC.SCHEDULE_GUIDED, (_event, id: unknown, runId: unknown) =>
+    runGuidedScheduleStep(id, runId, session)
+  )
   // A fixed address: Windows' own page for removing programs.
   ipcMain.handle(IPC.GUIDED_OPEN_UNINSTALL, () => shell.openExternal('ms-settings:appsfeatures'))
 }

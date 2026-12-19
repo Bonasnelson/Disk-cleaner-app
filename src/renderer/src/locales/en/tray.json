@@ -4,6 +4,8 @@
   "quit": "Quit",
   "scheduledTaskNotificationTitle": "Tidy Drive - Scheduled Task",
   "scheduledTaskNotificationBody": "Running \"{{name}}\"...",
+  "spaceLimitNotificationTitle": "Tidy Drive - Space can be freed",
+  "spaceLimitNotificationBody": "{{sizeGB}} GB can be freed. Open Guided Cleanup to choose what goes.",
   "scanCompleteNotificationTitle": "Tidy Drive - Scan Complete",
   "scanCompleteNotificationBody": "Found {{itemCount}} items ({{sizeMB}} MB) that can be cleaned.",
   "scheduledScanName": "Scheduled Scan",

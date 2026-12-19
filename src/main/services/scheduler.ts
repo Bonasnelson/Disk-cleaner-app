@@ -8,8 +8,14 @@ import {
 } from './settings-store'
 import { t } from '../i18n'
 import { logInfo } from './logger'
-import { hasMainWorkInFlight, mainWorkGeneration } from './main-work'
+import { hasMainWorkInFlight, mainWorkGeneration, trackMainWork } from './main-work'
 import type { KuduSettings, ScheduleEntry, ScheduleRunStatus } from '../../shared/types'
+import {
+  DEFAULT_GUIDED_SCHEDULE,
+  type GuidedCategory,
+  type GuidedScheduleStep,
+  type ScheduledCleanup
+} from '../../shared/guided-types'
 
 import { randomUUID } from 'crypto'
 import si from 'systeminformation'
@@ -393,6 +399,53 @@ export async function runScheduleNow(getMainWindow: () => BrowserWindow | null, 
   } finally {
     evaluating = false
   }
+}
+
+/** The part of the Guided Cleanup session a scheduled run needs. */
+export interface GuidedRunner {
+  isBusy: () => boolean
+  scheduled: (
+    drive: string,
+    approved: GuidedCategory[],
+    mayDelete: () => Promise<boolean>
+  ) => Promise<ScheduledCleanup>
+}
+
+/** The Guided Cleanup task of the run in progress. It never asks for administrator rights. */
+export async function runGuidedScheduleStep(
+  scheduleId: unknown,
+  runId: unknown,
+  guided: GuidedRunner
+): Promise<GuidedScheduleStep> {
+  const start = await authorizeScheduleStep(scheduleId, runId)
+  if (!start.allowed) return { allowed: false, reason: start.reason ?? 'unavailable' }
+  // Read from the saved schedule: the window is not trusted to say what may go.
+  const entry = getSettings().schedules.find((e) => e.id === scheduleId)
+  if (!entry?.tasks.includes('guided')) return { allowed: false, reason: 'changed' }
+  if (guided.isBusy()) return { allowed: false, reason: 'busy' }
+
+  const { limitGB, categories } = entry.guided ?? DEFAULT_GUIDED_SCHEDULE
+  const run = await trackMainWork(
+    guided.scheduled(
+      (process.env.SystemDrive ?? 'C:').charAt(0),
+      entry.autoApply ? categories : [],
+      // A scan can take minutes, so the conditions are asked again before anything goes.
+      async () => (await authorizeScheduleStep(scheduleId, runId)).allowed
+    )
+  )
+  notifySpaceOverLimit(run.size - run.freedBytes, limitGB)
+  return { allowed: true, ...run }
+}
+
+/** The user set this limit, so it is told apart from the scan-complete notification. */
+function notifySpaceOverLimit(bytes: number, limitGB: number): void {
+  if (process.argv.includes('--daemon') || !Notification.isSupported()) return
+  if (bytes <= limitGB * 1024 ** 3) return
+  new Notification({
+    title: t('spaceLimitNotificationTitle'),
+    body: t('spaceLimitNotificationBody', { sizeGB: (bytes / 1024 ** 3).toFixed(1) }),
+    silent: false
+  }).show()
 }
 
 /**

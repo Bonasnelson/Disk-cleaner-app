@@ -471,6 +471,11 @@ const api = {
     allowed: boolean
     reason: import('../shared/schedule-policy').ScheduleWaitingReason | null
   }> => ipcRenderer.invoke(IPC.SCHEDULE_AUTHORIZE, id, runId),
+  scheduleGuided: (
+    id: string,
+    runId: string
+  ): Promise<import('../shared/guided-types').GuidedScheduleStep> =>
+    ipcRenderer.invoke(IPC.SCHEDULE_GUIDED, id, runId),
   scheduleRunAck: (scheduleId: string, runId: string): Promise<boolean> =>
     ipcRenderer.invoke(IPC.SCHEDULE_RUN_ACK, scheduleId, runId),
   scheduleRunComplete: (scheduleId: string, status: string, runId: string) =>

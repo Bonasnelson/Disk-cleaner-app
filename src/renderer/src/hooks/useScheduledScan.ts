@@ -305,6 +305,30 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
           status = 'partial'
         }
       }
+      // ── Guided Cleanup: the main process decides what may go ──
+      if (taskType === 'guided') {
+        try {
+          const run = await window.kudu.scheduleGuided(payload.scheduleId, payload.runId)
+          if (!run.allowed) throw new ScheduleConditionChanged(run.reason)
+          markStarted(taskType)
+          totalItems += run.found
+          totalSize += run.size
+          totalCleaned += run.removed
+          totalSpaceSaved += run.freedBytes
+          if (run.found > 0) {
+            categoryResults['Guided Cleanup'] = {
+              found: run.found,
+              cleaned: run.removed,
+              spaceFound: run.size,
+              spaceSaved: run.freedBytes
+            }
+          }
+          if (run.removed < run.picked) status = 'partial'
+        } catch (error) {
+          if (error instanceof ScheduleConditionChanged) throw error
+          status = 'partial'
+        }
+      }
       if (taskType === 'cve-scan') {
         try {
           markStarted(taskType)
