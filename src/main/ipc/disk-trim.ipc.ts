@@ -138,6 +138,10 @@ function isLetterSafe(letter: string): boolean {
 }
 
 async function listDrivesWindows(): Promise<TrimDriveInfo[]> {
+  // Windows refuses this without rights, slowly enough to run past the time limit.
+  const bitLocker = isAdmin()
+    ? `try { $bl = (Get-BitLockerVolume -MountPoint ("$($v.DriveLetter):") -ErrorAction Stop).ProtectionStatus.ToString() } catch {}`
+    : ''
   const script = `
 $ErrorActionPreference = 'SilentlyContinue'
 $disks = Get-PhysicalDisk | Select-Object DeviceId, Number, MediaType, BusType, FriendlyName
@@ -147,7 +151,7 @@ Get-Partition | ForEach-Object {
   $v = $p | Get-Volume -ErrorAction SilentlyContinue
   if ($v -and $v.DriveLetter) {
     $bl = $null
-    try { $bl = (Get-BitLockerVolume -MountPoint ("$($v.DriveLetter):") -ErrorAction Stop).ProtectionStatus.ToString() } catch {}
+    ${bitLocker}
     $volumes += [pscustomobject]@{
       Letter = "$($v.DriveLetter)"
       Label = $v.FileSystemLabel

@@ -155,8 +155,13 @@ export function createGuidedSession(
       if (!isTextList(ids)) throw new Error('The selection is not valid')
       const { items } = reviewed()
       return alone(async (signal) => {
-        const checks = await checkSelection(items, ids, await pc.facts(), signal)
-        return signal.aborted ? null : checks
+        try {
+          const checks = await checkSelection(items, ids, await pc.facts(), signal)
+          return signal.aborted ? null : checks
+        } catch (error) {
+          if (signal.aborted) return null
+          throw error
+        }
       })
     },
 

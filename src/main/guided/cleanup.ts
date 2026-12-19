@@ -163,17 +163,20 @@ async function removeRow(item: GuidedItem): Promise<ItemOutcome> {
   let removedBytes = 0
   let locked = false
   let left = 0
+  let movedTo: string | undefined
   for (const path of [item.path, ...(item.also ?? [])]) {
     const removal = await removeTree(path)
     removedBytes += removal.removedBytes
     locked ||= removal.locked
     left += removal.left.length
+    movedTo ??= removal.movedTo
   }
   if (left === 0) return { id: item.id, outcome: 'removed', removedBytes }
   return {
     id: item.id,
     outcome: removedBytes > 0 ? 'partial' : 'failed',
     reason: locked ? 'locked' : 'could-not-delete',
+    ...(movedTo ? { detail: movedTo } : {}),
     removedBytes
   }
 }

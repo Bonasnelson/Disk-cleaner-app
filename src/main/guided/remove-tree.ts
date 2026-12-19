@@ -1,4 +1,5 @@
 import { join } from 'path'
+import { setTimeout as delay } from 'timers/promises'
 import { disk } from './disk'
 
 export interface Removal {
@@ -7,6 +8,8 @@ export interface Removal {
   locked: boolean
   /** Paths still there. */
   left: string[]
+  /** Where the folder now is, if it could not be given its name back. */
+  movedTo?: string
 }
 
 const HELD = new Set(['EBUSY', 'EPERM', 'EACCES'])
@@ -20,8 +23,10 @@ export async function removeTree(root: string, signal?: AbortSignal): Promise<Re
   const removal: Removal = { removedBytes: 0, locked: false, left: [] }
   try {
     const info = await disk.lstat(root)
-    if (info.isDirectory() && (await inUse(root))) {
-      return { removedBytes: 0, locked: true, left: [root] }
+    if (info.isDirectory()) {
+      const { held, movedTo } = await probe(root)
+      if (movedTo) return { removedBytes: 0, locked: false, left: [movedTo], movedTo }
+      if (held) return { removedBytes: 0, locked: true, left: [root] }
     }
   } catch (error) {
     if (code(error) === 'ENOENT') return removal
@@ -31,15 +36,23 @@ export async function removeTree(root: string, signal?: AbortSignal): Promise<Re
 }
 
 /** Windows refuses to rename a folder while anything inside it is open. */
-async function inUse(folder: string): Promise<boolean> {
-  const probe = `${folder}.tidy-probe`
+async function probe(folder: string): Promise<{ held: boolean; movedTo?: string }> {
+  const aside = `${folder}.tidy-probe`
   try {
-    await disk.rename(folder, probe)
+    await disk.rename(folder, aside)
   } catch (error) {
-    return HELD.has(code(error))
+    return { held: HELD.has(code(error)) }
   }
-  await disk.rename(probe, folder)
-  return false
+  // A virus scanner can open the folder between the two renames, so try for a while.
+  for (let attempt = 1; attempt <= 10; attempt++) {
+    try {
+      await disk.rename(aside, folder)
+      return { held: false }
+    } catch {
+      await delay(attempt * 50)
+    }
+  }
+  return { held: false, movedTo: aside }
 }
 
 async function remove(path: string, removal: Removal, signal?: AbortSignal): Promise<void> {

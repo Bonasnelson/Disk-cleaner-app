@@ -221,7 +221,7 @@
       "effect": "Running sessions could lose working files. Finished ones are not affected."
     },
     "unused-program": {
-      "what": "A large program that does not seem to have been used for a long time.",
+      "what": "A large program that has not changed for more than six months. Its size is the figure Windows reports.",
       "effect": "Remove it with Windows uninstall. This app never deletes program folders."
     },
     "runtime-python": {

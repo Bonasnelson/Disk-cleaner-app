@@ -1,8 +1,15 @@
 import { spawn, type ChildProcess } from 'child_process'
 import { access, mkdir, readdir, symlink } from 'fs/promises'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { disk } from './disk'
 import { madeUpTree, type MadeUpTree } from './providers/made-up-tree'
 import { removeTree } from './remove-tree'
+
+// The real file system, with a rename that one test at a time can make fail.
+vi.mock('./disk', async () => {
+  const real = await import('fs/promises')
+  return { disk: { ...real, rename: vi.fn(real.rename) } }
+})
 
 describe.skipIf(process.platform !== 'win32')('removing a checked item', () => {
   let tree: MadeUpTree
@@ -94,6 +101,38 @@ describe.skipIf(process.platform !== 'win32')('removing a checked item', () => {
       locked: true,
       left: [tree.at('d/held.bin')]
     })
+  }, 30_000)
+
+  /** Lets the folder be renamed away, then refuses to let it be renamed back. */
+  const refuseRenameBack = async (times: number): Promise<void> => {
+    const { rename } = await import('fs/promises')
+    const refuse = async (): Promise<never> => {
+      throw Object.assign(new Error('held'), { code: 'EPERM' })
+    }
+    vi.mocked(disk.rename).mockImplementationOnce(rename)
+    for (let n = 0; n < times; n++) vi.mocked(disk.rename).mockImplementationOnce(refuse)
+  }
+
+  it('carries on when the folder is briefly held while being renamed back', async () => {
+    await tree.file('cache/one.bin', 10)
+    await refuseRenameBack(2)
+
+    const removal = await removeTree(tree.at('cache'))
+
+    expect(removal).toEqual({ removedBytes: 10, locked: false, left: [] })
+    expect(await readdir(tree.root)).toEqual([])
+  })
+
+  it('says where the folder is when it cannot be renamed back', async () => {
+    await tree.file('cache/one.bin', 10)
+    await refuseRenameBack(100)
+
+    const removal = await removeTree(tree.at('cache'))
+    vi.mocked(disk.rename).mockReset()
+
+    const moved = `${tree.at('cache')}.tidy-probe`
+    expect(removal).toEqual({ removedBytes: 0, locked: false, left: [moved], movedTo: moved })
+    expect(await readdir(moved)).toEqual(['one.bin'])
   }, 30_000)
 
   it('has nothing to do for a path that is already gone', async () => {

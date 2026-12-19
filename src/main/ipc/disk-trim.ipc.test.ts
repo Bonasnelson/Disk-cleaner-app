@@ -49,6 +49,7 @@ vi.mock('../services/exec-utf8', () => ({
 import {
   registerDiskTrimIpc,
   runTrimForDrive,
+  listTrimDrives,
   readProcMounts,
   deviceBaseName
 } from './disk-trim.ipc'
@@ -110,6 +111,32 @@ describe('registerDiskTrimIpc', () => {
     const channels = mockHandle.mock.calls.map((c) => c[0])
     expect(channels).toContain('disk:trim:list')
     expect(channels).toContain('disk:trim:run')
+  })
+})
+
+describe('listTrimDrives on Windows', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    setPlatform('win32')
+  })
+  afterEach(resetPlatform)
+
+  // Without rights each BitLocker question takes seconds to be refused, and a few
+  // drives together run past the time limit, so no drive is listed at all.
+  it.each([
+    [false, false],
+    [true, true]
+  ])('asks about BitLocker only as administrator (%s)', async (admin, asks) => {
+    mockIsAdmin.mockReturnValue(admin)
+    mockExecFile.mockImplementation((...args: unknown[]) => {
+      ;(args[args.length - 1] as Function)(null, '{}', '')
+    })
+
+    await listTrimDrives()
+
+    const scripts = mockExecFile.mock.calls.map((call) => String((call[1] as string[]).at(-1)))
+    const listing = scripts.find((script) => script.includes('Get-Partition'))
+    expect(listing?.includes('Get-BitLockerVolume')).toBe(asks)
   })
 })
 

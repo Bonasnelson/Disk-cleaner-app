@@ -173,6 +173,20 @@ describe.skipIf(process.platform !== 'win32')('a guided clean-up from scan to re
     await expect(guided.clean(request([rows[0].id]), quiet)).rejects.toThrow('Scan first')
   })
 
+  it('gives no checks when checking is cancelled', async () => {
+    let cancel = (): void => {}
+    const guided = session({
+      facts: async () => {
+        cancel()
+        return facts()
+      }
+    })
+    cancel = () => guided.cancel()
+    await guided.scan('C', quiet)
+
+    expect(await guided.check([rows[0].id])).toBeNull()
+  })
+
   it('does one thing at a time', async () => {
     let release = (): void => {}
     const guided = session({
