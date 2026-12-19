@@ -74,9 +74,11 @@ Decisions: import Kudu as one commit; start without administrator rights; YARA r
   - Test: deletes only approved "safe" items; nothing without approval.
   - Verify: `npx vitest run`.
   - Done: `npm run check` -> exit 0, all 249 test files passed; a schedule run on the made-up tree deleted 2 approved cache files and nothing else.
-- [ ] 10. Acceptance and Phase 3 proposal
+- [x] 10. Acceptance and Phase 3 proposal
   - `npm run check`, installer and portable build, each spec criterion checked. A scan-only run on this PC, sizes compared with an independent measurement (within 5%).
   - `docs/cloud-replacements.md`: costed options for each cloud feature. Nothing in it gets built without approval.
+  - Done: `npm run check` -> exit 0, 249 files, 4190 passed, 3 skipped. `package:win` -> installer, portable exe and zip. Unpacked and portable builds each started on the development PC: no connection from the app; the only one was `winget.exe` (software-update reminder). Scan-only run: 142 rows, none selected; caches, installers, leftovers, AI sessions and runtimes within 0.1 MB of `robocopy /L`; the one unused-program row has no install folder to measure. 36 routes opened dark and light. The installer was not run.
+  - Fixed in the end review: cancelling during checks threw; a folder that could not be renamed back aborted the run; the TRIM drive list timed out without administrator rights; the unused-program text claimed more than is known.
 
 ## Review focus
 - A file is created or a folder swapped for a junction between review and delete: skipped (task 7).
