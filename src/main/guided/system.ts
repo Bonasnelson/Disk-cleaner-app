@@ -1,7 +1,9 @@
 /** Guided Cleanup connected to the PC the app is running on. */
 import { execFile } from 'child_process'
+import { realpathSync } from 'fs'
 import { statfs } from 'fs/promises'
 import { app } from 'electron'
+import { join } from 'path'
 import { promisify } from 'util'
 import type { GuidedScan } from '../../shared/guided-types'
 import { getPlatform } from '../platform'
@@ -22,6 +24,15 @@ import {
   startAndWaitScript,
   type ElevatedArguments
 } from './elevated'
+import {
+  insideOnly,
+  madeUpAntivirus,
+  madeUpEnvironment,
+  madeUpFolder,
+  madeUpInventory,
+  madeUpPrograms,
+  madeUpRecycleBin
+} from './made-up-mode'
 import { protectedFolders } from './protected-paths'
 import { scanDrive } from './providers/drive-scan'
 import { readInventory } from './providers/inventory'
@@ -33,6 +44,30 @@ const powerShell = async (script: string, env?: NodeJS.ProcessEnv): Promise<stri
   return stdout
 }
 
+/** Set only in development, to try Guided Cleanup on a made-up folder tree. */
+function madeUp(): { folder: string; env: NodeJS.ProcessEnv } | null {
+  const set = madeUpFolder(process.env, app.isPackaged)
+  if (!set) return null
+  // TEMP often arrives in its short 8.3 form, which would not match scanned paths.
+  const folder = realpathSync.native(set)
+  return { folder, env: madeUpEnvironment(folder, process.env) }
+}
+
+function knownFolders(pretend: ReturnType<typeof madeUp>) {
+  const own = (name: 'documents' | 'pictures' | 'videos' | 'music' | 'desktop' | 'downloads') =>
+    pretend
+      ? join(pretend.env.USERPROFILE as string, name[0].toUpperCase() + name.slice(1))
+      : app.getPath(name)
+  return {
+    documents: own('documents'),
+    pictures: own('pictures'),
+    videos: own('videos'),
+    music: own('music'),
+    desktop: own('desktop'),
+    downloads: own('downloads')
+  }
+}
+
 export async function scanThisPc(
   drive: string,
   options: {
@@ -41,36 +76,35 @@ export async function scanThisPc(
     onProgress?: (path: string) => void
   } = {}
 ): Promise<GuidedScan> {
-  const { env = process.env, signal, onProgress } = options
+  const pretend = madeUp()
+  const { env = pretend?.env ?? process.env, signal, onProgress } = options
   const facts = await collectSystemFacts(env)
-  return scanDrive({
+  const scan = await scanDrive({
     env,
     drive,
-    downloads: app.getPath('downloads'),
+    downloads: knownFolders(pretend).downloads,
     references: facts.references,
     running: facts.running,
-    recycleBin: queryRecycleBinStats,
-    inventory: () => readInventory(),
-    installedPrograms: getInstalledProgramsFull,
-    antivirus: async () => (await getPlatform().security.collectAntivirusStatus()).products,
+    recycleBin: pretend ? madeUpRecycleBin.query : queryRecycleBinStats,
+    inventory: pretend ? async () => madeUpInventory : () => readInventory(),
+    installedPrograms: pretend ? async () => madeUpPrograms(env) : getInstalledProgramsFull,
+    antivirus: pretend
+      ? async () => madeUpAntivirus
+      : async () => (await getPlatform().security.collectAntivirusStatus()).products,
     ownFolders: [app.getPath('userData')],
     now: Date.now(),
     signal,
     onProgress
   })
+  return pretend ? { ...scan, items: insideOnly(scan.items, pretend.folder) } : scan
 }
 
 /** What the pre-delete checks need, read from this PC now. */
-export async function factsForThisPc(env: NodeJS.ProcessEnv = process.env): Promise<SystemFacts> {
+export async function factsForThisPc(given?: NodeJS.ProcessEnv): Promise<SystemFacts> {
+  const pretend = madeUp()
+  const env = given ?? pretend?.env ?? process.env
   return {
-    protectedFolders: protectedFolders(env, {
-      documents: app.getPath('documents'),
-      pictures: app.getPath('pictures'),
-      videos: app.getPath('videos'),
-      music: app.getPath('music'),
-      desktop: app.getPath('desktop'),
-      downloads: app.getPath('downloads')
-    }),
+    protectedFolders: protectedFolders(env, knownFolders(pretend)),
     ...(await collectSystemFacts(env)),
     exclusions: getSettings().exclusions,
     findLocks: queryFileBlockers
@@ -98,14 +132,17 @@ export function cleanupDepsForThisPc(
   drive: string,
   options: { signal?: AbortSignal; onProgress?: CleanupDeps['onProgress'] } = {}
 ): CleanupDeps {
+  const pretend = madeUp()
   return {
     facts: () => factsForThisPc(),
-    recycleBin,
+    recycleBin: pretend ? madeUpRecycleBin : recycleBin,
     freeSpace: () => freeSpace(drive),
     signal: options.signal,
     onProgress: options.onProgress,
-    elevate: isAdmin()
-      ? null
+    // A made-up tree is the user's own, so it never needs the Windows prompt.
+    elevate:
+      pretend || isAdmin()
+        ? null
       : elevateThroughWindows({
           folder: app.getPath('userData'),
           launch: launchAsAdministrator
