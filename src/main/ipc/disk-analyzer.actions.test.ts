@@ -27,7 +27,7 @@ vi.mock('../services/recycle-limit', async (actual) => ({
   assertRecyclable: recyclable
 }))
 
-import { analyzeFolder, registerDiskAnalyzerIpc } from './disk-analyzer.ipc'
+import { analyzeFolder, registerDiskAnalyzerIpc, requestFolderAnalysis } from './disk-analyzer.ipc'
 import { RecycleRefused } from '../services/recycle-limit'
 import { madeUpTree, type MadeUpTree } from '../guided/providers/made-up-tree'
 import { makeJunction, removeMadeUp } from '../services/made-up-links'
@@ -173,5 +173,43 @@ describe.runIf(process.platform === 'win32')('acting on a listed item', { timeou
     await call('disk:open-storage-settings')
 
     expect(shell.openExternal.mock.calls).toEqual([['ms-settings:storagesense']])
+  })
+})
+
+describe.runIf(process.platform === 'win32')('a folder chosen in File Explorer', () => {
+  let tree: MadeUpTree
+  const take = () => call('disk:take-folder-request')
+  const send = vi.fn()
+  const window = { isDestroyed: () => false, webContents: { send } } as never
+
+  beforeEach(async () => {
+    tree = await madeUpTree('tidy-menu-')
+    await tree.file('Videos/clip.mp4', 'x')
+    vi.clearAllMocks()
+  })
+  afterEach(() => tree.remove())
+
+  it('waits for the window, which takes it once', async () => {
+    requestFolderAnalysis(['app.exe', `--analyze=${tree.at('Videos')}`], window)
+    expect(send).toHaveBeenCalledWith('disk:folder-requested')
+    expect(await take()).toBe(tree.at('Videos'))
+    expect(await take()).toBeNull()
+  })
+
+  it('ignores a start without a usable folder', async () => {
+    requestFolderAnalysis(['app.exe', `--analyze=${tree.at('gone')}`], window)
+    requestFolderAnalysis(['app.exe'], window)
+    expect(send).not.toHaveBeenCalled()
+    expect(await take()).toBeNull()
+  })
+
+  it('analyzes that folder, whose items can then be listed', async () => {
+    const node = (await call('disk:analyze-folder', tree.at('Videos'))) as { path: string }
+    expect(node.path).toBe(tree.at('Videos'))
+    expect((await list(node.path)).items.map((item) => item.name)).toEqual(['clip.mp4'])
+  })
+
+  it.each([['\\\\server\\share'], ['relative'], [7]])('refuses to analyze %s', async (path) => {
+    await expect(async () => call('disk:analyze-folder', path)).rejects.toThrow('Not a folder')
   })
 })

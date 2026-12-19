@@ -10,6 +10,7 @@ import { killAllChildren } from './services/exec-utf8'
 import { IPC } from '../shared/channels'
 import { t } from './i18n'
 import { registerCleanerIpc } from './ipc'
+import { requestFolderAnalysis } from './ipc/disk-analyzer.ipc'
 import { elevatedArguments } from './guided/elevated'
 import { runGuidedElevated } from './guided/system'
 import { getSettings } from './services/settings-store'
@@ -140,11 +141,13 @@ function initGui(): void {
   // Prevent multiple instances — if another is already running, focus it and quit this one
   // Development previews can run alongside an installed Kudu copy. Packaged
   // builds keep the normal single-instance guarantee.
-  const gotLock = app.isPackaged ? app.requestSingleInstanceLock() : true
+  const gotLock = app.isPackaged ? app.requestSingleInstanceLock({ argv: process.argv }) : true
   if (!gotLock) {
     app.quit()
     return
   }
+
+  requestFolderAnalysis(process.argv)
 
   let mainWindow: BrowserWindow | null = null
   let tray: Tray | null = null
@@ -425,11 +428,16 @@ function initGui(): void {
     }
   }
 
-  app.on('second-instance', () => {
-    if (mainWindow) {
+  app.on('second-instance', (_event, _argv, _folder, data) => {
+    // Electron may reorder the list it passes, so the second copy sends its own.
+    requestFolderAnalysis((data as { argv?: string[] } | null)?.argv ?? [], mainWindow)
+    if (mainWindow && !mainWindow.isDestroyed()) {
       if (mainWindow.isMinimized()) mainWindow.restore()
       if (!mainWindow.isVisible()) mainWindow.show()
       mainWindow.focus()
+    } else if (app.isReady()) {
+      // Kept running for schedules with its window closed.
+      createWindow()
     }
   })
 

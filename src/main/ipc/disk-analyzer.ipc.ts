@@ -10,6 +10,7 @@ import { checkItem } from '../guided/checks'
 import { factsForThisPc } from '../guided/system'
 import { RecycleRefused } from '../services/recycle-limit'
 import { moveToRecycleBin } from '../services/recycle'
+import { analyzeArgument, localFolder } from '../services/explorer-menu'
 import type {
   DiskNode,
   DiskListing,
@@ -44,6 +45,20 @@ interface Walk {
  * items listed so far (path to size), which are the only ones that can be acted on.
  */
 let analysis: (Pick<Walk, 'sizes' | 'repeats'> & { listed: Map<string, number> }) | null = null
+
+/** A folder asked for from File Explorer that the window has not taken yet. */
+let requested: string | null = null
+
+/** Note the folder a start of the app asked for, and tell an open window. */
+export function requestFolderAnalysis(
+  argv: readonly string[],
+  window: BrowserWindow | null = null
+): void {
+  const folder = analyzeArgument(argv)
+  if (!folder) return
+  requested = folder
+  if (window && !window.isDestroyed()) window.webContents.send(IPC.DISK_FOLDER_REQUESTED)
+}
 
 const newWalk = (): Walk => ({ seen: new Set(), repeats: new Set(), sizes: new Map() })
 
@@ -707,6 +722,18 @@ export function registerDiskAnalyzerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.DISK_FILE_TYPES, (_event, drive: string) => getFileTypes(drive, getWindow()))
 
   ipcMain.handle(IPC.DISK_ANALYZE, (_event, drive: string) => analyzeDisk(drive, getWindow()))
+
+  ipcMain.handle(IPC.DISK_ANALYZE_FOLDER, (_event, path: unknown) => {
+    const folder = localFolder(path)
+    if (!folder) throw new Error('Not a folder on this PC')
+    return analyzeFolder(folder, getWindow())
+  })
+
+  ipcMain.handle(IPC.DISK_TAKE_FOLDER_REQUEST, () => {
+    const folder = requested
+    requested = null
+    return folder
+  })
 
   ipcMain.handle(IPC.DISK_CHILDREN, (_event, path: unknown) => listFolder(path))
 

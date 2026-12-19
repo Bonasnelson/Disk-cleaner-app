@@ -2,6 +2,8 @@
   "pageTitle": "Disk Analyzer",
   "pageDescription": "Visualize disk space usage",
   "analyzeButton": "Analyze",
+  "analyzingFolder": "Analyzing {{folder}}...",
+  "failedToAnalyzeFolder": "Could not analyze {{folder}}. Make sure it still exists and can be opened.",
   "viewFolders": "Folders",
   "viewFileTypes": "File Types",
   "viewRepair": "Repair",

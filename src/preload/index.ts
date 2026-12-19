@@ -378,6 +378,17 @@ const api = {
   // Disk analyzer
   diskAnalyze: (driveLetter: string): Promise<DiskNode> =>
     ipcRenderer.invoke(IPC.DISK_ANALYZE, driveLetter),
+  diskAnalyzeFolder: (path: string): Promise<DiskNode> =>
+    ipcRenderer.invoke(IPC.DISK_ANALYZE_FOLDER, path),
+  diskTakeFolderRequest: (): Promise<string | null> =>
+    ipcRenderer.invoke(IPC.DISK_TAKE_FOLDER_REQUEST),
+  onDiskFolderRequested: (callback: () => void) => {
+    const handler = () => callback()
+    ipcRenderer.on(IPC.DISK_FOLDER_REQUESTED, handler)
+    return () => {
+      ipcRenderer.removeListener(IPC.DISK_FOLDER_REQUESTED, handler)
+    }
+  },
   diskDrives: (): Promise<DriveInfo[]> => ipcRenderer.invoke(IPC.DISK_DRIVES),
   diskFileTypes: (driveLetter: string): Promise<FileTypeInfo[]> =>
     ipcRenderer.invoke(IPC.DISK_FILE_TYPES, driveLetter),

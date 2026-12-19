@@ -12,7 +12,13 @@ interface DiskState {
   drives: DriveInfo[]
   drivesLoading: boolean
   loadDrives: () => Promise<void>
-  analyze: () => Promise<void>
+  /** Analyze the selected drive, or one folder. */
+  analyze: (folder?: string) => Promise<void>
+  /** A folder asked for from File Explorer, until its analysis starts. */
+  folderRequest: string | null
+  /** The folder being analyzed, when it is not a whole drive. */
+  analyzingFolder: string | null
+  requestFolder: (folder: string) => void
   openFolder: (node: DiskNode) => Promise<void>
   trash: (node: DiskNode) => Promise<DiskTrashResult>
   scanFileTypes: () => Promise<void>
@@ -82,11 +88,24 @@ export const useDiskStore = create<DiskState>((set, get) => ({
       set({ drivesLoading: false })
     }
   },
-  analyze: async () => {
+  folderRequest: null,
+  analyzingFolder: null,
+  requestFolder: (folderRequest) => set({ folderRequest }),
+  analyze: async (folder) => {
     if (get().analyzing || get().fileTypesLoading || get().drivesLoading) return
     set({ analyzing: true, data: null, breadcrumb: [], error: null, fileTypes: [] })
+    set({ analyzingFolder: folder ?? null })
+    if (folder) {
+      const letter = folder[0].toUpperCase()
+      set((s) => ({
+        folderRequest: null,
+        selectedDrive: s.drives.some((d) => d.letter === letter) ? letter : s.selectedDrive
+      }))
+    }
     try {
-      const data = await window.kudu.diskAnalyze(get().selectedDrive)
+      const data = folder
+        ? await window.kudu.diskAnalyzeFolder(folder)
+        : await window.kudu.diskAnalyze(get().selectedDrive)
       // The tree holds folders only; the listing adds the files directly in the drive.
       const { items, rest } = await window.kudu.diskChildren(data.path)
       set({ data, breadcrumb: [{ ...data, children: items, rest }] })

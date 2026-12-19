@@ -5,7 +5,7 @@ import { AppSpacePage } from './pages/AppSpacePage'
 import { StorageHistoryPage } from './pages/StorageHistoryPage'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { HashRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { RTL_LANGUAGES } from './lib/languages'
 import { useScheduledScan } from './hooks/useScheduledScan'
@@ -46,6 +46,7 @@ import { CloudPage } from './pages/CloudPage'
 import { BreachMonitorPage } from './pages/BreachMonitorPage'
 import { Onboarding } from './components/Onboarding'
 import { useStatsStore } from './stores/stats-store'
+import { useDiskStore } from './stores/disk-store'
 import { useHistoryStore } from './stores/history-store'
 import { useAppUpdateStore } from './stores/app-update-store'
 import { useBackgroundScans } from './hooks/useBackgroundScans'
@@ -160,6 +161,7 @@ export function App() {
     <PlatformContext value={platformInfo}>
       <HashRouter>
         <PageTitleUpdater />
+        <FolderRequests />
         {showOnboarding && <Onboarding onComplete={handleOnboardingComplete} />}
         <AppShell>
           <Routes>
@@ -227,6 +229,23 @@ export function App() {
       </HashRouter>
     </PlatformContext>
   )
+}
+
+/** Opens the analyzer on a folder chosen with "Analyze with Tidy Drive" in File Explorer. */
+function FolderRequests() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    const take = () => {
+      void window.kudu?.diskTakeFolderRequest?.().then((folder) => {
+        if (!folder) return
+        useDiskStore.getState().requestFolder(folder)
+        navigate('/disk')
+      })
+    }
+    take()
+    return window.kudu?.onDiskFolderRequested?.(take)
+  }, [])
+  return null
 }
 
 // Maps routes to page titles for the window/tab title.

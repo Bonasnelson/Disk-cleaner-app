@@ -178,3 +178,38 @@ describe('disk request lifecycle', () => {
     expect(useDiskMaintenanceStore.getState().progress).toEqual({})
   })
 })
+
+describe('a folder asked for from File Explorer', () => {
+  const folder = 'D:\\Videos'
+  const measured: DiskNode = { name: 'Videos', path: folder, size: 5, children: [] }
+  const clip: DiskNode = { name: 'clip.mp4', path: `${folder}\\clip.mp4`, size: 5, isFile: true }
+
+  beforeEach(() => {
+    useDiskStore.setState({
+      drives: [{ letter: 'C' }, { letter: 'D' }] as DriveInfo[],
+      drivesLoading: false,
+      selectedDrive: 'C'
+    })
+    useDiskStore.getState().reset()
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('is shown like an analyzed drive, with its drive selected', async () => {
+    const diskAnalyzeFolder = vi.fn(async () => measured)
+    const diskChildren = vi.fn(async () => ({ items: [clip], rest: { count: 0, size: 0 } }))
+    vi.stubGlobal('window', { kudu: { diskAnalyzeFolder, diskChildren } })
+    useDiskStore.getState().requestFolder(folder)
+    await useDiskStore.getState().analyze(folder)
+    const state = useDiskStore.getState()
+    expect(state).toMatchObject({ folderRequest: null, selectedDrive: 'D', analyzing: false })
+    expect(state.breadcrumb.map((node) => node.path)).toEqual([folder])
+    expect(state.breadcrumb[0].children).toEqual([clip])
+  })
+
+  it('waits while another analysis is running', async () => {
+    useDiskStore.getState().setAnalyzing(true)
+    useDiskStore.getState().requestFolder(folder)
+    await useDiskStore.getState().analyze(folder)
+    expect(useDiskStore.getState().folderRequest).toBe(folder)
+  })
+})

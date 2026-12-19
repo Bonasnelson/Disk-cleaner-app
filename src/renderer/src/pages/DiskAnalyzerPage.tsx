@@ -170,6 +170,8 @@ export function DiskAnalyzerPage() {
   const error = useDiskStore((s) => s.error)
   const fileTypes = useDiskStore((s) => s.fileTypes)
   const fileTypesLoading = useDiskStore((s) => s.fileTypesLoading)
+  const folderRequest = useDiskStore((s) => s.folderRequest)
+  const analyzingFolder = useDiskStore((s) => s.analyzingFolder)
   const store = useDiskStore()
   const [viewMode, setViewMode] = useState<ViewMode>('folders')
   const [toRemove, setToRemove] = useState<DiskNode | null>(null)
@@ -184,12 +186,16 @@ export function DiskAnalyzerPage() {
     }
   }, [])
 
-  const handleAnalyze = async () => {
+  const handleAnalyze = async (folder?: string) => {
     if (useDiskStore.getState().analyzing || useDiskStore.getState().fileTypesLoading) return
     try {
-      await store.analyze()
+      await store.analyze(folder)
     } catch (err) {
       console.error('Disk analysis failed:', err)
+      if (folder) {
+        store.setError(t('failedToAnalyzeFolder', { folder }))
+        return
+      }
       toast.error(
         isWin
           ? t('failedToAnalyzeToastWindows', { drive: selectedDrive })
@@ -217,6 +223,13 @@ export function DiskAnalyzerPage() {
       )
     }
   }
+
+  // A folder chosen in File Explorer is analyzed as soon as nothing else is running.
+  useEffect(() => {
+    if (!folderRequest || drivesLoading || analyzing || fileTypesLoading) return
+    setViewMode('folders')
+    void handleAnalyze(folderRequest)
+  }, [folderRequest, drivesLoading, analyzing, fileTypesLoading])
 
   // Auto-scan file types when switching to that view if not already loaded
   useEffect(() => {
@@ -319,7 +332,7 @@ export function DiskAnalyzerPage() {
               ))}
             </select>
             <button
-              onClick={handleAnalyze}
+              onClick={() => void handleAnalyze()}
               disabled={drivesLoading || analyzing || fileTypesLoading}
               className="pulse-primary-action pulse-scan-action flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all disabled:opacity-40"
               style={{
@@ -347,9 +360,11 @@ export function DiskAnalyzerPage() {
       {analyzing && (
         <DiskActivity
           label={
-            isWin
-              ? t('analyzingProgressWindows', { drive: selectedDrive })
-              : t('analyzingProgressOther', { drive: selectedDrive })
+            analyzingFolder
+              ? t('analyzingFolder', { folder: analyzingFolder })
+              : isWin
+                ? t('analyzingProgressWindows', { drive: selectedDrive })
+                : t('analyzingProgressOther', { drive: selectedDrive })
           }
           className="mb-5"
         />
