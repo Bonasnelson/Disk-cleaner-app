@@ -1,14 +1,19 @@
-import { BrowserWindow, ipcMain } from 'electron'
+import { BrowserWindow, ipcMain, shell } from 'electron'
 import { execFile, spawn } from 'child_process'
 import { promisify } from 'util'
-import { join, basename, sep } from 'path'
+import { join, basename, dirname, sep } from 'path'
 import { IPC } from '../../shared/channels'
 import { extname } from 'path'
 import { isAdmin } from '../services/elevation'
 import { disk } from '../guided/disk'
+import { checkItem } from '../guided/checks'
+import { factsForThisPc } from '../guided/system'
+import { RecycleRefused } from '../services/recycle-limit'
+import { moveToRecycleBin } from '../services/recycle'
 import type {
   DiskNode,
   DiskListing,
+  DiskTrashResult,
   DriveInfo,
   FileTypeInfo,
   DiskRepairResult,
@@ -34,8 +39,11 @@ interface Walk {
   onFile?: (name: string, size: number) => void
 }
 
-/** What the last analysis found: the only folders whose contents can be listed. */
-let analysis: Pick<Walk, 'sizes' | 'repeats'> | null = null
+/**
+ * What the last analysis found: the only folders whose contents can be listed, and the
+ * items listed so far (path to size), which are the only ones that can be acted on.
+ */
+let analysis: (Pick<Walk, 'sizes' | 'repeats'> & { listed: Map<string, number> }) | null = null
 
 const newWalk = (): Walk => ({ seen: new Set(), repeats: new Set(), sizes: new Map() })
 
@@ -117,7 +125,7 @@ export async function analyzeFolder(
   analysis = null
   const state = newWalk()
   const node = await walk(root, 0, state)
-  analysis = { sizes: state.sizes, repeats: state.repeats }
+  analysis = { sizes: state.sizes, repeats: state.repeats, listed: new Map() }
   sendProgress(mainWindow, 'disk', root, node.children!.length, node.size)
   return node
 }
@@ -183,11 +191,48 @@ async function listFolder(dirPath: unknown): Promise<DiskListing> {
   }
 
   found.sort((a, b) => b.size - a.size)
+  const items = found.slice(0, LIST_LIMIT)
+  for (const item of items) known.listed.set(item.path, item.size)
   const others = found.slice(LIST_LIMIT)
   return {
-    items: found.slice(0, LIST_LIMIT),
+    items,
     rest: { count: others.length, size: others.reduce((sum, item) => sum + item.size, 0) }
   }
+}
+
+const isListed = (path: unknown): path is string =>
+  typeof path === 'string' && !!analysis?.listed.has(path)
+
+/** Take a removed item out of the last analysis, and its size out of the folders above. */
+function forget(known: NonNullable<typeof analysis>, path: string): void {
+  const size = known.listed.get(path) ?? 0
+  const gone = (other: string): boolean => other === path || other.startsWith(path + sep)
+  for (const other of known.listed.keys()) if (gone(other)) known.listed.delete(other)
+  for (const other of known.sizes.keys()) if (gone(other)) known.sizes.delete(other)
+  for (let folder = dirname(path); known.sizes.has(folder); folder = dirname(folder)) {
+    known.sizes.set(folder, known.sizes.get(folder)! - size)
+    if (dirname(folder) === folder) break
+  }
+}
+
+/** Move one listed item to the Recycle Bin, if every safety check passes. */
+async function trashListed(path: unknown): Promise<DiskTrashResult> {
+  const known = analysis
+  if (!known || !isListed(path)) return { ok: false, reason: 'not-listed' }
+  // The protected places are Windows ones, so nothing is removed elsewhere.
+  if (process.platform !== 'win32') return { ok: false, reason: 'failed' }
+
+  try {
+    const report = await checkItem({ path }, await factsForThisPc())
+    const [failure] = report.failures
+    if (failure) return { ok: false, reason: failure.check, detail: failure.detail }
+    if (report.holds.length) return { ok: false, reason: 'secrets' }
+    await moveToRecycleBin(path)
+  } catch (error) {
+    return { ok: false, reason: error instanceof RecycleRefused ? error.reason : 'failed' }
+  }
+  forget(known, path)
+  return { ok: true }
 }
 
 // ── Exported core logic ──
@@ -664,6 +709,16 @@ export function registerDiskAnalyzerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.DISK_ANALYZE, (_event, drive: string) => analyzeDisk(drive, getWindow()))
 
   ipcMain.handle(IPC.DISK_CHILDREN, (_event, path: unknown) => listFolder(path))
+
+  ipcMain.handle(IPC.DISK_OPEN, (_event, path: unknown) => {
+    if (isListed(path)) shell.showItemInFolder(path)
+  })
+
+  ipcMain.handle(IPC.DISK_TRASH, (_event, path: unknown) => trashListed(path))
+
+  ipcMain.handle(IPC.DISK_OPEN_STORAGE_SETTINGS, () =>
+    shell.openExternal('ms-settings:storagesense')
+  )
 
   // Disk repair
   ipcMain.handle(IPC.DISK_REPAIR_SFC, async (_event, drive: unknown): Promise<DiskRepairResult> => {

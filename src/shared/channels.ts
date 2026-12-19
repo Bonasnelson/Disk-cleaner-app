@@ -128,6 +128,9 @@ export const IPC = {
   DISK_DRIVES: 'disk:drives',
   DISK_FILE_TYPES: 'disk:file-types',
   DISK_CHILDREN: 'disk:children',
+  DISK_OPEN: 'disk:open',
+  DISK_TRASH: 'disk:trash',
+  DISK_OPEN_STORAGE_SETTINGS: 'disk:open-storage-settings',
 
   // Disk repair (SFC/DISM/CHKDSK)
   DISK_REPAIR_SFC: 'disk:repair:sfc',

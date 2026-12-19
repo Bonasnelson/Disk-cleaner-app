@@ -302,6 +302,16 @@ export interface DiskListing {
 /** Why Windows' Recycle Bin cannot be trusted to keep an item. */
 export type RecycleRefusal = 'too-big' | 'bin-off' | 'no-bin' | 'unchecked' | 'link'
 
+/** The answer to removing one item from the Disk Analyzer. */
+export type DiskTrashResult =
+  | { ok: true }
+  | {
+      ok: false
+      reason:
+        'not-listed' | 'secrets' | 'failed' | import('./guided-types').CheckId | RecycleRefusal
+      detail?: string
+    }
+
 export interface DriveInfo {
   letter: string
   label: string
