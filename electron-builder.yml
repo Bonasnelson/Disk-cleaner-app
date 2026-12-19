@@ -48,6 +48,7 @@ nsis:
   allowToChangeInstallationDirectory: false
   deleteAppDataOnUninstall: false
   shortcutName: Tidy Drive
+  include: resources/installer.nsh
   artifactName: TidyDrive-Setup-${version}.${ext}
 
 portable:

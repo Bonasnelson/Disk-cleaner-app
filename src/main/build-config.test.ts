@@ -127,3 +127,33 @@ describe('electron-builder.yml', () => {
     expect(download.with['merge-multiple']).toBe(false)
   })
 })
+
+describe('Explorer menu entry', () => {
+  const script = () =>
+    readFileSync(path.resolve(__dirname, '../../resources/installer.nsh'), 'utf-8')
+  const macro = (name: string) => script().split(`!macro ${name}`)[1]?.split('!macroend')[0] ?? ''
+  const keys = [
+    'Software\\Classes\\Directory\\shell\\TidyDriveAnalyze',
+    'Software\\Classes\\Drive\\shell\\TidyDriveAnalyze'
+  ]
+
+  it('is part of the installer', () => {
+    expect((load(CONFIG) as any).nsis.include).toBe('resources/installer.nsh')
+  })
+
+  it('is written for folders and drives, and passes the chosen one to the app', () => {
+    for (const key of keys) {
+      expect(macro('customInstall')).toContain(
+        `WriteRegStr SHCTX "${key}\\command" "" '"$INSTDIR\\\${APP_EXECUTABLE_FILENAME}" "--analyze=%1"'`
+      )
+    }
+  })
+
+  it('is removed on uninstall, with nothing left behind', () => {
+    const written = [...macro('customInstall').matchAll(/WriteRegStr SHCTX "([^"]+)"/g)]
+    const removed = [...macro('customUnInstall').matchAll(/DeleteRegKey SHCTX "([^"]+)"/g)]
+    const roots = new Set(written.map(([, key]) => key.replace(/\\command$/, '')))
+    expect([...roots]).toEqual(keys)
+    expect(removed.map(([, key]) => key)).toEqual(keys)
+  })
+})
