@@ -41,6 +41,17 @@ const groups: Record<string, string[]> = {
     'programs',
     'runtimes'
   ],
+  categoryHints: [
+    'updates',
+    'developer',
+    'caches',
+    'installers',
+    'leftovers',
+    'ai-sessions',
+    'recycle-bin',
+    'programs',
+    'runtimes'
+  ],
   risks: ['safe', 'check', 'keep'],
   reasons: [
     'protected',

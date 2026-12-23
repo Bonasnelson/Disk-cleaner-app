@@ -12,8 +12,14 @@
   "cancel": "Cancel",
   "intro": "Scanning only reads. Nothing is deleted until you pick items, see the checks and confirm.",
   "nothingFound": "Nothing to clean up was found on this drive.",
-  "found_one": "{{count}} item found, {{size}} in total",
-  "found_other": "{{count}} items found, {{size}} in total",
+  "totalFound": "Total found",
+  "itemCount_one": "{{count}} item",
+  "itemCount_other": "{{count}} items",
+  "pickedCounts": "{{here}} picked here · {{elsewhere}} picked in other categories",
+  "emptyCategory": "Nothing was found in this category.",
+  "showPath": "Show where {{name}} is",
+  "openLocation": "Open location",
+  "categoriesLabel": "Categories",
   "selectAllSafe": "Select all safe",
   "selectNone": "Select none",
   "selected_one": "{{count}} item picked, {{size}}",
@@ -35,8 +41,19 @@
     "leftovers": "Left behind by removed programs",
     "ai-sessions": "AI coding sessions",
     "recycle-bin": "Recycle Bin",
-    "programs": "Large programs you have not used in a while",
-    "runtimes": "Installed programming tools (for information)"
+    "programs": "Large unused programs",
+    "runtimes": "Programming tools"
+  },
+  "categoryHints": {
+    "updates": "Downloads kept after updating",
+    "developer": "Packages your tools can download again",
+    "caches": "Files programs can rebuild",
+    "installers": "Setup files left behind",
+    "leftovers": "Folders of removed programs",
+    "ai-sessions": "Saved chats with coding assistants",
+    "recycle-bin": "Files you already deleted",
+    "programs": "Big programs not used lately",
+    "runtimes": "Shown for information only"
   },
   "risks": { "safe": "Safe", "check": "Check first", "keep": "Keep" },
   "warnings": {

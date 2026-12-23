@@ -1,13 +1,32 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { AlertTriangle, Loader2, RefreshCw, ShieldAlert, Trash2 } from 'lucide-react'
+import {
+  AlertTriangle,
+  AppWindow,
+  ChevronRight,
+  CodeXml,
+  Database,
+  Download,
+  Folder,
+  FolderOpen,
+  FolderX,
+  ListChecks,
+  Loader2,
+  Package,
+  RefreshCw,
+  ShieldAlert,
+  Sparkles,
+  Trash2,
+  Wrench,
+  type LucideIcon
+} from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { ErrorAlert } from '@/components/shared/ErrorAlert'
-import { formatBytes, formatDate } from '@/lib/utils'
+import { cn, formatBytes, formatDate } from '@/lib/utils'
 import { retryable, useGuidedCleanupStore } from '@/stores/guided-cleanup-store'
-import type { GuidedItem, GuidedRisk, ItemCheck } from '@shared/guided-types'
+import type { GuidedCategory, GuidedItem, GuidedRisk, ItemCheck } from '@shared/guided-types'
 import type { DriveInfo } from '@shared/types'
 
 const RISK_COLOUR: Record<GuidedRisk, string> = {
@@ -15,6 +34,19 @@ const RISK_COLOUR: Record<GuidedRisk, string> = {
   check: 'var(--warning)',
   keep: 'var(--text-muted)'
 }
+/** In the order the sidebar lists them. */
+const CATEGORY_ICONS: Record<GuidedCategory, LucideIcon> = {
+  updates: Download,
+  developer: CodeXml,
+  caches: Database,
+  installers: Package,
+  leftovers: FolderX,
+  'ai-sessions': Sparkles,
+  'recycle-bin': Trash2,
+  programs: AppWindow,
+  runtimes: Wrench
+}
+const CATEGORIES = Object.keys(CATEGORY_ICONS) as GuidedCategory[]
 const muted = { color: 'var(--text-muted)' }
 const secondary = { color: 'var(--text-secondary)' }
 const primary = { color: 'var(--text-primary)' }
@@ -65,6 +97,8 @@ export function GuidedCleanupPage() {
   const { phase, scan, selected, checks, confirmed, dryRun, progress, report, error } = store
   const [drives, setDrives] = useState<DriveInfo[]>([])
   const [asking, setAsking] = useState(false)
+  const [chosen, setChosen] = useState<GuidedCategory | null>(null)
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const busy = phase === 'scanning' || phase === 'checking' || phase === 'cleaning'
 
   useEffect(() => {
@@ -93,102 +127,244 @@ export function GuidedCleanupPage() {
   const why = (reason: string, detail?: string) =>
     detail ? `${t(`reasons.${reason}`)} (${detail})` : t(`reasons.${reason}`)
 
+  const inCategory = (category: GuidedCategory) =>
+    items.filter((item) => item.category === category)
+  const active = chosen ?? CATEGORIES.find((c) => inCategory(c).length > 0) ?? CATEGORIES[0]
+
+  const toggleOpen = (id: string) => {
+    const next = new Set(open)
+    if (!next.delete(id)) next.add(id)
+    setOpen(next)
+  }
+
   function row(item: GuidedItem, number: number) {
     const picks = item.risk !== 'keep'
+    const isOpen = open.has(item.id)
     return (
       <li
         key={item.id}
-        className="flex gap-3 border-t py-3 first:border-t-0"
-        style={{ borderColor: 'var(--border-subtle)' }}
+        className="overflow-hidden rounded-xl border"
+        style={{ background: 'var(--card-bg)', borderColor: 'var(--border-default)' }}
       >
-        <span className="w-8 shrink-0 text-right text-xs tabular-nums" style={muted}>
-          {number}
-        </span>
-        <input
-          type="checkbox"
-          className="mt-0.5 h-4 w-4 shrink-0"
-          style={{ accentColor: 'var(--accent)', visibility: picks ? 'visible' : 'hidden' }}
-          aria-label={item.name}
-          checked={selected.has(item.id)}
-          disabled={!picks || phase !== 'review'}
-          onChange={() => store.toggle(item.id)}
-        />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="break-all text-sm font-semibold" style={primary}>
-              {item.name}
-            </span>
-            <span
-              className="rounded-md border px-1.5 py-0.5 text-[11px] font-semibold"
-              style={{ color: RISK_COLOUR[item.risk], borderColor: RISK_COLOUR[item.risk] }}
-            >
-              {t(`risks.${item.risk}`)}
-            </span>
-            <span className="ml-auto text-sm font-semibold tabular-nums" style={primary}>
-              {formatBytes(item.size)}
-              {item.sizeEstimated && (
-                <span className="ml-1 text-[11px] font-normal" style={muted}>
-                  {t('windowsEstimate')}
-                </span>
-              )}
-            </span>
-          </div>
-          <p className="mt-1 text-xs leading-relaxed" style={secondary}>
-            {t(`kinds.${item.kind}.what`)}
-          </p>
-          <p className="text-xs leading-relaxed" style={secondary}>
-            <span className="font-semibold">{t('effectLabel')}: </span>
-            {t(`kinds.${item.kind}.effect`)}
-          </p>
-          <p className="mt-1 break-all font-mono text-[11px]" style={muted}>
-            {item.path}
-          </p>
-          <p className="text-[11px]" style={muted}>
-            {[
-              item.lastChanged > 0 &&
-                t('lastChanged', { when: formatDate(new Date(item.lastChanged)) }),
-              item.installed && t('installed', { when: formatDate(new Date(item.installed)) }),
-              item.usedBy?.length && t('usedBy', { names: item.usedBy.join(', ') }),
-              item.needsAdmin && picks && t('needsAdmin')
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
-          {!item.complete && (
-            <p className="text-[11px]" style={{ color: 'var(--warning)' }}>
-              {t('partialSize')}
-            </p>
-          )}
-          {item.category === 'programs' && (
-            <div className="mt-2">
-              <Button onClick={() => void window.kudu.guidedOpenUninstall()}>
-                {t('openUninstall')}
-              </Button>
+        <div className="flex items-start gap-3 px-4 py-3.5">
+          <input
+            type="checkbox"
+            className="mt-1 h-4 w-4 shrink-0"
+            style={{ accentColor: 'var(--accent)', visibility: picks ? 'visible' : 'hidden' }}
+            aria-label={item.name}
+            checked={selected.has(item.id)}
+            disabled={!picks || phase !== 'review'}
+            onChange={() => store.toggle(item.id)}
+          />
+          <button
+            type="button"
+            className="shrink-0 rounded p-1 hover:bg-[var(--bg-hover)]"
+            aria-label={t('showPath', { name: item.name })}
+            aria-expanded={isOpen}
+            onClick={() => toggleOpen(item.id)}
+          >
+            <ChevronRight
+              className={cn('h-3.5 w-3.5 transition-transform', isOpen && 'rotate-90')}
+              style={muted}
+            />
+          </button>
+          <Folder
+            className="mt-1 h-4 w-4 shrink-0"
+            style={{ color: selected.has(item.id) ? 'var(--accent)' : 'var(--text-muted)' }}
+            strokeWidth={1.8}
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="text-xs tabular-nums" style={muted}>
+                {number}
+              </span>
+              <span className="break-all text-sm font-semibold" style={primary}>
+                {item.name}
+              </span>
+              <span
+                className="rounded-md border px-1.5 py-0.5 text-[11px] font-semibold"
+                style={{ color: RISK_COLOUR[item.risk], borderColor: RISK_COLOUR[item.risk] }}
+              >
+                {t(`risks.${item.risk}`)}
+              </span>
             </div>
+            <p className="mt-1 text-xs leading-relaxed" style={secondary}>
+              {t(`kinds.${item.kind}.what`)}
+            </p>
+            <p className="text-xs leading-relaxed" style={secondary}>
+              <span className="font-semibold">{t('effectLabel')}: </span>
+              {t(`kinds.${item.kind}.effect`)}
+            </p>
+            <p className="mt-1 text-[11px]" style={muted}>
+              {[
+                item.lastChanged > 0 &&
+                  t('lastChanged', { when: formatDate(new Date(item.lastChanged)) }),
+                item.installed && t('installed', { when: formatDate(new Date(item.installed)) }),
+                item.usedBy?.length && t('usedBy', { names: item.usedBy.join(', ') }),
+                item.needsAdmin && picks && t('needsAdmin')
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+            {!item.complete && (
+              <p className="text-[11px]" style={{ color: 'var(--warning)' }}>
+                {t('partialSize')}
+              </p>
+            )}
+            {item.category === 'programs' && (
+              <div className="mt-2">
+                <Button onClick={() => void window.kudu.guidedOpenUninstall()}>
+                  {t('openUninstall')}
+                </Button>
+              </div>
+            )}
+          </div>
+          <span className="shrink-0 text-right text-sm font-semibold tabular-nums" style={primary}>
+            {formatBytes(item.size)}
+            {item.sizeEstimated && (
+              <span className="block text-[11px] font-normal" style={muted}>
+                {t('windowsEstimate')}
+              </span>
+            )}
+          </span>
+          {item.category !== 'recycle-bin' && (
+            <button
+              type="button"
+              className="shrink-0 rounded p-1 hover:bg-[var(--bg-hover-2)]"
+              title={t('openLocation')}
+              aria-label={`${t('openLocation')}: ${item.name}`}
+              onClick={() => void window.kudu.cleanerOpenLocation(item.path)}
+            >
+              <FolderOpen className="h-3.5 w-3.5" style={muted} />
+            </button>
           )}
         </div>
+        {isOpen && (
+          <div
+            className="border-t py-2 pl-14 pr-4 font-mono text-[11px]"
+            style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+          >
+            {[item.path, ...(item.also ?? [])].map((path) => (
+              <p key={path} className="break-all">
+                {path}
+              </p>
+            ))}
+          </div>
+        )}
       </li>
     )
   }
 
+  function sidebar() {
+    return (
+      <nav
+        className="cleaner-categories w-56 shrink-0 space-y-1.5"
+        aria-label={t('categoriesLabel')}
+      >
+        {CATEGORIES.map((category) => {
+          const count = inCategory(category).length
+          const isActive = active === category
+          const Icon = CATEGORY_ICONS[category]
+          return (
+            <button
+              key={category}
+              type="button"
+              aria-current={isActive || undefined}
+              onClick={() => setChosen(category)}
+              className="relative flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-all"
+              style={{
+                background: isActive ? 'var(--accent-muted-bg)' : 'transparent',
+                color: isActive ? 'var(--warning)' : 'var(--text-muted)'
+              }}
+            >
+              {isActive && (
+                <span
+                  className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r-full"
+                  style={{ background: 'var(--accent)' }}
+                />
+              )}
+              <Icon className="h-[17px] w-[17px] shrink-0" strokeWidth={1.8} />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-medium">{t(`categories.${category}`)}</span>
+                <span className="block text-[11px]" style={muted}>
+                  {t(`categoryHints.${category}`)}
+                </span>
+              </span>
+              {count > 0 && (
+                <span
+                  className="rounded-md px-1.5 py-0.5 font-mono text-[11px]"
+                  style={{ background: 'var(--bg-hover-2)', color: 'var(--text-muted)' }}
+                >
+                  {count}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </nav>
+    )
+  }
+
   function list() {
-    // Rows keep the number of their place in the whole list.
-    const categories = [...new Set(items.map((item) => item.category))]
-    return categories.map((category) => (
-      <Card key={category} title={t(`categories.${category}`)}>
-        <ul>
-          {items.map((item, index) =>
-            item.category === category ? row(item, index + 1) : null
-          )}
-        </ul>
-      </Card>
-    ))
+    const shown = inCategory(active)
+    const here = shown.filter((item) => selected.has(item.id)).length
+    return (
+      <>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-xs" style={secondary}>
+          <p className="flex-1">{t('pickedCounts', { here, elsewhere: picked.length - here })}</p>
+          <button
+            type="button"
+            className="py-1 hover:underline"
+            style={{ color: 'var(--accent)' }}
+            onClick={store.selectAllSafe}
+          >
+            {t('selectAllSafe')}
+          </button>
+          <button
+            type="button"
+            className="py-1 hover:underline disabled:opacity-50"
+            style={{ color: 'var(--accent)' }}
+            disabled={picked.length === 0}
+            onClick={store.selectNone}
+          >
+            {t('selectNone')}
+          </button>
+        </div>
+        <h2 className="px-1 text-[11px] font-semibold uppercase tracking-wider" style={secondary}>
+          {t(`categories.${active}`)}
+        </h2>
+        {shown.length === 0 ? (
+          <p className="py-12 text-center text-[13px]" style={muted}>
+            {t('emptyCategory')}
+          </p>
+        ) : (
+          <ul className="space-y-1.5">
+            {/* Rows keep the number of their place in the whole list. */}
+            {shown.map((item) => row(item, items.indexOf(item) + 1))}
+          </ul>
+        )}
+      </>
+    )
   }
 
   function review() {
     if (!scan) return null
     return (
       <>
+        {items.length > 0 && (
+          <section className="pulse-cleaner-summary" aria-label={t('totalFound')}>
+            <div>
+              <span>{t('totalFound')}</span>
+              <strong>{formatBytes(total(items))}</strong>
+            </div>
+            <div>
+              <span>{t('itemCount', { count: items.length })}</span>
+              <strong>
+                {t('selected', { count: picked.length, size: formatBytes(total(picked)) })}
+              </strong>
+            </div>
+          </section>
+        )}
         {scan.warnings.map((warning) => {
           const licence = warning.kind === 'licence-bypass'
           return (
@@ -225,31 +401,7 @@ export function GuidedCleanupPage() {
             </p>
           </Card>
         ) : (
-          <>
-            <div
-              className="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-xl border p-3"
-              style={{ background: 'var(--card-bg)', borderColor: 'var(--border-medium)' }}
-            >
-              <div className="min-w-48 flex-1 text-xs" style={secondary}>
-                <p>{t('found', { count: items.length, size: formatBytes(total(items)) })}</p>
-                <p className="text-sm font-semibold" style={primary}>
-                  {t('selected', { count: picked.length, size: formatBytes(total(picked)) })}
-                </p>
-              </div>
-              <Button onClick={store.selectAllSafe}>{t('selectAllSafe')}</Button>
-              <Button onClick={store.selectNone} disabled={picked.length === 0}>
-                {t('selectNone')}
-              </Button>
-              <Button
-                primaryAction
-                disabled={picked.length === 0}
-                onClick={() => void store.review()}
-              >
-                {t('review')}
-              </Button>
-            </div>
-            {list()}
-          </>
+          list()
         )}
       </>
     )
@@ -303,7 +455,11 @@ export function GuidedCleanupPage() {
               {t('confirm.secretHint')}
             </p>
             {secrets.map((check) => (
-              <label key={check.id} className="flex items-start gap-3 py-1.5 text-sm" style={primary}>
+              <label
+                key={check.id}
+                className="flex items-start gap-3 py-1.5 text-sm"
+                style={primary}
+              >
                 <input
                   type="checkbox"
                   className="mt-0.5 h-4 w-4 shrink-0"
@@ -430,8 +586,29 @@ export function GuidedCleanupPage() {
     )
   }
 
+  function working() {
+    return (
+      <Card>
+        <div className="flex items-center gap-3" role="status">
+          <Loader2 className="h-5 w-5 animate-spin" style={{ color: 'var(--accent)' }} />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold" style={primary}>
+              {t(phase)}
+            </p>
+            <p className="truncate text-xs" style={muted}>
+              {progress?.total
+                ? t('cleaningProgress', { done: progress.done, total: progress.total })
+                : progress?.path}
+            </p>
+          </div>
+          <Button onClick={() => void store.cancel()}>{t('cancel')}</Button>
+        </div>
+      </Card>
+    )
+  }
+
   return (
-    <div className="space-y-5 pb-8">
+    <div className="feature-page cleaner-page animate-fade-in">
       <PageHeader
         title={t('pageTitle')}
         description={t('description')}
@@ -466,46 +643,48 @@ export function GuidedCleanupPage() {
                 })}
               </select>
             </label>
-            <Button primaryAction disabled={busy} onClick={() => void store.runScan()}>
+            <Button primaryAction={!scan} disabled={busy} onClick={() => void store.runScan()}>
               <RefreshCw className="h-4 w-4" />
               {t(scan ? 'scanAgain' : 'scan')}
             </Button>
+            {scan && (phase === 'review' || phase === 'checking') && (
+              <Button
+                primaryAction
+                disabled={busy || picked.length === 0}
+                onClick={() => void store.review()}
+              >
+                <ListChecks className="h-4 w-4" />
+                {t('review')}
+              </Button>
+            )}
           </>
         }
       />
 
       {error && <ErrorAlert message={t(`errors.${error}`)} />}
 
-      {phase === 'idle' && (
-        <Card>
-          <p className="text-sm" style={secondary}>
-            {t('intro')}
-          </p>
-        </Card>
-      )}
-
-      {busy && (
-        <Card>
-          <div className="flex items-center gap-3" role="status">
-            <Loader2 className="h-5 w-5 animate-spin" style={{ color: 'var(--accent)' }} />
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold" style={primary}>
-                {t(phase)}
-              </p>
-              <p className="truncate text-xs" style={muted}>
-                {progress?.total
-                  ? t('cleaningProgress', { done: progress.done, total: progress.total })
-                  : progress?.path}
-              </p>
-            </div>
-            <Button onClick={() => void store.cancel()}>{t('cancel')}</Button>
+      {phase === 'confirm' || phase === 'cleaning' || phase === 'report' ? (
+        <div className="space-y-5 pb-8">
+          {phase === 'cleaning' && working()}
+          {phase === 'confirm' && confirmation()}
+          {phase === 'report' && results()}
+        </div>
+      ) : (
+        <div className="cleaner-workspace flex gap-5">
+          {sidebar()}
+          <div className="cleaner-results min-w-0 flex-1 space-y-3">
+            {phase === 'idle' && (
+              <Card>
+                <p className="text-sm" style={secondary}>
+                  {t('intro')}
+                </p>
+              </Card>
+            )}
+            {busy && working()}
+            {phase === 'review' && review()}
           </div>
-        </Card>
+        </div>
       )}
-
-      {phase === 'review' && review()}
-      {phase === 'confirm' && confirmation()}
-      {phase === 'report' && results()}
     </div>
   )
 }
